@@ -50,6 +50,11 @@
   exitcode: 1
   output: 'Unable to parse invalid.json'
 
+- description: Command check-sorted should fail when dependencies are not sorted
+  command: '{pkjutil} check-sorted'
+  exitcode: 1
+  output: 'dependencies are not sorted, a should come before z'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0
@@ -74,6 +79,11 @@
   command: '{pkjutil} sort-alldependencies'
   exitcode: 0
   output: 'Dependencies sorted'
+
+- description: Command check-sorted should pass when dependencies are sorted
+  command: '{pkjutil} check-sorted'
+  exitcode: 0
+  output: 'Dependencies are sorted'
 
 - description: Command upgrade-version-patch should upgrade patch version number
   command: '{pkjutil} upgrade-version-patch'

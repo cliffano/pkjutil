@@ -231,6 +231,88 @@ describe("pkjutil - sortDependencies", function () {
   });
 });
 
+describe("pkjutil - checkSorted", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+    this.pkjUtil = new PkjUtil();
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  it("should pass no problem when all dependencies types are sorted", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .withArgs("package.json")
+      .callsArgWith(
+        1,
+        null,
+        '{"dependencies": { "a": "1.0.0", "b": "1.0.0" }, "devDependencies": { "c": "1.0.0" }}',
+      );
+    this.pkjUtil.checkSorted(null, function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, []);
+      done();
+    });
+  });
+
+  it("should pass a problem for each unsorted dependencies type", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .withArgs("package.json")
+      .callsArgWith(
+        1,
+        null,
+        '{"dependencies": { "a": "1.0.0", "c": "1.0.0", "b": "1.0.0" }, "devDependencies": { "e": "1.0.0", "d": "1.0.0" }, "peerDependencies": { "f": "1.0.0" }}',
+      );
+    this.pkjUtil.checkSorted(null, function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, [
+        "dependencies are not sorted, b should come before c",
+        "devDependencies are not sorted, d should come before e",
+      ]);
+      done();
+    });
+  });
+
+  it("should only check the specified dependencies type", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .withArgs("package.json")
+      .callsArgWith(
+        1,
+        null,
+        '{"dependencies": { "b": "1.0.0", "a": "1.0.0" }, "devDependencies": { "c": "1.0.0" }}',
+      );
+    this.pkjUtil.checkSorted("devDependencies", function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, []);
+      done();
+    });
+  });
+
+  it("should pass error to callback when package.json cannot be read", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .withArgs("package.json")
+      .callsArgWith(1, new Error("someerror"));
+    this.pkjUtil.checkSorted(null, function (err, problems) {
+      assert.equals(err.message, "someerror");
+      assert.isUndefined(problems);
+      done();
+    });
+  });
+});
+
 describe("pkjutil - traverseDependencies", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -o nounset
+
+# Each command runs against a copy of package.json in the stage directory,
+# so the example file stays untouched.
+mkdir -p ../stage/test-examples/
+cp package.json ../stage/test-examples/package.json
+pkjutil="../bin/pkjutil.js --file ../stage/test-examples/package.json"
+
+run_command() {
+  printf "\n\n========================================\n"
+  printf "%s: %s\n" "$1" "$2"
+  eval "$2"
+}
+
+run_command "Show help guide" "${pkjutil} --help"
+run_command "List dependencies" "${pkjutil} list-dependencies"
+run_command "List dev dependencies" "${pkjutil} list-devdependencies"
+run_command "List all dependencies" "${pkjutil} list-alldependencies"
+run_command "Check that dependencies are sorted, fails before sorting" "${pkjutil} check-sorted"
+run_command "Sort all dependencies" "${pkjutil} sort-alldependencies"
+run_command "Check that dependencies are sorted, passes after sorting" "${pkjutil} check-sorted"
+run_command "Upgrade patch version number" "${pkjutil} upgrade-version"
+run_command "Upgrade minor version number" "${pkjutil} upgrade-version-minor"
+run_command "Upgrade major version number and display the version only" "${pkjutil} upgrade-version-major --parsable"
+run_command "Set node engine version" "${pkjutil} set-node-engine '>= 22.0.0'"
+run_command "Upgrade dependencies to latest version" "${pkjutil} upgrade-dependencies"
+run_command "Show the resulting package.json" "cat ../stage/test-examples/package.json"

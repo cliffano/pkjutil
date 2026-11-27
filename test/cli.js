@@ -27,6 +27,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["sort-peerdependencies"].action);
       assert.isFunction(actions.commands["sort-optdependencies"].action);
       assert.isFunction(actions.commands["sort-alldependencies"].action);
+      assert.isFunction(actions.commands["check-sorted"].action);
       assert.isFunction(actions.commands["traverse-dependencies"].action);
       assert.isFunction(actions.commands["upgrade-version-patch"].action);
       assert.isFunction(actions.commands["upgrade-version-minor"].action);
@@ -231,6 +232,85 @@ describe("cli - sort-*", function () {
         assert.isNull(type);
         cb(null, {});
       });
+    cli.exec();
+  });
+});
+
+describe("cli - check-sorted", function () {
+  beforeEach(function () {
+    sinon.stub(commander, "opts").returns({ file: "somepackage.json" });
+    this.mockConsole = sinon.mock(console);
+    this.mockProcess = sinon.mock(process);
+  });
+
+  afterEach(function () {
+    try {
+      this.mockConsole.verify();
+      this.mockProcess.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  it("should log success message when dependencies are sorted", function () {
+    this.mockConsole
+      .expects("log")
+      .once()
+      .withExactArgs("Dependencies are sorted");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-sorted"].action({});
+    });
+    this.mockProcess.expects("exit").once().withExactArgs(0);
+    sinon.stub(PkjUtil.prototype, "checkSorted").callsFake(function (type, cb) {
+      assert.equals(this.file, "somepackage.json");
+      assert.isNull(type);
+      cb(null, []);
+    });
+    cli.exec();
+  });
+
+  it("should log each problem and exit with status code 1 when dependencies are not sorted", function () {
+    this.mockConsole.expects("error").once().withExactArgs("problem1");
+    this.mockConsole.expects("error").once().withExactArgs("problem2");
+    this.mockConsole
+      .expects("error")
+      .once()
+      .withArgs(sinon.match("2 problems found"));
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-sorted"].action({});
+    });
+    this.mockProcess.expects("exit").once().withExactArgs(1);
+    sinon.stub(PkjUtil.prototype, "checkSorted").callsFake(function (type, cb) {
+      cb(null, ["problem1", "problem2"]);
+    });
+    cli.exec();
+  });
+
+  it("should use singular problem count when there is one problem", function () {
+    this.mockConsole.expects("error").once().withExactArgs("problem1");
+    this.mockConsole
+      .expects("error")
+      .once()
+      .withArgs(sinon.match("1 problem found"));
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-sorted"].action({});
+    });
+    this.mockProcess.expects("exit").once().withExactArgs(1);
+    sinon.stub(PkjUtil.prototype, "checkSorted").callsFake(function (type, cb) {
+      cb(null, ["problem1"]);
+    });
+    cli.exec();
+  });
+
+  it("should log error and exit with status code 1 when check fails", function () {
+    this.mockConsole.expects("error").once().withArgs(sinon.match("someerror"));
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-sorted"].action({});
+    });
+    this.mockProcess.expects("exit").once().withExactArgs(1);
+    sinon.stub(PkjUtil.prototype, "checkSorted").callsFake(function (type, cb) {
+      cb(new Error("someerror"));
+    });
     cli.exec();
   });
 });

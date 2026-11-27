@@ -121,6 +121,12 @@ Sort dependencies, dev, peer, and opt dependencies:
 pkjutil sort-alldependencies
 ```
 
+Check that dependencies, dev, peer, and opt dependencies are sorted, without modifying package.json. Exits with status code 1 and lists each unsorted dependencies type when they are not, handy as a CI step:
+
+```bash
+pkjutil check-sorted
+```
+
 Traverse dependencies, similar to 'npm ls' but listing dependency references instead of versions:
 
 ```bash
@@ -131,6 +137,14 @@ Show help guide:
 
 ```bash
 pkjutil --help
+```
+
+## Examples
+
+[examples/pkjutil-cli.sh](examples/pkjutil-cli.sh) runs each command against a copy of [examples/package.json](examples/package.json):
+
+```bash
+make test-examples
 ```
 
 ## Colophon
