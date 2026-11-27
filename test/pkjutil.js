@@ -867,15 +867,17 @@ describe("pkjutil - upgradeDependencies", function () {
       )
       .callsArgWith(2, null);
 
-    sinon.stub(PkjUtil.prototype, "_httpGet").callsFake(function (url, cb) {
-      let body;
-      if (url === "https://registry.npmjs.org/dep1/latest") {
-        body = '{"version":"0.0.2"}';
-      } else if (url === "https://registry.npmjs.org/dep2/latest") {
-        body = '{"version":"0.0.2"}';
-      }
-      cb(null, body);
-    });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        let body;
+        if (url === "https://registry.npmjs.org/dep1/latest") {
+          body = '{"version":"0.0.2"}';
+        } else if (url === "https://registry.npmjs.org/dep2/latest") {
+          body = '{"version":"0.0.2"}';
+        }
+        cb(null, body);
+      });
 
     this.pkjUtil.upgradeDependencies(null, function (err, pkg) {
       assert.isNull(err);
@@ -896,9 +898,11 @@ describe("pkjutil - upgradeDependencies", function () {
         '{"dependencies":{"dep1":"0.0.1","dep2":"0.0.2"}}',
       );
 
-    sinon.stub(PkjUtil.prototype, "_httpGet").callsFake(function (url, cb) {
-      cb(new Error("some error"));
-    });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(new Error("some error"));
+      });
 
     this.pkjUtil.upgradeDependencies(null, function (err) {
       assert.equals(err.message, "some error");
@@ -914,9 +918,11 @@ describe("pkjutil - upgradeDependencies", function () {
       .callsArgWith(1, null, '{"dependencies":{"dep1":"0.0.1"}}');
     this.mockFs.expects("writeFile").never();
 
-    sinon.stub(PkjUtil.prototype, "_httpGet").callsFake(function (url, cb) {
-      cb(null, "<html>not json</html>");
-    });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(null, "<html>not json</html>");
+      });
 
     this.pkjUtil.upgradeDependencies(null, function (err) {
       assert.match(
@@ -965,15 +971,17 @@ describe("pkjutil - upgradeDependencies", function () {
       )
       .callsArgWith(2, null);
 
-    sinon.stub(PkjUtil.prototype, "_httpGet").callsFake(function (url, cb) {
-      let body;
-      if (url === "http://someregistry/dep1/latest") {
-        body = '{"version":"0.0.2"}';
-      } else if (url === "http://someregistry/dep2/latest") {
-        body = '{"version":"0.0.2"}';
-      }
-      cb(null, body);
-    });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        let body;
+        if (url === "http://someregistry/dep1/latest") {
+          body = '{"version":"0.0.2"}';
+        } else if (url === "http://someregistry/dep2/latest") {
+          body = '{"version":"0.0.2"}';
+        }
+        cb(null, body);
+      });
 
     this.pkjUtil.upgradeDependencies(
       { registry: "http://someregistry" },
@@ -1024,15 +1032,17 @@ describe("pkjutil - upgradeDependencies", function () {
       )
       .callsArgWith(2, null);
 
-    sinon.stub(PkjUtil.prototype, "_httpGet").callsFake(function (url, cb) {
-      let body;
-      if (url === "https://registry.npmjs.org/dep1/latest") {
-        body = '{"version":"0.0.2"}';
-      } else if (url === "https://registry.npmjs.org/dep2/latest") {
-        body = '{"version":"0.0.2"}';
-      }
-      cb(null, body);
-    });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        let body;
+        if (url === "https://registry.npmjs.org/dep1/latest") {
+          body = '{"version":"0.0.2"}';
+        } else if (url === "https://registry.npmjs.org/dep2/latest") {
+          body = '{"version":"0.0.2"}';
+        }
+        cb(null, body);
+      });
 
     this.pkjUtil.upgradeDependencies(null, function (err, pkg) {
       assert.isNull(err);
@@ -1076,15 +1086,17 @@ describe("pkjutil - upgradeDependencies", function () {
       )
       .callsArgWith(2, null);
 
-    sinon.stub(PkjUtil.prototype, "_httpGet").callsFake(function (url, cb) {
-      let body;
-      if (url === "https://registry.npmjs.org/dep1/latest") {
-        body = '{"version":"0.0.2"}';
-      } else if (url === "https://registry.npmjs.org/dep2/latest") {
-        body = '{"version":"0.0.2"}';
-      }
-      cb(null, body);
-    });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        let body;
+        if (url === "https://registry.npmjs.org/dep1/latest") {
+          body = '{"version":"0.0.2"}';
+        } else if (url === "https://registry.npmjs.org/dep2/latest") {
+          body = '{"version":"0.0.2"}';
+        }
+        cb(null, body);
+      });
 
     this.pkjUtil.upgradeDependencies(null, function (err, pkg) {
       assert.isNull(err);
@@ -1111,6 +1123,185 @@ describe("pkjutil - upgradeDependencies", function () {
       assert.isUndefined(pkg.dependencies);
       assert.isUndefined(pkg.devDependencies);
       assert.isUndefined(pkg.peerDependencies);
+      done();
+    });
+  });
+});
+
+describe("pkjutil - upgradeDependencies level", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+    this.log = sinon.stub(console, "log");
+    this.pkjUtil = new PkjUtil();
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  function readPackage(mockFs, dependencies) {
+    mockFs
+      .expects("readFile")
+      .once()
+      .withArgs("package.json")
+      .callsArgWith(1, null, JSON.stringify({ dependencies: dependencies }));
+    mockFs.expects("writeFile").once().callsArgWith(2, null);
+  }
+
+  function registry(versions, latest) {
+    const metadata = { versions: {} };
+    versions.forEach(function (version) {
+      metadata.versions[version] = {};
+    });
+    if (latest) {
+      metadata["dist-tags"] = { latest: latest };
+    }
+    return JSON.stringify(metadata);
+  }
+
+  it("should upgrade to latest version with the same major number when level is minor", function (done) {
+    readPackage(this.mockFs, { dep1: "^1.2.3" });
+    const httpGet = sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(
+          null,
+          registry(
+            ["1.2.3", "1.4.0", "1.6.0", "1.7.0-beta.1", "2.0.0"],
+            "2.0.0",
+          ),
+        );
+      });
+    const log = this.log;
+    this.pkjUtil.upgradeDependencies({ level: "minor" }, function (err, pkg) {
+      assert.isNull(err);
+      assert.equals(pkg.dependencies.dep1, "^1.6.0");
+      assert.equals(
+        httpGet.firstCall.args[0],
+        "https://registry.npmjs.org/dep1",
+      );
+      assert.equals(httpGet.firstCall.args[1], {
+        Accept: "application/vnd.npm.install-v1+json",
+      });
+      assert.isTrue(
+        log.calledWithExactly(
+          "%s - %s - upgraded to %s",
+          "dep1".green,
+          "dependencies",
+          "^1.6.0",
+        ),
+      );
+      done();
+    });
+  });
+
+  it("should upgrade to latest version with the same major and minor numbers when level is patch", function (done) {
+    readPackage(this.mockFs, { dep1: "~1.2.3" });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(null, registry(["1.2.3", "1.2.5", "1.3.0"]));
+      });
+    this.pkjUtil.upgradeDependencies({ level: "patch" }, function (err, pkg) {
+      assert.isNull(err);
+      assert.equals(pkg.dependencies.dep1, "~1.2.5");
+      done();
+    });
+  });
+
+  it("should not upgrade to version newer than the latest dist-tag", function (done) {
+    readPackage(this.mockFs, { dep1: "1.2.3" });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(null, registry(["1.2.3", "1.3.0", "1.4.0"], "1.3.0"));
+      });
+    this.pkjUtil.upgradeDependencies({ level: "minor" }, function (err, pkg) {
+      assert.isNull(err);
+      assert.equals(pkg.dependencies.dep1, "1.3.0");
+      done();
+    });
+  });
+
+  it("should keep version when it is already the latest within the level", function (done) {
+    readPackage(this.mockFs, { dep1: "1.2.3" });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(null, registry(["1.2.3", "1.3.0", "2.0.0"], "2.0.0"));
+      });
+    const log = this.log;
+    this.pkjUtil.upgradeDependencies({ level: "patch" }, function (err, pkg) {
+      assert.isNull(err);
+      assert.equals(pkg.dependencies.dep1, "1.2.3");
+      assert.isTrue(
+        log.calledWithExactly(
+          "%s - %s - already latest %s",
+          "dep1".grey,
+          "dependencies",
+          "1.2.3",
+        ),
+      );
+      done();
+    });
+  });
+
+  it("should keep version when no published version is within the level", function (done) {
+    readPackage(this.mockFs, { dep1: "3.0.0" });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(null, registry(["1.0.0", "2.0.0", "not-a-version"]));
+      });
+    this.pkjUtil.upgradeDependencies({ level: "minor" }, function (err, pkg) {
+      assert.isNull(err);
+      assert.equals(pkg.dependencies.dep1, "3.0.0");
+      done();
+    });
+  });
+
+  it("should skip dependency without numeric version when level is minor", function (done) {
+    readPackage(this.mockFs, { dep1: "latest" });
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(null, registry(["1.0.0"], "1.0.0"));
+      });
+    const log = this.log;
+    this.pkjUtil.upgradeDependencies({ level: "minor" }, function (err, pkg) {
+      assert.isNull(err);
+      assert.equals(pkg.dependencies.dep1, "latest");
+      assert.isTrue(
+        log.calledWithExactly(
+          "%s - %s - skipped %s, not a version number",
+          "dep1".grey,
+          "dependencies",
+          "latest",
+        ),
+      );
+      done();
+    });
+  });
+
+  it("should request latest version without headers when level is major", function (done) {
+    readPackage(this.mockFs, { dep1: "^1.2.3" });
+    const httpGet = sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(null, '{"version":"2.0.0"}');
+      });
+    this.pkjUtil.upgradeDependencies({ level: "major" }, function (err, pkg) {
+      assert.isNull(err);
+      assert.equals(pkg.dependencies.dep1, "^2.0.0");
+      assert.equals(
+        httpGet.firstCall.args[0],
+        "https://registry.npmjs.org/dep1/latest",
+      );
+      assert.equals(httpGet.firstCall.args[1], {});
       done();
     });
   });
@@ -1149,6 +1340,24 @@ describe("pkjutil - _httpGet", function () {
         );
         assert.equals(stub.firstCall.args[1].headers, {});
         assert.isTrue(stub.firstCall.args[1].signal instanceof AbortSignal);
+        done();
+      },
+    );
+  });
+
+  it("should send request headers without modifying them", function (done) {
+    const stub = sinon.stub(globalThis, "fetch").resolves(response(200, "{}"));
+    const headers = { Accept: "application/json" };
+    this.pkjUtil._httpGet(
+      "https://user:pass@someregistry/dep1",
+      headers,
+      function (err) {
+        assert.isNull(err);
+        assert.equals(stub.firstCall.args[1].headers, {
+          Accept: "application/json",
+          Authorization: "Basic dXNlcjpwYXNz",
+        });
+        assert.equals(headers, { Accept: "application/json" });
         done();
       },
     );

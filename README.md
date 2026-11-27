@@ -55,6 +55,20 @@ Upgrade dependencies using custom registry:
 pkjutil upgrade-dependencies --registry http://someregistry
 ```
 
+Upgrade dependencies without crossing a major version, i.e. to the latest version with the same major number:
+
+```bash
+pkjutil upgrade-dependencies --level minor
+```
+
+Upgrade dependencies to the latest patch version only, i.e. with the same major and minor numbers:
+
+```bash
+pkjutil upgrade-dependencies --level patch
+```
+
+The `--level` option defaults to `major`, which upgrades to the latest version. Pre-release versions and versions newer than the registry's `latest` tag are never picked, and dependencies without a numeric `major.minor.patch` version (e.g. `latest`, `1.x`) are skipped on `minor` and `patch` levels.
+
 Upgrade dependencies through a proxy set in `http_proxy` / `https_proxy` environment variables (requires a Node.js version that supports `NODE_USE_ENV_PROXY`):
 
 ```bash

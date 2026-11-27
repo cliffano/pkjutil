@@ -42,10 +42,12 @@
     "upgrade-dependencies": {
       "desc": "Upgrade all dependencies to latest version",
       "options": [
-        { "arg": "-r, --registry <registry>", "desc": "npm registry URL" }
+        { "arg": "-r, --registry <registry>", "desc": "npm registry URL" },
+        { "arg": "-l, --level <level>", "desc": "How far to upgrade: major upgrades to the latest version, minor keeps the major number, patch keeps the major and minor numbers", "choices": [ "major", "minor", "patch" ], "action": "major" }
       ],
       "examples": [
-        "pkjutil upgrade-dependencies --registry http://user:pass@registry:port"
+        "pkjutil upgrade-dependencies --registry http://user:pass@registry:port",
+        "pkjutil upgrade-dependencies --level minor"
       ]
     },
     "list-dependencies": {

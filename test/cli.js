@@ -476,17 +476,21 @@ describe("cli - upgrade-dependencies", function () {
     sinon.restore();
   });
 
-  it("should pass file and registry options when upgrade-dependencies is called with registry option", function () {
+  it("should pass file, registry, and level options when upgrade-dependencies is called with registry and level options", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["upgrade-dependencies"].action({
         registry: "http://someregistry",
+        level: "minor",
       });
     });
     sinon
       .stub(PkjUtil.prototype, "upgradeDependencies")
       .callsFake(function (opts, cb) {
         assert.equals(this.file, "somepackage.json");
-        assert.equals(opts, { registry: "http://someregistry" });
+        assert.equals(opts, {
+          registry: "http://someregistry",
+          level: "minor",
+        });
         cb(null);
       });
     cli.exec();

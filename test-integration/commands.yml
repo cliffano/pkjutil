@@ -130,6 +130,23 @@
   exitcode: 0
   output: '.*[a|m|z].* - dependencies - upgraded to ~[0-9].[0-9].[0-9]'
 
+- description: Command upgrade-dependencies with patch level should upgrade dependencies within the same major and minor numbers
+  command: |-
+    ../../../../../bin/pkjutil.js --file levels.json upgrade-dependencies --level patch && grep -qE '"async": "~2[.]6[.][0-9]+"' levels.json && grep -qE '"semver": ".6[.]0[.][0-9]+"' levels.json
+  exitcode: 0
+  output: 'async - dependencies - upgraded to ~2\.6\.'
+
+- description: Command upgrade-dependencies with minor level should upgrade dependencies within the same major number
+  command: |-
+    ../../../../../bin/pkjutil.js --file levels.json upgrade-dependencies --level minor && grep -qE '"async": "~2[.][0-9]+[.][0-9]+"' levels.json && grep -qE '"semver": ".6[.][1-9][0-9]*[.][0-9]+"' levels.json
+  exitcode: 0
+  output: 'semver - dependencies - upgraded to \^6\.'
+
+- description: Command upgrade-dependencies should fail when level is invalid
+  command: '{pkjutil} upgrade-dependencies --level huge'
+  exitcode: 1
+  output: 'Allowed choices are major, minor, patch'
+
 - description: Command upgrade-dependencies should fail when registry does not exist
   command: '{pkjutil} upgrade-dependencies --registry http://inexistingregistry:12345'
   exitcode: 1
