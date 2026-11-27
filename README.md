@@ -43,6 +43,13 @@ Upgrade major version number:
 pkjutil upgrade-version-major
 ```
 
+Run any command against multiple package.json files by passing a glob pattern to `--file`, quoted so that the shell doesn't expand it. Each file is processed in turn under a `== <file>` header line, `node_modules` directories are skipped, and the command exits with status code 1 when any of the files fails:
+
+```bash
+pkjutil --file 'packages/*/package.json' upgrade-version-minor
+pkjutil --file '**/package.json' check-sorted
+```
+
 Upgrade dependencies:
 
 ```bash
@@ -153,7 +160,7 @@ Check that dependencies, dev, peer, and opt dependencies are sorted, without mod
 pkjutil check-sorted
 ```
 
-Traverse dependencies, similar to 'npm ls' but listing dependency references instead of versions:
+Traverse dependencies, similar to 'npm ls' but listing dependency references instead of versions, of the packages installed in the directory of the package.json file:
 
 ```bash
 pkjutil traverse-dependencies

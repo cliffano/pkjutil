@@ -55,6 +55,30 @@
   exitcode: 1
   output: 'dependencies are not sorted, a should come before z'
 
+- description: Command list-dependencies with a glob file pattern should list dependencies of each matching file
+  command: |-
+    ../../../../../bin/pkjutil.js --file 'workspace/*/package.json' list-dependencies
+  exitcode: 0
+  output: '== workspace/app1/package.json\nalpha\n== workspace/app2/package.json\nbeta'
+
+- description: Command upgrade-version with a glob file pattern should upgrade each matching file
+  command: |-
+    ../../../../../bin/pkjutil.js --file 'workspace/*/package.json' upgrade-version && grep -q '"version": "1.0.1"' workspace/app1/package.json && grep -q '"version": "2.0.1"' workspace/app2/package.json
+  exitcode: 0
+  output: 'Upgraded version to 1.0.1\n== workspace/app2/package.json\nUpgraded version to 2.0.1'
+
+- description: Command list-dependencies with a glob file pattern should fail when any matching file fails
+  command: |-
+    ../../../../../bin/pkjutil.js --file 'workspace/*/*.json' list-dependencies
+  exitcode: 1
+  output: 'Unable to parse workspace/app3/invalid.json[\s\S]*1 of 3 files failed'
+
+- description: Command list-dependencies should fail when no file matches the glob file pattern
+  command: |-
+    ../../../../../bin/pkjutil.js --file 'nope/*.json' list-dependencies
+  exitcode: 1
+  output: 'No file matches nope/\*\.json'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

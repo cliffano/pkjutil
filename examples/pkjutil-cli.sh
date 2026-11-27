@@ -3,8 +3,10 @@ set -o nounset
 
 # Each command runs against a copy of package.json in the stage directory,
 # so the example file stays untouched.
-mkdir -p ../stage/test-examples/
+mkdir -p ../stage/test-examples/apps/web/ ../stage/test-examples/apps/api/
 cp package.json ../stage/test-examples/package.json
+cp package.json ../stage/test-examples/apps/web/package.json
+cp package.json ../stage/test-examples/apps/api/package.json
 pkjutil="../bin/pkjutil.js --file ../stage/test-examples/package.json"
 
 run_command() {
@@ -29,4 +31,5 @@ run_command "Upgrade dependencies except semver" "${pkjutil} upgrade-dependencie
 run_command "Upgrade dependencies to the latest patch version" "${pkjutil} upgrade-dependencies --level patch"
 run_command "Upgrade dependencies without crossing a major version" "${pkjutil} upgrade-dependencies --level minor"
 run_command "Upgrade dependencies to latest version" "${pkjutil} upgrade-dependencies"
+run_command "Upgrade minor version number of multiple package.json files matching a glob pattern" "../bin/pkjutil.js --file '../stage/test-examples/apps/*/package.json' upgrade-version-minor"
 run_command "Show the resulting package.json" "cat ../stage/test-examples/package.json"

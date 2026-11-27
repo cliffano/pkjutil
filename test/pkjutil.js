@@ -1,5 +1,6 @@
 "use strict";
 import fs from "fs";
+import p from "path";
 import referee from "@sinonjs/referee";
 import sinon from "sinon";
 import PkjUtil from "../lib/pkjutil.js";
@@ -381,6 +382,27 @@ describe("pkjutil - traverseDependencies", function () {
       });
       done();
     });
+  });
+
+  it("should read installed packages in the directory of the package file", function (done) {
+    this.mockFs
+      .expects("existsSync")
+      .once()
+      .withArgs("some/dir/package.json")
+      .returns(true);
+    sinon
+      .stub(PkjUtil.prototype, "_readInstalled")
+      .callsFake(function (dir, cb) {
+        assert.equals(dir, p.resolve("some/dir"));
+        cb(null, []);
+      });
+    new PkjUtil("some/dir/package.json").traverseDependencies(
+      function (err, result) {
+        assert.isNull(err);
+        assert.equals(result, {});
+        done();
+      },
+    );
   });
 
   it("should read installed packages when only node_modules exists", function (done) {

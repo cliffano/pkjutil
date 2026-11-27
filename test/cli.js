@@ -2,6 +2,7 @@
 /* eslint no-unused-vars: 0 */
 import bag from "bagofcli";
 import { program as commander } from "commander";
+import fs from "fs";
 import referee from "@sinonjs/referee";
 import sinon from "sinon";
 import cli from "../lib/cli.js";
@@ -37,6 +38,123 @@ describe("cli - exec", function () {
       done();
     });
     cli.exec();
+  });
+});
+
+describe("cli - multiple files", function () {
+  beforeEach(function () {
+    this.log = sinon.stub(console, "log");
+    this.error = sinon.stub(console, "error");
+  });
+
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  // wait for the series of files to be processed, then check the outcome
+  function whenDone(check, done) {
+    setImmediate(function () {
+      sinon.restore();
+      check();
+      done();
+    });
+  }
+
+  it("should run command against each matching file in alphabetical order under a header", function (done) {
+    sinon.stub(commander, "opts").returns({ file: "*/package.json" });
+    const globSync = sinon
+      .stub(fs, "globSync")
+      .returns(["b/package.json", "a/package.json"]);
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["list-dependencies"].action({});
+    });
+    sinon
+      .stub(PkjUtil.prototype, "listDependencies")
+      .callsFake(function (type, cb) {
+        cb(null, [this.file.replace("/package.json", "dep")]);
+      });
+    cli.exec();
+    const log = this.log;
+    whenDone(function () {
+      assert.equals(globSync.firstCall.args[0], "*/package.json");
+      const exclude = globSync.firstCall.args[1].exclude;
+      assert.isTrue(exclude("node_modules"));
+      assert.isTrue(exclude("a/node_modules"));
+      assert.isFalse(exclude("a/lib"));
+      assert.equals(
+        log.args.map(function (args) {
+          return args.join(" ");
+        }),
+        ["== %s a/package.json", "adep", "== %s b/package.json", "bdep"],
+      );
+      assert.equals(process.exitCode, 0);
+    }, done);
+  });
+
+  it("should continue with the next file and exit with status code 1 when a file fails", function (done) {
+    sinon.stub(commander, "opts").returns({ file: "*/package.json" });
+    sinon
+      .stub(fs, "globSync")
+      .returns(["a/package.json", "b/package.json", "c/package.json"]);
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["set-node-engine"].action({ args: [">= 22"] });
+    });
+    const files = [];
+    sinon
+      .stub(PkjUtil.prototype, "setNodeEngine")
+      .callsFake(function (version, cb) {
+        files.push(this.file);
+        cb(this.file === "b/package.json" ? new Error("someerror") : null);
+      });
+    cli.exec();
+    const error = this.error;
+    whenDone(function () {
+      assert.equals(files, [
+        "a/package.json",
+        "b/package.json",
+        "c/package.json",
+      ]);
+      assert.equals(error.callCount, 2);
+      assert.isTrue(error.firstCall.args[0].includes("someerror"));
+      assert.isTrue(error.secondCall.args[0].includes("1 of 3 files failed"));
+      assert.equals(process.exitCode, 1);
+    }, done);
+  });
+
+  it("should exit with status code 1 when no file matches the pattern", function (done) {
+    sinon.stub(commander, "opts").returns({ file: "nope/*.json" });
+    sinon.stub(fs, "globSync").returns([]);
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["list-dependencies"].action({});
+    });
+    const listDependencies = sinon.stub(PkjUtil.prototype, "listDependencies");
+    cli.exec();
+    const error = this.error;
+    whenDone(function () {
+      assert.isTrue(listDependencies.notCalled);
+      assert.isTrue(
+        error.firstCall.args[0].includes("No file matches nope/*.json"),
+      );
+      assert.equals(process.exitCode, 1);
+    }, done);
+  });
+
+  it("should not expand file path without glob characters", function () {
+    sinon.stub(commander, "opts").returns({ file: "some/package.json" });
+    const globSync = sinon.stub(fs, "globSync");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["list-dependencies"].action({});
+    });
+    sinon
+      .stub(PkjUtil.prototype, "listDependencies")
+      .callsFake(function (type, cb) {
+        assert.equals(this.file, "some/package.json");
+        cb(null, []);
+      });
+    cli.exec();
+    assert.isTrue(globSync.notCalled);
+    assert.equals(process.exitCode, 0);
   });
 });
 
