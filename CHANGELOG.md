@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add check-sorted command to check that dependencies are sorted without modifying package.json
 - Add examples/pkjutil-cli.sh example script
 
+### Fixed
+- Fix long command output, e.g. traverse-dependencies, being cut short when piped to a busy reader, by letting the process exit once output is flushed instead of calling process.exit
+
 ## 3.0.0 - 2026-11-27
 ### Changed
 - Change module type to ESM

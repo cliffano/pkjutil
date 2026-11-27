@@ -44,14 +44,13 @@ describe("cli - list-*", function () {
   beforeEach(function () {
     sinon.stub(commander, "opts").returns({ file: "somepackage.json" });
     this.mockConsole = sinon.mock(console);
-    this.mockProcess = sinon.mock(process);
   });
 
   afterEach(function () {
     try {
       this.mockConsole.verify();
-      this.mockProcess.verify();
     } finally {
+      process.exitCode = undefined;
       sinon.restore();
     }
   });
@@ -62,7 +61,6 @@ describe("cli - list-*", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["list-dependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "listDependencies")
       .callsFake(function (type, cb) {
@@ -71,6 +69,7 @@ describe("cli - list-*", function () {
         cb(null, ["dep1", "dep2"]);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should list dev dependencies", function () {
@@ -79,7 +78,6 @@ describe("cli - list-*", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["list-devdependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "listDependencies")
       .callsFake(function (type, cb) {
@@ -88,6 +86,7 @@ describe("cli - list-*", function () {
         cb(null, ["dep1", "dep2"]);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should list peer dependencies", function () {
@@ -96,7 +95,6 @@ describe("cli - list-*", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["list-peerdependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "listDependencies")
       .callsFake(function (type, cb) {
@@ -105,6 +103,7 @@ describe("cli - list-*", function () {
         cb(null, ["dep1", "dep2"]);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should list opt dependencies", function () {
@@ -113,7 +112,6 @@ describe("cli - list-*", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["list-optdependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "listDependencies")
       .callsFake(function (type, cb) {
@@ -122,6 +120,7 @@ describe("cli - list-*", function () {
         cb(null, ["dep1", "dep2"]);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should list all dependencies", function () {
@@ -130,7 +129,6 @@ describe("cli - list-*", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["list-alldependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "listDependencies")
       .callsFake(function (type, cb) {
@@ -139,6 +137,7 @@ describe("cli - list-*", function () {
         cb(null, ["dep1", "dep2"]);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 });
 
@@ -146,7 +145,6 @@ describe("cli - sort-*", function () {
   beforeEach(function () {
     sinon.stub(commander, "opts").returns({ file: "somepackage.json" });
     this.mockConsole = sinon.mock(console);
-    this.mockProcess = sinon.mock(process);
 
     this.mockConsole.expects("log").once().withExactArgs("Dependencies sorted");
   });
@@ -154,8 +152,8 @@ describe("cli - sort-*", function () {
   afterEach(function () {
     try {
       this.mockConsole.verify();
-      this.mockProcess.verify();
     } finally {
+      process.exitCode = undefined;
       sinon.restore();
     }
   });
@@ -164,7 +162,6 @@ describe("cli - sort-*", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["sort-dependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "sortDependencies")
       .callsFake(function (type, cb) {
@@ -173,13 +170,13 @@ describe("cli - sort-*", function () {
         cb(null, {});
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should sort dev dependencies", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["sort-devdependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "sortDependencies")
       .callsFake(function (type, cb) {
@@ -188,13 +185,13 @@ describe("cli - sort-*", function () {
         cb(null, {});
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should sort peer dependencies", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["sort-peerdependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "sortDependencies")
       .callsFake(function (type, cb) {
@@ -203,13 +200,13 @@ describe("cli - sort-*", function () {
         cb(null, {});
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should sort opt dependencies", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["sort-optdependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "sortDependencies")
       .callsFake(function (type, cb) {
@@ -218,13 +215,13 @@ describe("cli - sort-*", function () {
         cb(null, {});
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should sort all dependencies", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["sort-alldependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "sortDependencies")
       .callsFake(function (type, cb) {
@@ -233,6 +230,7 @@ describe("cli - sort-*", function () {
         cb(null, {});
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 });
 
@@ -240,14 +238,13 @@ describe("cli - check-sorted", function () {
   beforeEach(function () {
     sinon.stub(commander, "opts").returns({ file: "somepackage.json" });
     this.mockConsole = sinon.mock(console);
-    this.mockProcess = sinon.mock(process);
   });
 
   afterEach(function () {
     try {
       this.mockConsole.verify();
-      this.mockProcess.verify();
     } finally {
+      process.exitCode = undefined;
       sinon.restore();
     }
   });
@@ -260,13 +257,13 @@ describe("cli - check-sorted", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["check-sorted"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon.stub(PkjUtil.prototype, "checkSorted").callsFake(function (type, cb) {
       assert.equals(this.file, "somepackage.json");
       assert.isNull(type);
       cb(null, []);
     });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should log each problem and exit with status code 1 when dependencies are not sorted", function () {
@@ -279,11 +276,11 @@ describe("cli - check-sorted", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["check-sorted"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(1);
     sinon.stub(PkjUtil.prototype, "checkSorted").callsFake(function (type, cb) {
       cb(null, ["problem1", "problem2"]);
     });
     cli.exec();
+    assert.equals(process.exitCode, 1);
   });
 
   it("should use singular problem count when there is one problem", function () {
@@ -295,11 +292,11 @@ describe("cli - check-sorted", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["check-sorted"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(1);
     sinon.stub(PkjUtil.prototype, "checkSorted").callsFake(function (type, cb) {
       cb(null, ["problem1"]);
     });
     cli.exec();
+    assert.equals(process.exitCode, 1);
   });
 
   it("should log error and exit with status code 1 when check fails", function () {
@@ -307,25 +304,24 @@ describe("cli - check-sorted", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["check-sorted"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(1);
     sinon.stub(PkjUtil.prototype, "checkSorted").callsFake(function (type, cb) {
       cb(new Error("someerror"));
     });
     cli.exec();
+    assert.equals(process.exitCode, 1);
   });
 });
 
 describe("cli - traverse-dependencies", function () {
   beforeEach(function () {
     this.mockConsole = sinon.mock(console);
-    this.mockProcess = sinon.mock(process);
   });
 
   afterEach(function () {
     try {
       this.mockConsole.verify();
-      this.mockProcess.verify();
     } finally {
+      process.exitCode = undefined;
       sinon.restore();
     }
   });
@@ -343,7 +339,6 @@ describe("cli - traverse-dependencies", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["traverse-dependencies"].action({});
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "traverseDependencies")
       .callsFake(function (cb) {
@@ -357,6 +352,7 @@ describe("cli - traverse-dependencies", function () {
         cb(null, result);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 });
 
@@ -364,14 +360,13 @@ describe("cli - upgrade-version-*", function () {
   beforeEach(function () {
     sinon.stub(commander, "opts").returns({ file: "somepackage.json" });
     this.mockConsole = sinon.mock(console);
-    this.mockProcess = sinon.mock(process);
   });
 
   afterEach(function () {
     try {
       this.mockConsole.verify();
-      this.mockProcess.verify();
     } finally {
+      process.exitCode = undefined;
       sinon.restore();
     }
   });
@@ -384,7 +379,6 @@ describe("cli - upgrade-version-*", function () {
       .expects("log")
       .once()
       .withExactArgs("Upgraded version to %s", "0.0.1");
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "upgradeVersion")
       .callsFake(function (type, cb) {
@@ -393,6 +387,7 @@ describe("cli - upgrade-version-*", function () {
         cb(null, { version: "0.0.1" });
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should log the upgraded version only when upgrade-version-patch is called with parsable option", function () {
@@ -402,7 +397,6 @@ describe("cli - upgrade-version-*", function () {
       });
     });
     this.mockConsole.expects("log").once().withExactArgs("0.0.1");
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "upgradeVersion")
       .callsFake(function (type, cb) {
@@ -411,6 +405,7 @@ describe("cli - upgrade-version-*", function () {
         cb(null, { version: "0.0.1" });
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should pass minor type and log upgraded version when upgrade-version-minor is called", function () {
@@ -421,7 +416,6 @@ describe("cli - upgrade-version-*", function () {
       .expects("log")
       .once()
       .withExactArgs("Upgraded version to %s", "0.1.0");
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "upgradeVersion")
       .callsFake(function (type, cb) {
@@ -430,6 +424,7 @@ describe("cli - upgrade-version-*", function () {
         cb(null, { version: "0.1.0" });
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should pass major type and log upgraded version when upgrade-version-major is called", function () {
@@ -440,7 +435,6 @@ describe("cli - upgrade-version-*", function () {
       .expects("log")
       .once()
       .withExactArgs("Upgraded version to %s", "1.0.0");
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "upgradeVersion")
       .callsFake(function (type, cb) {
@@ -449,6 +443,7 @@ describe("cli - upgrade-version-*", function () {
         cb(null, { version: "1.0.0" });
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 
   it("should pass patch type and log upgraded version when upgrade-version alias is called", function () {
@@ -459,7 +454,6 @@ describe("cli - upgrade-version-*", function () {
       .expects("log")
       .once()
       .withExactArgs("Upgraded version to %s", "0.0.1");
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "upgradeVersion")
       .callsFake(function (type, cb) {
@@ -468,21 +462,18 @@ describe("cli - upgrade-version-*", function () {
         cb(null, { version: "0.0.1" });
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 });
 
 describe("cli - upgrade-dependencies", function () {
   beforeEach(function () {
     sinon.stub(commander, "opts").returns({ file: "somepackage.json" });
-    this.mockProcess = sinon.mock(process);
   });
 
   afterEach(function () {
-    try {
-      this.mockProcess.verify();
-    } finally {
-      sinon.restore();
-    }
+    process.exitCode = undefined;
+    sinon.restore();
   });
 
   it("should pass file and registry options when upgrade-dependencies is called with registry option", function () {
@@ -491,7 +482,6 @@ describe("cli - upgrade-dependencies", function () {
         registry: "http://someregistry",
       });
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "upgradeDependencies")
       .callsFake(function (opts, cb) {
@@ -500,27 +490,20 @@ describe("cli - upgrade-dependencies", function () {
         cb(null);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 });
 
 describe("cli - set-node-engine", function () {
-  beforeEach(function () {
-    this.mockProcess = sinon.mock(process);
-  });
-
   afterEach(function () {
-    try {
-      this.mockProcess.verify();
-    } finally {
-      sinon.restore();
-    }
+    process.exitCode = undefined;
+    sinon.restore();
   });
 
   it("should pass version and exit when set-node-engine is called", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["set-node-engine"].action({ args: [">= 4.0"] });
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "setNodeEngine")
       .callsFake(function (version, cb) {
@@ -528,6 +511,22 @@ describe("cli - set-node-engine", function () {
         cb(null);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should set exit code without calling process.exit so that pending output is flushed", function () {
+    const exit = sinon.stub(process, "exit");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["set-node-engine"].action({ args: [">= 4.0"] });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "setNodeEngine")
+      .callsFake(function (version, cb) {
+        cb(null);
+      });
+    cli.exec();
+    assert.equals(process.exitCode, 0);
+    assert.isTrue(exit.notCalled);
   });
 
   it("should use the file from global option when file option is specified", function () {
@@ -535,7 +534,6 @@ describe("cli - set-node-engine", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["set-node-engine"].action({ args: [">= 4.0"] });
     });
-    this.mockProcess.expects("exit").once().withExactArgs(0);
     sinon
       .stub(PkjUtil.prototype, "setNodeEngine")
       .callsFake(function (version, cb) {
@@ -544,5 +542,6 @@ describe("cli - set-node-engine", function () {
         cb(null);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
   });
 });
