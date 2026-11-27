@@ -476,11 +476,12 @@ describe("cli - upgrade-dependencies", function () {
     sinon.restore();
   });
 
-  it("should pass file, registry, and level options when upgrade-dependencies is called with registry and level options", function () {
+  it("should pass file, registry, level, and exclude options when upgrade-dependencies is called with those options", function () {
     sinon.stub(bag, "command").value(function (base, actions) {
       actions.commands["upgrade-dependencies"].action({
         registry: "http://someregistry",
         level: "minor",
+        exclude: " dep1, ,dep2 ",
       });
     });
     sinon
@@ -490,10 +491,55 @@ describe("cli - upgrade-dependencies", function () {
         assert.equals(opts, {
           registry: "http://someregistry",
           level: "minor",
+          exclude: ["dep1", "dep2"],
+          dryRun: undefined,
         });
         cb(null);
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
+  });
+});
+
+describe("cli - upgrade-dependencies dry run", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should log that package file is not modified when dry run is enabled", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["upgrade-dependencies"].action({ dryRun: true });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "upgradeDependencies")
+      .callsFake(function (opts, cb) {
+        assert.equals(opts.exclude, []);
+        assert.isTrue(opts.dryRun);
+        cb(null, {});
+      });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(
+      log.calledOnceWithExactly("Dry run, %s is not modified", "package.json"),
+    );
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should not log dry run message when dry run is not enabled", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["upgrade-dependencies"].action({});
+    });
+    sinon
+      .stub(PkjUtil.prototype, "upgradeDependencies")
+      .callsFake(function (opts, cb) {
+        cb(null, {});
+      });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(log.notCalled);
     assert.equals(process.exitCode, 0);
   });
 });

@@ -1287,6 +1287,56 @@ describe("pkjutil - upgradeDependencies level", function () {
     });
   });
 
+  it("should not write package.json when dry run is enabled", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .withArgs("package.json")
+      .callsArgWith(1, null, '{"dependencies":{"dep1":"1.0.0"}}');
+    this.mockFs.expects("writeFile").never();
+    sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(null, '{"version":"2.0.0"}');
+      });
+    this.pkjUtil.upgradeDependencies({ dryRun: true }, function (err, pkg) {
+      assert.isNull(err);
+      assert.equals(pkg.dependencies.dep1, "2.0.0");
+      done();
+    });
+  });
+
+  it("should keep excluded dependencies without requesting the registry", function (done) {
+    readPackage(this.mockFs, { dep1: "1.0.0", dep2: "1.0.0" });
+    const httpGet = sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        cb(null, '{"version":"2.0.0"}');
+      });
+    const log = this.log;
+    this.pkjUtil.upgradeDependencies(
+      { exclude: ["dep1"] },
+      function (err, pkg) {
+        assert.isNull(err);
+        assert.equals(pkg.dependencies, { dep1: "1.0.0", dep2: "2.0.0" });
+        assert.equals(httpGet.callCount, 1);
+        assert.equals(
+          httpGet.firstCall.args[0],
+          "https://registry.npmjs.org/dep2/latest",
+        );
+        assert.isTrue(
+          log.calledWithExactly(
+            "%s - %s - excluded, kept %s",
+            "dep1".grey,
+            "dependencies",
+            "1.0.0",
+          ),
+        );
+        done();
+      },
+    );
+  });
+
   it("should request latest version without headers when level is major", function (done) {
     readPackage(this.mockFs, { dep1: "^1.2.3" });
     const httpGet = sinon

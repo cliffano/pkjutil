@@ -125,6 +125,18 @@
     ../../../../../bin/pkjutil.js --file noengines.json set-node-engine ">= 22.0.0" && grep -q '"node": ">= 22.0.0"' noengines.json
   exitcode: 0
 
+- description: Command upgrade-dependencies with dry-run flag should display upgrades without modifying package file
+  command: |-
+    cp somepackage.json before-dry-run.json && {pkjutil} upgrade-dependencies --dry-run && cmp somepackage.json before-dry-run.json
+  exitcode: 0
+  output: 'a - dependencies - upgraded to ~[0-9]+[.][0-9]+[.][0-9]+[\s\S]*Dry run, somepackage.json is not modified'
+
+- description: Command upgrade-dependencies with exclude option should keep excluded dependencies
+  command: |-
+    {pkjutil} upgrade-dependencies --exclude z,m && grep -q '"z": "~0.0.1"' somepackage.json && grep -q '"m": "~0.0.1"' somepackage.json && ! grep -q '"a": "~0.0.1"' somepackage.json
+  exitcode: 0
+  output: 'z - dependencies - excluded, kept ~0.0.1'
+
 - description: Command upgrade-dependencies should upgrade dependencies
   command: '{pkjutil} upgrade-dependencies'
   exitcode: 0

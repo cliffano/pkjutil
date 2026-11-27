@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add check-sorted command to check that dependencies are sorted without modifying package.json
 - Add examples/pkjutil-cli.sh example script
 - Add --level option to upgrade-dependencies to limit upgrades to minor or patch versions
+- Add --dry-run and --exclude options to upgrade-dependencies to preview upgrades and keep some dependencies as they are
 
 ### Fixed
 - Fix long command output, e.g. traverse-dependencies, being cut short when piped to a busy reader, by letting the process exit once output is flushed instead of calling process.exit
