@@ -2814,3 +2814,82 @@ describe("pkjutil - _httpGet", function () {
     });
   });
 });
+
+describe("pkjutil - removeDependencies", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  const PKG =
+    '{"name":"a","dependencies":{"x":"1.0.0","y":"2.0.0"},"devDependencies":{"m":"1.0.0"},"peerDependencies":{"x":"^1.0.0"},"peerDependenciesMeta":{"x":{"optional":true}},"optionalDependencies":{"o":"1.0.0"}}';
+
+  it("should remove dependencies from every type and remove types left empty", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
+    this.mockFs
+      .expects("writeFile")
+      .once()
+      .withArgs(
+        "package.json",
+        JSON.stringify(
+          {
+            name: "a",
+            dependencies: { y: "2.0.0" },
+            optionalDependencies: { o: "1.0.0" },
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+      .callsArgWith(2, null);
+    new PkjUtil().removeDependencies(["x", "m"], function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "x - dependencies - removed",
+        "x - peerDependencies - removed",
+        "x - peerDependenciesMeta - removed",
+        "m - devDependencies - removed",
+      ]);
+      done();
+    });
+  });
+
+  it("should remove optional dependencies", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
+    this.mockFs.expects("writeFile").once().callsArgWith(2, null);
+    new PkjUtil().removeDependencies(["o"], function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, ["o - optionalDependencies - removed"]);
+      done();
+    });
+  });
+
+  it("should pass error to callback without writing package.json when any name is not a dependency", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
+    this.mockFs.expects("writeFile").never();
+    new PkjUtil().removeDependencies(
+      ["y", "nope", "name"],
+      function (err, messages) {
+        assert.equals(err.message, "nope, name is not a dependency");
+        assert.isUndefined(messages);
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when no name is specified", function (done) {
+    this.mockFs.expects("readFile").never();
+    new PkjUtil().removeDependencies([], function (err, messages) {
+      assert.equals(err.message, "No dependency name specified");
+      assert.isUndefined(messages);
+      done();
+    });
+  });
+});

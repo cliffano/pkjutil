@@ -88,6 +88,13 @@
         { "arg": "-d, --dry-run", "desc": "Display the changes without modifying package.json" }
       ]
     },
+    "remove-dependency": {
+      "desc": "Remove dependencies from every dependencies type without running npm, nothing is removed when any of them is not a dependency",
+      "examples": [
+        "pkjutil remove-dependency lodash",
+        "pkjutil remove-dependency lodash async"
+      ]
+    },
     "list-dependencies": {
       "desc": "List dependencies",
       "options": [

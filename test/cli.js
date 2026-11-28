@@ -1207,6 +1207,30 @@ describe("cli - sync-lockfile-versions", function () {
   });
 });
 
+describe("cli - remove-dependency", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should pass names and log each message", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["remove-dependency"].action({ args: ["x", "y"] });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "removeDependencies")
+      .callsFake(function (names, cb) {
+        assert.equals(names, ["x", "y"]);
+        cb(null, ["message1"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [["message1"]]);
+    assert.equals(process.exitCode, 0);
+  });
+});
+
 describe("cli - set-node-engine", function () {
   afterEach(function () {
     process.exitCode = undefined;

@@ -1,0 +1,14 @@
+{
+  "name": "removable",
+  "version": "1.0.0",
+  "dependencies": {
+    "alpha": "^1.0.0",
+    "beta": "^2.0.0"
+  },
+  "devDependencies": {
+    "gamma": "^3.0.0"
+  },
+  "peerDependencies": {
+    "alpha": "^1.0.0"
+  }
+}

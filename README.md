@@ -206,6 +206,12 @@ Normalise package.json: remove empty dependencies fields, expand a repository sh
 pkjutil normalise
 ```
 
+Remove dependencies from package.json without running npm, from dependencies, dev, peer, optional, and opt dependencies, along with their `peerDependenciesMeta` entries. A dependencies type left empty is removed too. Nothing is removed when any of the names is not a dependency:
+
+```bash
+pkjutil remove-dependency lodash async
+```
+
 Check that dependencies, dev, peer, and opt dependencies are sorted, without modifying package.json. Exits with status code 1 and lists each unsorted dependencies type when they are not, handy as a CI step:
 
 ```bash

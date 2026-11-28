@@ -209,6 +209,23 @@
   exitcode: 0
   output: 'Nothing to normalise'
 
+- description: Command remove-dependency should fail without removing anything when any name is not a dependency
+  command: |-
+    ../../../../../bin/pkjutil.js --file removable.json remove-dependency alpha nope; grep -q '"alpha"' removable.json
+  exitcode: 0
+  output: 'nope is not a dependency'
+
+- description: Command remove-dependency should remove dependencies from every dependencies type
+  command: |-
+    ../../../../../bin/pkjutil.js --file removable.json remove-dependency alpha gamma && ! grep -qE '"(alpha|gamma|devDependencies|peerDependencies)"' removable.json
+  exitcode: 0
+  output: 'alpha - dependencies - removed\nalpha - peerDependencies - removed\ngamma - devDependencies - removed'
+
+- description: Command remove-dependency should fail when no name is specified
+  command: '../../../../../bin/pkjutil.js --file removable.json remove-dependency'
+  exitcode: 1
+  output: 'No dependency name specified'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0
