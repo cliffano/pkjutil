@@ -124,6 +124,25 @@
     "check-duplicates": {
       "desc": "Check for dependencies declared in more than one dependencies type, or with a dev version that doesn't satisfy its peer range, exit with status code 1 when there is any"
     },
+    "check-unused": {
+      "desc": "Check for dependencies that are not imported by any source file in the package.json directory, exit with status code 1 when there is any",
+      "options": [
+        { "arg": "--dev", "desc": "Also check dev dependencies, dev tools only run from scripts are reported as unused" },
+        { "arg": "-i, --ignore <dirs>", "desc": "Comma separated names of directories to skip, node_modules and directories starting with a dot are always skipped" }
+      ],
+      "examples": [
+        "pkjutil check-unused --ignore dist,coverage"
+      ]
+    },
+    "check-missing": {
+      "desc": "Check for packages imported by source files in the package.json directory but not declared as dependencies, exit with status code 1 when there is any",
+      "options": [
+        { "arg": "-i, --ignore <dirs>", "desc": "Comma separated names of directories to skip, node_modules and directories starting with a dot are always skipped" }
+      ],
+      "examples": [
+        "pkjutil check-missing --ignore dist,coverage"
+      ]
+    },
     "check-consistency": {
       "desc": "Check that each dependency is declared with the same version across the package.json files matching the --file glob pattern, exit with status code 1 when it is not",
       "examples": [

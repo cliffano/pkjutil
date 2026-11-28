@@ -1,0 +1,12 @@
+{
+  "name": "imports",
+  "version": "1.0.0",
+  "dependencies": {
+    "used": "^1.0.0",
+    "unused": "^1.0.0"
+  },
+  "devDependencies": {
+    "devtool": "^1.0.0",
+    "devunused": "^1.0.0"
+  }
+}

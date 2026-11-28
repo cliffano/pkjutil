@@ -38,4 +38,6 @@ run_command "Upgrade minor version number of multiple package.json files matchin
 run_command "Check that licenses of pkjutil's own installed packages are not GPL" "cd .. && bin/pkjutil.js check-licenses --deny GPL-3.0,AGPL-3.0; cd examples"
 run_command "Check that dependency versions are consistent across multiple package.json files" "../bin/pkjutil.js --file '../stage/test-examples/apps/*/package.json' check-consistency"
 run_command "Check that pkjutil's own node engine range is supported by its installed packages" "cd .. && bin/pkjutil.js check-engines; cd examples"
+run_command "Check that pkjutil's own dependencies are all imported" "cd .. && bin/pkjutil.js check-unused --dev; cd examples"
+run_command "Check that pkjutil's own imported packages are all declared" "cd .. && bin/pkjutil.js check-missing --ignore stage; cd examples"
 run_command "Show the resulting package.json" "cat ../stage/test-examples/package.json"

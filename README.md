@@ -191,6 +191,18 @@ Check for duplicate dependencies: a dependency in more than one of dependencies,
 pkjutil check-duplicates
 ```
 
+Check for dependencies that are not imported by any source file (`.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, `.tsx`) in the package.json directory, using a static scan of `import`, `export ... from`, `require()`, and `import()`. dependencies and optionalDependencies are checked, `--dev` also checks devDependencies, though dev tools that are only run from scripts are then reported as unused. `node_modules` and directories starting with a dot are skipped, `--ignore` skips more directories:
+
+```bash
+pkjutil check-unused --ignore dist,coverage
+```
+
+Check for packages that are imported by source files but not declared in any dependencies type:
+
+```bash
+pkjutil check-missing --ignore dist,coverage
+```
+
 Check that each dependency is declared with the same version across multiple package.json files, e.g. in a monorepo or across many repos. Exits with status code 1 and lists each dependency with different versions, and the files declaring each version:
 
 ```bash

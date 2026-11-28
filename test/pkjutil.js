@@ -795,6 +795,243 @@ describe("pkjutil - checkDuplicates", function () {
   });
 });
 
+describe("pkjutil - _readPackageAndImports", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  // tree maps directory paths to entries, entries map names to file content
+  // strings, true for directories, or null for other entry types e.g. links
+  function fakeFs(tree, errors) {
+    errors = errors || {};
+    sinon.stub(fs, "readdir").callsFake(function (dir, opts, cb) {
+      if (errors[dir]) {
+        cb(errors[dir]);
+        return;
+      }
+      cb(
+        null,
+        Object.keys(tree[dir]).map(function (name) {
+          const value = tree[dir][name];
+          return {
+            name: name,
+            isDirectory: function () {
+              return value === true;
+            },
+            isFile: function () {
+              return typeof value === "string";
+            },
+          };
+        }),
+      );
+    });
+    sinon.stub(fs, "readFile").callsFake(function (file, encoding, cb) {
+      if (errors[file]) {
+        cb(errors[file]);
+        return;
+      }
+      cb(null, tree[p.dirname(file)][p.basename(file)]);
+    });
+  }
+
+  beforeEach(function () {
+    sinon.stub(PkjUtil.prototype, "_readPackage").callsFake(function (cb) {
+      cb(null, { name: "somename" });
+    });
+  });
+
+  it("should collect imported package names from source files, skipping other files and directories", function (done) {
+    fakeFs({
+      "some/dir": {
+        lib: true,
+        node_modules: true,
+        ".git": true,
+        dist: true,
+        "README.md": 'import x from "notcode";',
+        link: null,
+        "index.mjs": 'export * from "reexported";',
+      },
+      "some/dir/lib": {
+        "a.js": [
+          'import _ from "lodash/fp";',
+          "import {",
+          "  a,",
+          "  b,",
+          '} from "@scope/pkg/sub";',
+          'import "side-effect";',
+          'export { c } from "reexported";',
+          'const r = require("required");',
+          'const d = await import("dynamic");',
+          'require.resolve("resolved");',
+          'import fs from "fs";',
+          'import fsp from "fs/promises";',
+          'import path from "node:path";',
+          'import rel from "./rel.js";',
+          'import internal from "#internal";',
+        ].join("\n"),
+        "b.ts": "import type T from 'lodash';",
+      },
+    });
+    new PkjUtil("some/dir/package.json")._readPackageAndImports(
+      ["dist"],
+      function (err, pkg, imports) {
+        assert.isNull(err);
+        assert.equals(pkg, { name: "somename" });
+        assert.equals(imports, {
+          "@scope/pkg": ["lib/a.js"],
+          dynamic: ["lib/a.js"],
+          lodash: ["lib/a.js", "lib/b.ts"],
+          reexported: ["index.mjs", "lib/a.js"],
+          required: ["lib/a.js"],
+          resolved: ["lib/a.js"],
+          "side-effect": ["lib/a.js"],
+        });
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when a directory cannot be read", function (done) {
+    fakeFs({}, { ".": new Error("someerror") });
+    new PkjUtil()._readPackageAndImports(null, function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+
+  it("should pass error to callback when a source file cannot be read", function (done) {
+    fakeFs({ ".": { "a.js": "" } }, { "a.js": new Error("someerror") });
+    new PkjUtil()._readPackageAndImports(null, function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+
+  it("should pass error to callback when package.json cannot be read", function (done) {
+    sinon.restore();
+    sinon.stub(PkjUtil.prototype, "_readPackage").callsFake(function (cb) {
+      cb(new Error("someerror"));
+    });
+    new PkjUtil()._readPackageAndImports(null, function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+});
+
+describe("pkjutil - checkUnused", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function scan(pkg, imports) {
+    return sinon
+      .stub(PkjUtil.prototype, "_readPackageAndImports")
+      .callsFake(function (ignore, cb) {
+        if (pkg instanceof Error) {
+          cb(pkg);
+        } else {
+          cb(null, pkg, imports);
+        }
+      });
+  }
+
+  const PKG = {
+    dependencies: { used: "1.0.0", unused: "1.0.0", "@types/node": "1.0.0" },
+    optionalDependencies: { optunused: "1.0.0" },
+    devDependencies: { devused: "1.0.0", devunused: "1.0.0" },
+  };
+  const IMPORTS = { used: ["a.js"], devused: ["test/a.js"] };
+
+  it("should pass a problem for each dependency that is not imported, without dev dependencies by default", function (done) {
+    const readPackageAndImports = scan(PKG, IMPORTS);
+    new PkjUtil().checkUnused({ ignore: ["dist"] }, function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, [
+        "unused is declared in dependencies but not imported",
+        "optunused is declared in optionalDependencies but not imported",
+      ]);
+      assert.equals(readPackageAndImports.firstCall.args[0], ["dist"]);
+      done();
+    });
+  });
+
+  it("should also check dev dependencies when dev option is set", function (done) {
+    scan(PKG, IMPORTS);
+    new PkjUtil().checkUnused({ dev: true }, function (err, problems) {
+      assert.isNull(err);
+      assert.equals(
+        problems[2],
+        "devunused is declared in devDependencies but not imported",
+      );
+      assert.equals(problems.length, 3);
+      done();
+    });
+  });
+
+  it("should pass error to callback when scan fails", function (done) {
+    scan(new Error("someerror"));
+    new PkjUtil().checkUnused(null, function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+
+  it("should pass no problem when every dependency is imported", function (done) {
+    scan({ dependencies: { used: "1.0.0" } }, IMPORTS);
+    new PkjUtil().checkUnused(null, function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, []);
+      done();
+    });
+  });
+
+  describe("checkMissing", function () {
+    it("should pass a problem for each imported package that is not declared", function (done) {
+      const readPackageAndImports = scan(
+        {
+          name: "self",
+          dependencies: { a: "1.0.0" },
+          devDependencies: { b: "1.0.0" },
+          peerDependencies: { c: "1.0.0" },
+          optionalDependencies: { d: "1.0.0" },
+          optDependencies: { e: "1.0.0" },
+        },
+        {
+          a: ["x.js"],
+          b: ["x.js"],
+          c: ["x.js"],
+          d: ["x.js"],
+          e: ["x.js"],
+          self: ["x.js"],
+          missing2: ["x.js"],
+          missing1: ["x.js", "y.js"],
+        },
+      );
+      new PkjUtil().checkMissing(
+        { ignore: ["dist"] },
+        function (err, problems) {
+          assert.isNull(err);
+          assert.equals(problems, [
+            "missing1 is imported but not declared, in x.js, y.js",
+            "missing2 is imported but not declared, in x.js",
+          ]);
+          assert.equals(readPackageAndImports.firstCall.args[0], ["dist"]);
+          done();
+        },
+      );
+    });
+
+    it("should pass error to callback when scan fails", function (done) {
+      scan(new Error("someerror"));
+      new PkjUtil().checkMissing(null, function (err) {
+        assert.equals(err.message, "someerror");
+        done();
+      });
+    });
+  });
+});
+
 describe("pkjutil - traverseDependencies", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);

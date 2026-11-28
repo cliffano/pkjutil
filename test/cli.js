@@ -33,6 +33,8 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["check-licenses"].action);
       assert.isFunction(actions.commands["check-engines"].action);
       assert.isFunction(actions.commands["check-duplicates"].action);
+      assert.isFunction(actions.commands["check-unused"].action);
+      assert.isFunction(actions.commands["check-missing"].action);
       assert.isFunction(actions.commands["check-consistency"].action);
       assert.isFunction(actions.commands["traverse-dependencies"].action);
       assert.isFunction(actions.commands["upgrade-version-patch"].action);
@@ -724,6 +726,80 @@ describe("cli - check-duplicates", function () {
     sinon.stub(PkjUtil.prototype, "checkDuplicates").callsFake(function (cb) {
       cb(null, ["someproblem"]);
     });
+    cli.exec();
+    sinon.restore();
+    assert.equals(error.firstCall.args[0], "someproblem");
+    assert.equals(process.exitCode, 1);
+  });
+});
+
+describe("cli - check-unused and check-missing", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should pass dev and ignore options and log success message when all dependencies are imported", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-unused"].action({
+        dev: true,
+        ignore: "dist, coverage",
+      });
+    });
+    sinon.stub(PkjUtil.prototype, "checkUnused").callsFake(function (opts, cb) {
+      assert.equals(opts, { dev: true, ignore: ["dist", "coverage"] });
+      cb(null, []);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(log.calledOnceWithExactly("All dependencies are imported"));
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should exit with status code 1 when a dependency is not imported", function () {
+    const error = sinon.stub(console, "error");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-unused"].action({});
+    });
+    sinon.stub(PkjUtil.prototype, "checkUnused").callsFake(function (opts, cb) {
+      cb(null, ["someproblem"]);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.equals(error.firstCall.args[0], "someproblem");
+    assert.equals(process.exitCode, 1);
+  });
+
+  it("should pass ignore option and log success message when all imported packages are declared", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-missing"].action({ ignore: "dist" });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "checkMissing")
+      .callsFake(function (opts, cb) {
+        assert.equals(opts, { ignore: ["dist"] });
+        cb(null, []);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(
+      log.calledOnceWithExactly("All imported packages are declared"),
+    );
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should exit with status code 1 when an imported package is not declared", function () {
+    const error = sinon.stub(console, "error");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-missing"].action({});
+    });
+    sinon
+      .stub(PkjUtil.prototype, "checkMissing")
+      .callsFake(function (opts, cb) {
+        cb(null, ["someproblem"]);
+      });
     cli.exec();
     sinon.restore();
     assert.equals(error.firstCall.args[0], "someproblem");

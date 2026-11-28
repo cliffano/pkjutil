@@ -128,6 +128,31 @@
   exitcode: 0
   output: 'No duplicate dependencies'
 
+- description: Command check-unused should fail when a dependency is not imported
+  command: '../../../../../bin/pkjutil.js --file imports/package.json check-unused'
+  exitcode: 1
+  output: '^unused is declared in dependencies but not imported\n.*1 problem found'
+
+- description: Command check-unused with dev flag should also report dev dependencies that are not imported
+  command: '../../../../../bin/pkjutil.js --file imports/package.json check-unused --dev'
+  exitcode: 1
+  output: 'unused is declared in dependencies but not imported\ndevunused is declared in devDependencies but not imported\n.*2 problems found'
+
+- description: Command check-missing with ignore option should fail when an imported package is not declared
+  command: '../../../../../bin/pkjutil.js --file imports/package.json check-missing --ignore dist'
+  exitcode: 1
+  output: '^missingpkg is imported but not declared, in lib/index.js\n.*1 problem found'
+
+- description: Command check-missing should scan directories that are not ignored
+  command: '../../../../../bin/pkjutil.js --file imports/package.json check-missing'
+  exitcode: 1
+  output: '^bundled is imported but not declared, in dist/bundle.js\nmissingpkg is imported'
+
+- description: Command check-missing should pass when every imported package is declared
+  command: '../../../../../bin/pkjutil.js --file validpackage/package.json check-missing'
+  exitcode: 0
+  output: 'All imported packages are declared'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0
