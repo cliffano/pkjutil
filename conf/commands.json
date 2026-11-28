@@ -139,6 +139,12 @@
     "sort-fields": {
       "desc": "Sort package.json top level fields in a standard order, unknown fields are kept in their order after the known ones"
     },
+    "normalise": {
+      "desc": "Normalise package.json: remove empty dependencies fields, expand repository shorthand into the full repository object, and remove duplicate keywords",
+      "options": [
+        { "arg": "-d, --dry-run", "desc": "Display the changes without modifying package.json" }
+      ]
+    },
     "validate": {
       "desc": "Validate package.json name, version, license, engines, dependencies, and the files referred to in main, bin, and exports, exit with status code 1 when it is invalid"
     },

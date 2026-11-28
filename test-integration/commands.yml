@@ -198,6 +198,17 @@
   exitcode: 0
   output: 'Fields sorted\nname,version,description,license,main,scripts,dependencies,engines,custom'
 
+- description: Command normalise should remove empty dependencies, expand repository shorthand, and remove duplicate keywords
+  command: |-
+    ../../../../../bin/pkjutil.js --file unnormalised.json normalise && grep -q '"url": "git+https://github.com/someuser/somerepo.git"' unnormalised.json && ! grep -q 'devDependencies' unnormalised.json
+  exitcode: 0
+  output: 'Removed empty devDependencies\nExpanded repository someuser/somerepo to git\+https://github.com/someuser/somerepo.git\nRemoved 1 duplicate keyword'
+
+- description: Command normalise should report nothing to normalise when package file is already normalised
+  command: '../../../../../bin/pkjutil.js --file unnormalised.json normalise'
+  exitcode: 0
+  output: 'Nothing to normalise'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

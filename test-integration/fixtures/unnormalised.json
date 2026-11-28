@@ -1,0 +1,14 @@
+{
+  "name": "unnormalised",
+  "version": "1.0.0",
+  "keywords": [
+    "package.json",
+    "tool",
+    "tool"
+  ],
+  "repository": "someuser/somerepo",
+  "dependencies": {
+    "alpha": "^1.0.0"
+  },
+  "devDependencies": {}
+}

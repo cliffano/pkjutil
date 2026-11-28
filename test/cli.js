@@ -29,6 +29,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["sort-optdependencies"].action);
       assert.isFunction(actions.commands["sort-alldependencies"].action);
       assert.isFunction(actions.commands["sort-fields"].action);
+      assert.isFunction(actions.commands.normalise.action);
       assert.isFunction(actions.commands.validate.action);
       assert.isFunction(actions.commands["check-sorted"].action);
       assert.isFunction(actions.commands["check-licenses"].action);
@@ -455,6 +456,45 @@ describe("cli - sort-fields", function () {
     cli.exec();
     sinon.restore();
     assert.isTrue(log.calledOnceWithExactly("Fields sorted"));
+    assert.equals(process.exitCode, 0);
+  });
+});
+
+describe("cli - normalise", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should log each change and dry run notice", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands.normalise.action({ dryRun: true });
+    });
+    sinon.stub(PkjUtil.prototype, "normalise").callsFake(function (opts, cb) {
+      assert.equals(opts, { dryRun: true });
+      cb(null, ["message1"]);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [
+      ["message1"],
+      ["Dry run, %s is not modified", "package.json"],
+    ]);
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should log nothing to normalise message when there is no change", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands.normalise.action({});
+    });
+    sinon.stub(PkjUtil.prototype, "normalise").callsFake(function (opts, cb) {
+      cb(null, []);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [["Nothing to normalise"]]);
     assert.equals(process.exitCode, 0);
   });
 });

@@ -279,6 +279,115 @@ describe("pkjutil - sortFields", function () {
   });
 });
 
+describe("pkjutil - normalise", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function normalise(pkg, opts, cb) {
+    const written = [];
+    sinon.stub(fs, "readFile").callsArgWith(1, null, JSON.stringify(pkg));
+    sinon.stub(fs, "writeFile").callsFake(function (file, data, cb) {
+      written.push(JSON.parse(data));
+      cb(null);
+    });
+    new PkjUtil().normalise(opts, function (err, messages) {
+      cb(err, messages, written[0]);
+    });
+  }
+
+  it("should remove empty dependencies fields, expand repository shorthand, and remove duplicate keywords", function (done) {
+    normalise(
+      {
+        keywords: ["a", "b", "a", "b", "c"],
+        repository: "someuser/somerepo",
+        dependencies: {},
+        devDependencies: { a: "1.0.0" },
+        peerDependenciesMeta: {},
+        optionalDependencies: [],
+      },
+      null,
+      function (err, messages, pkg) {
+        assert.isNull(err);
+        assert.equals(messages, [
+          "Removed empty dependencies",
+          "Removed empty peerDependenciesMeta",
+          "Expanded repository someuser/somerepo to git+https://github.com/someuser/somerepo.git",
+          "Removed 2 duplicate keywords",
+        ]);
+        assert.equals(pkg, {
+          keywords: ["a", "b", "c"],
+          repository: {
+            type: "git",
+            url: "git+https://github.com/someuser/somerepo.git",
+          },
+          devDependencies: { a: "1.0.0" },
+          optionalDependencies: [],
+        });
+        done();
+      },
+    );
+  });
+
+  [
+    [
+      "gitlab:someuser/some.repo.git",
+      "git+https://gitlab.com/someuser/some.repo.git",
+    ],
+    [
+      "bitbucket:someuser/somerepo",
+      "git+https://bitbucket.org/someuser/somerepo.git",
+    ],
+    [
+      "github:someuser/somerepo",
+      "git+https://github.com/someuser/somerepo.git",
+    ],
+    ["https://example.com/some/repo.git", "https://example.com/some/repo.git"],
+  ].forEach(function (testCase) {
+    it("should expand repository " + testCase[0], function (done) {
+      normalise(
+        { repository: testCase[0] },
+        null,
+        function (err, messages, pkg) {
+          assert.isNull(err);
+          assert.equals(pkg.repository, { type: "git", url: testCase[1] });
+          done();
+        },
+      );
+    });
+  });
+
+  it("should use singular keyword message when one duplicate is removed and not write package.json on dry run", function (done) {
+    normalise(
+      { keywords: ["a", "a"], repository: { type: "git", url: "x" } },
+      { dryRun: true },
+      function (err, messages, pkg) {
+        assert.isNull(err);
+        assert.equals(messages, ["Removed 1 duplicate keyword"]);
+        assert.isUndefined(pkg);
+        done();
+      },
+    );
+  });
+
+  it("should pass no message when there is nothing to normalise", function (done) {
+    normalise({ keywords: ["a"] }, null, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, []);
+      done();
+    });
+  });
+
+  it("should pass error to callback when package.json cannot be read", function (done) {
+    sinon.stub(fs, "readFile").callsArgWith(1, new Error("someerror"));
+    new PkjUtil().normalise(null, function (err, messages) {
+      assert.equals(err.message, "someerror");
+      assert.isUndefined(messages);
+      done();
+    });
+  });
+});
+
 describe("pkjutil - checkSorted", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);

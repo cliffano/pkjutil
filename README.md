@@ -200,6 +200,12 @@ Sort package.json top level fields in a standard order, name, version, and other
 pkjutil sort-fields
 ```
 
+Normalise package.json: remove empty dependencies fields, expand a repository shorthand, e.g. `user/repo` or `gitlab:user/repo`, into the full `{ "type": "git", "url": ... }` form, and remove duplicate keywords. Accepts `--dry-run` to display the changes without modifying package.json:
+
+```bash
+pkjutil normalise
+```
+
 Check that dependencies, dev, peer, and opt dependencies are sorted, without modifying package.json. Exits with status code 1 and lists each unsorted dependencies type when they are not, handy as a CI step:
 
 ```bash
