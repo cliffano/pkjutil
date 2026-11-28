@@ -28,6 +28,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["sort-peerdependencies"].action);
       assert.isFunction(actions.commands["sort-optdependencies"].action);
       assert.isFunction(actions.commands["sort-alldependencies"].action);
+      assert.isFunction(actions.commands["sort-fields"].action);
       assert.isFunction(actions.commands.validate.action);
       assert.isFunction(actions.commands["check-sorted"].action);
       assert.isFunction(actions.commands["check-licenses"].action);
@@ -433,6 +434,27 @@ describe("cli - json output", function () {
     sinon.restore();
     assert.isTrue(log.calledOnce);
     assert.equals(JSON.parse(log.firstCall.args[0]), result);
+    assert.equals(process.exitCode, 0);
+  });
+});
+
+describe("cli - sort-fields", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should log success message when fields are sorted", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["sort-fields"].action({});
+    });
+    sinon.stub(PkjUtil.prototype, "sortFields").callsFake(function (cb) {
+      cb(null, {});
+    });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(log.calledOnceWithExactly("Fields sorted"));
     assert.equals(process.exitCode, 0);
   });
 });

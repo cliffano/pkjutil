@@ -194,6 +194,12 @@ Validate package.json: name, version, and license are required unless the packag
 pkjutil validate
 ```
 
+Sort package.json top level fields in a standard order, name, version, and other metadata first, followed by entry points, scripts, dependencies, then engines and publish settings. Fields that are not in the standard order are kept in their order after the known ones:
+
+```bash
+pkjutil sort-fields
+```
+
 Check that dependencies, dev, peer, and opt dependencies are sorted, without modifying package.json. Exits with status code 1 and lists each unsorted dependencies type when they are not, handy as a CI step:
 
 ```bash

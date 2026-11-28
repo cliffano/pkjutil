@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add pin-dependencies and unpin-dependencies commands to switch between installed exact versions and version ranges
 - Add set-range-style command to make dependencies use the same range style
 - Add sync-lockfile-versions command to sync dependency versions to package-lock.json
+- Add sort-fields command to sort package.json top level fields in a standard order
 
 ### Changed
 - Change traverse-dependencies to read the packages installed in the directory of the --file package.json, instead of always the current directory

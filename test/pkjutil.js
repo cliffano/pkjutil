@@ -233,6 +233,52 @@ describe("pkjutil - sortDependencies", function () {
   });
 });
 
+describe("pkjutil - sortFields", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  it("should sort known fields in standard order followed by unknown fields in their order", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .withArgs("package.json")
+      .callsArgWith(
+        1,
+        null,
+        '{"zcustom":1,"dependencies":{"b":"1.0.0","a":"1.0.0"},"acustom":2,"version":"1.0.0","engines":{},"name":"somename"}',
+      );
+    this.mockFs
+      .expects("writeFile")
+      .once()
+      .withArgs(
+        "package.json",
+        '{\n  "name": "somename",\n  "version": "1.0.0",\n  "dependencies": {\n    "b": "1.0.0",\n    "a": "1.0.0"\n  },\n  "engines": {},\n  "zcustom": 1,\n  "acustom": 2\n}\n',
+      )
+      .callsArgWith(2, null);
+    new PkjUtil().sortFields(function (err, pkg) {
+      assert.isNull(err);
+      assert.equals(_.keys(pkg), [
+        "name",
+        "version",
+        "dependencies",
+        "engines",
+        "zcustom",
+        "acustom",
+      ]);
+      done();
+    });
+  });
+});
+
 describe("pkjutil - checkSorted", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);

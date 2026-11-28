@@ -1,0 +1,15 @@
+{
+  "custom": true,
+  "engines": {
+    "node": ">= 22.0.0"
+  },
+  "dependencies": {
+    "alpha": "^1.0.0"
+  },
+  "scripts": {},
+  "main": "./index.js",
+  "license": "MIT",
+  "description": "Fields in random order",
+  "version": "1.0.0",
+  "name": "unsortedfields"
+}

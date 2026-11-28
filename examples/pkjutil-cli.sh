@@ -44,4 +44,5 @@ run_command "Preview pinning pkjutil's own dependencies to their installed versi
 run_command "Unpin exact versions into tilde ranges" "${pkjutil} unpin-dependencies --range '~'"
 run_command "Set the range style of all dependencies to caret" "${pkjutil} set-range-style ^"
 run_command "Preview syncing pkjutil's own dependency versions to its package-lock.json" "cd .. && bin/pkjutil.js sync-lockfile-versions --dry-run; cd examples"
+run_command "Sort top level fields in standard order" "${pkjutil} sort-fields"
 run_command "Show the resulting package.json" "cat ../stage/test-examples/package.json"

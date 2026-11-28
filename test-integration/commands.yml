@@ -192,6 +192,12 @@
   exitcode: 1
   output: 'ENOENT'
 
+- description: Command sort-fields should sort top level fields in standard order
+  command: |-
+    ../../../../../bin/pkjutil.js --file unsortedfields.json sort-fields && node -e 'process.stdout.write(Object.keys(JSON.parse(require("fs").readFileSync("unsortedfields.json", "utf8"))).join(","))'
+  exitcode: 0
+  output: 'Fields sorted\nname,version,description,license,main,scripts,dependencies,engines,custom'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

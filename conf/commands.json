@@ -136,6 +136,9 @@
     "sort-alldependencies": {
       "desc": "Sort dependencies, dev, peer, and opt dependencies"
     },
+    "sort-fields": {
+      "desc": "Sort package.json top level fields in a standard order, unknown fields are kept in their order after the known ones"
+    },
     "validate": {
       "desc": "Validate package.json name, version, license, engines, dependencies, and the files referred to in main, bin, and exports, exit with status code 1 when it is invalid"
     },
