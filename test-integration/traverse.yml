@@ -19,3 +19,9 @@
   command: '{pkjutil} traverse-dependencies'
   exitcode: 0
   output: '\* lodash@[0-9]+\.[0-9]+\.[0-9]+'
+
+- description: Command traverse-dependencies with json flag should display installed dependencies as a valid JSON object
+  command: |-
+    {pkjutil} traverse-dependencies --json | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.stdout.write(Object.keys(r).filter((k) => k.startsWith("lodash@")).join(","))'
+  exitcode: 0
+  output: '^lodash@[0-9]+\.[0-9]+\.[0-9]+$'

@@ -124,6 +124,12 @@ List dependencies, dev, peer, and opt dependencies:
 pkjutil list-alldependencies
 ```
 
+Display the result of any list command as JSON, e.g. to pipe it to `jq`:
+
+```bash
+pkjutil list-alldependencies --json
+```
+
 Sort dependencies:
 
 ```bash
@@ -165,6 +171,14 @@ Traverse dependencies, similar to 'npm ls' but listing dependency references ins
 ```bash
 pkjutil traverse-dependencies
 ```
+
+Traverse dependencies and display the result as JSON:
+
+```bash
+pkjutil traverse-dependencies --json
+```
+
+With a glob pattern in `--file`, `--json` displays a single JSON object keyed by file path.
 
 Show help guide:
 

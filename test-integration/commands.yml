@@ -34,6 +34,18 @@
   exitcode: 0
   output: 'z\nm\na\nx\nn'
 
+- description: Command list-alldependencies with json flag should display dependencies as a valid JSON array
+  command: |-
+    {pkjutil} list-alldependencies --json | node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(0, "utf8")).join(","))'
+  exitcode: 0
+  output: '^z,m,a,x,n$'
+
+- description: Command list-dependencies with json flag and a glob file pattern should display a single JSON object keyed by file path
+  command: |-
+    ../../../../../bin/pkjutil.js --file 'workspace/*/package.json' list-dependencies --json | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.stdout.write(Object.keys(r).join(",") + "=" + r["workspace/app2/package.json"][0])'
+  exitcode: 0
+  output: '^workspace/app1/package.json,workspace/app2/package.json=beta$'
+
 - description: Command list-dependencies should fail when package file does not exist
   command: '../../../../../bin/pkjutil.js --file missing.json list-dependencies'
   exitcode: 1

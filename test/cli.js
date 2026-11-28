@@ -122,6 +122,39 @@ describe("cli - multiple files", function () {
     }, done);
   });
 
+  it("should print a single JSON object keyed by file path without headers when json flag is set", function (done) {
+    sinon.stub(commander, "opts").returns({ file: "*/package.json" });
+    sinon
+      .stub(fs, "globSync")
+      .returns(["a/package.json", "b/package.json", "c/package.json"]);
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["list-alldependencies"].action({ json: true });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "listDependencies")
+      .callsFake(function (type, cb) {
+        if (this.file === "c/package.json") {
+          cb(new Error("someerror"));
+        } else {
+          assert.isNull(type);
+          cb(null, [this.file.replace("/package.json", "dep")]);
+        }
+      });
+    cli.exec();
+    const log = this.log;
+    const error = this.error;
+    whenDone(function () {
+      assert.equals(log.callCount, 1);
+      assert.equals(JSON.parse(log.firstCall.args[0]), {
+        "a/package.json": ["adep"],
+        "b/package.json": ["bdep"],
+      });
+      assert.isTrue(error.firstCall.args[0].includes("someerror"));
+      assert.isTrue(error.secondCall.args[0].includes("1 of 3 files failed"));
+      assert.equals(process.exitCode, 1);
+    }, done);
+  });
+
   it("should exit with status code 1 when no file matches the pattern", function (done) {
     sinon.stub(commander, "opts").returns({ file: "nope/*.json" });
     sinon.stub(fs, "globSync").returns([]);
@@ -348,6 +381,47 @@ describe("cli - sort-*", function () {
         cb(null, {});
       });
     cli.exec();
+    assert.equals(process.exitCode, 0);
+  });
+});
+
+describe("cli - json output", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should print dependencies as a JSON array when list command json flag is set", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["list-dependencies"].action({ json: true });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "listDependencies")
+      .callsFake(function (type, cb) {
+        cb(null, ["dep1", "dep2"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(log.calledOnceWithExactly('[\n  "dep1",\n  "dep2"\n]'));
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should print traversed dependencies as a JSON object when traverse json flag is set", function () {
+    const log = sinon.stub(console, "log");
+    const result = { "dep1@0.0.1": { dependencies: { subdep1: "0.0.1" } } };
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["traverse-dependencies"].action({ json: true });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "traverseDependencies")
+      .callsFake(function (cb) {
+        cb(null, result);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(log.calledOnce);
+    assert.equals(JSON.parse(log.firstCall.args[0]), result);
     assert.equals(process.exitCode, 0);
   });
 });
