@@ -729,6 +729,72 @@ describe("pkjutil - checkEngines", function () {
   });
 });
 
+describe("pkjutil - checkDuplicates", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function check(pkg, cb) {
+    sinon.stub(PkjUtil.prototype, "_readPackage").callsFake(function (cb) {
+      cb(pkg instanceof Error ? pkg : null, pkg);
+    });
+    new PkjUtil().checkDuplicates(cb);
+  }
+
+  it("should pass a problem for each duplicate dependency", function (done) {
+    check(
+      {
+        dependencies: { a: "^1.0.0", b: "^1.0.0", c: "^1.0.0", p1: "^1.0.0" },
+        devDependencies: { a: "^1.0.0", c: "^1.0.0", p2: "^1.0.0" },
+        optionalDependencies: { c: "^1.0.0" },
+        optDependencies: { b: "^1.0.0" },
+        peerDependencies: { p1: "^1.0.0", p2: "^2.0.0" },
+      },
+      function (err, problems) {
+        assert.isNull(err);
+        assert.equals(problems, [
+          "a is in both dependencies and devDependencies",
+          "b is in both dependencies and optDependencies",
+          "c is in dependencies, devDependencies, and optionalDependencies",
+          "p1 is in both peerDependencies and dependencies",
+          "p2 devDependencies version ^1.0.0 does not satisfy peerDependencies range ^2.0.0",
+        ]);
+        done();
+      },
+    );
+  });
+
+  it("should pass no problem when a peer dependency is in dev dependencies with a satisfying version", function (done) {
+    check(
+      {
+        dependencies: { a: "^1.0.0" },
+        devDependencies: { p1: "^2.1.0", p2: "github:some/repo", p3: "^1.0.0" },
+        peerDependencies: { p1: ">= 2", p2: "^1.0.0", p3: "latest" },
+      },
+      function (err, problems) {
+        assert.isNull(err);
+        assert.equals(problems, []);
+        done();
+      },
+    );
+  });
+
+  it("should pass no problem when package.json has no dependencies", function (done) {
+    check({}, function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, []);
+      done();
+    });
+  });
+
+  it("should pass error to callback when package.json cannot be read", function (done) {
+    check(new Error("someerror"), function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+});
+
 describe("pkjutil - traverseDependencies", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);

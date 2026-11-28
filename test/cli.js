@@ -32,6 +32,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["check-sorted"].action);
       assert.isFunction(actions.commands["check-licenses"].action);
       assert.isFunction(actions.commands["check-engines"].action);
+      assert.isFunction(actions.commands["check-duplicates"].action);
       assert.isFunction(actions.commands["check-consistency"].action);
       assert.isFunction(actions.commands["traverse-dependencies"].action);
       assert.isFunction(actions.commands["upgrade-version-patch"].action);
@@ -686,6 +687,41 @@ describe("cli - check-engines", function () {
       actions.commands["check-engines"].action({});
     });
     sinon.stub(PkjUtil.prototype, "checkEngines").callsFake(function (cb) {
+      cb(null, ["someproblem"]);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.equals(error.firstCall.args[0], "someproblem");
+    assert.equals(process.exitCode, 1);
+  });
+});
+
+describe("cli - check-duplicates", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should log success message when there is no duplicate", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-duplicates"].action({});
+    });
+    sinon.stub(PkjUtil.prototype, "checkDuplicates").callsFake(function (cb) {
+      cb(null, []);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(log.calledOnceWithExactly("No duplicate dependencies"));
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should log each problem and exit with status code 1 when there are duplicates", function () {
+    const error = sinon.stub(console, "error");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-duplicates"].action({});
+    });
+    sinon.stub(PkjUtil.prototype, "checkDuplicates").callsFake(function (cb) {
       cb(null, ["someproblem"]);
     });
     cli.exec();

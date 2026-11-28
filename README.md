@@ -185,6 +185,12 @@ Check that the `engines.node` version range is supported by all installed packag
 pkjutil check-engines
 ```
 
+Check for duplicate dependencies: a dependency in more than one of dependencies, dev, optional, and opt dependencies, a peer dependency that is also a dependency, or a peer dependency in dev dependencies with a version that doesn't satisfy the peer range. Exits with status code 1 and lists each duplicate:
+
+```bash
+pkjutil check-duplicates
+```
+
 Check that each dependency is declared with the same version across multiple package.json files, e.g. in a monorepo or across many repos. Exits with status code 1 and lists each dependency with different versions, and the files declaring each version:
 
 ```bash

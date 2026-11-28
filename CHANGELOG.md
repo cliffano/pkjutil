@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add check-consistency command to check that dependencies have the same version across multiple package.json files
 - Add validate command to validate package.json fields and the files it refers to
 - Add check-engines command to check that the node engine range is supported by all installed packages
+- Add check-duplicates command to check for dependencies declared in more than one dependencies type
 
 ### Changed
 - Change traverse-dependencies to read the packages installed in the directory of the --file package.json, instead of always the current directory

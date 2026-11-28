@@ -118,6 +118,16 @@
   exitcode: 1
   output: 'name must be lowercase\nversion 1.0 is not a valid semver version\nmain file ./missing.js does not exist\n.*3 problems found'
 
+- description: Command check-duplicates should fail when a dependency is in more than one dependencies type
+  command: '{pkjutil} check-duplicates'
+  exitcode: 1
+  output: 'n is in both devDependencies and optDependencies\n.*1 problem found'
+
+- description: Command check-duplicates should pass when there is no duplicate dependency
+  command: '../../../../../bin/pkjutil.js --file validpackage/package.json check-duplicates'
+  exitcode: 0
+  output: 'No duplicate dependencies'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0
