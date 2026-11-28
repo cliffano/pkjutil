@@ -179,6 +179,12 @@ pkjutil check-licenses --allow MIT,ISC,Apache-2.0,BSD-2-Clause,BSD-3-Clause
 pkjutil check-licenses --deny GPL-3.0,AGPL-3.0
 ```
 
+Check that the `engines.node` version range is supported by all installed packages, e.g. it fails when package.json declares `>= 20.0.0` but an installed package requires `>= 22.0.0`. Exits with status code 1 and lists each package that doesn't support the whole range:
+
+```bash
+pkjutil check-engines
+```
+
 Check that each dependency is declared with the same version across multiple package.json files, e.g. in a monorepo or across many repos. Exits with status code 1 and lists each dependency with different versions, and the files declaring each version:
 
 ```bash

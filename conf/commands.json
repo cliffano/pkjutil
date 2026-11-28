@@ -118,6 +118,9 @@
         "pkjutil check-licenses --deny GPL-3.0,AGPL-3.0"
       ]
     },
+    "check-engines": {
+      "desc": "Check that the engines.node version range is supported by all installed packages, exit with status code 1 when it is not"
+    },
     "check-consistency": {
       "desc": "Check that each dependency is declared with the same version across the package.json files matching the --file glob pattern, exit with status code 1 when it is not",
       "examples": [

@@ -40,3 +40,15 @@
   command: '{pkjutil} check-licenses --allow ISC'
   exitcode: 1
   output: 'lodash@[0-9.]+ has license MIT, which is not allowed'
+
+- description: Command check-engines should fail when node engine range is not supported by installed packages
+  command: |-
+    cp package.json engines-old.json && {pkjutil} --file engines-old.json set-node-engine ">= 0.10.0" && {pkjutil} --file engines-old.json check-engines
+  exitcode: 1
+  output: 'requires node .+, which does not cover >= 0\.10\.0[\s\S]*problems? found'
+
+- description: Command check-engines should pass when node engine range is supported by all installed packages
+  command: |-
+    cp package.json engines-new.json && {pkjutil} --file engines-new.json set-node-engine ">= 99.0.0" && {pkjutil} --file engines-new.json check-engines
+  exitcode: 0
+  output: 'Node engine version range is supported by all packages'

@@ -649,6 +649,86 @@ describe("pkjutil - validate", function () {
   });
 });
 
+describe("pkjutil - checkEngines", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function setup(pkg, installed) {
+    sinon.stub(PkjUtil.prototype, "_readPackage").callsFake(function (cb) {
+      cb(null, pkg);
+    });
+    return sinon
+      .stub(PkjUtil.prototype, "_readInstalled")
+      .callsFake(function (dir, cb) {
+        if (installed instanceof Error) {
+          cb(installed);
+        } else {
+          cb(null, [pkg].concat(installed));
+        }
+      });
+  }
+
+  it("should pass a problem for each installed package that does not support the whole range", function (done) {
+    const readInstalled = setup({ engines: { node: ">= 20.0.0" } }, [
+      { name: "a", version: "1.0.0", engines: { node: ">= 18" } },
+      { name: "b", version: "1.0.0", engines: { node: ">= 22" } },
+      { name: "b", version: "1.0.0", engines: { node: ">= 22" } },
+      { name: "c", version: "1.0.0", engines: { node: "^20 || ^22" } },
+      { name: "d", version: "1.0.0" },
+      { name: "e", version: "1.0.0", engines: { node: "node >= 0.4" } },
+      { name: "f", version: "1.0.0", engines: ["node >= 0.4"] },
+    ]);
+    new PkjUtil("some/dir/package.json").checkEngines(function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, [
+        "b@1.0.0 requires node >= 22, which does not cover >= 20.0.0",
+        "c@1.0.0 requires node ^20 || ^22, which does not cover >= 20.0.0",
+      ]);
+      assert.equals(readInstalled.firstCall.args[0], p.resolve("some/dir"));
+      done();
+    });
+  });
+
+  it("should pass error to callback when engines.node is not set", function (done) {
+    setup({}, []);
+    new PkjUtil().checkEngines(function (err, problems) {
+      assert.equals(err.message, "engines.node is not set in package.json");
+      assert.isUndefined(problems);
+      done();
+    });
+  });
+
+  it("should pass error to callback when engines.node is not a valid range", function (done) {
+    setup({ engines: { node: "latest" } }, []);
+    new PkjUtil().checkEngines(function (err) {
+      assert.equals(
+        err.message,
+        "engines.node latest in package.json is not a valid semver range",
+      );
+      done();
+    });
+  });
+
+  it("should pass error to callback when installed packages cannot be read", function (done) {
+    setup({ engines: { node: ">= 20" } }, new Error("someerror"));
+    new PkjUtil().checkEngines(function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+
+  it("should pass error to callback when package.json cannot be read", function (done) {
+    sinon.stub(PkjUtil.prototype, "_readPackage").callsFake(function (cb) {
+      cb(new Error("someerror"));
+    });
+    new PkjUtil().checkEngines(function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+});
+
 describe("pkjutil - traverseDependencies", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);
