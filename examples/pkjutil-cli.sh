@@ -43,4 +43,5 @@ run_command "Check that pkjutil's own imported packages are all declared" "cd ..
 run_command "Preview pinning pkjutil's own dependencies to their installed versions" "cd .. && bin/pkjutil.js pin-dependencies --dry-run; cd examples"
 run_command "Unpin exact versions into tilde ranges" "${pkjutil} unpin-dependencies --range '~'"
 run_command "Set the range style of all dependencies to caret" "${pkjutil} set-range-style ^"
+run_command "Preview syncing pkjutil's own dependency versions to its package-lock.json" "cd .. && bin/pkjutil.js sync-lockfile-versions --dry-run; cd examples"
 run_command "Show the resulting package.json" "cat ../stage/test-examples/package.json"

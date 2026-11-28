@@ -175,6 +175,23 @@
   exitcode: 1
   output: 'Range style huge is invalid, it must be one of \^, ~, exact'
 
+- description: Command sync-lockfile-versions with dry-run flag should display changes without modifying package file
+  command: |-
+    cp lockfile/package.json lockfile-before.json && ../../../../../bin/pkjutil.js --file lockfile/package.json sync-lockfile-versions --dry-run && cmp lockfile/package.json lockfile-before.json
+  exitcode: 0
+  output: 'Dry run, lockfile/package.json is not modified'
+
+- description: Command sync-lockfile-versions should sync versions to package-lock.json keeping range operators
+  command: |-
+    ../../../../../bin/pkjutil.js --file lockfile/package.json sync-lockfile-versions && grep -q '"alpha": "^1.4.1"' lockfile/package.json && grep -q '"beta": "~2.0.5"' lockfile/package.json
+  exitcode: 0
+  output: 'alpha - dependencies - synced to \^1\.4\.1\nbeta - dependencies - synced to ~2\.0\.5\ngamma - dependencies - skipped >= 1\.0\.0, not a single version'
+
+- description: Command sync-lockfile-versions should fail when package-lock.json does not exist
+  command: '{pkjutil} sync-lockfile-versions'
+  exitcode: 1
+  output: 'ENOENT'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

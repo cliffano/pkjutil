@@ -82,6 +82,12 @@
         "pkjutil set-range-style exact --dry-run"
       ]
     },
+    "sync-lockfile-versions": {
+      "desc": "Sync dependencies declared with a single version to the versions locked in package-lock.json, keeping their range operators, peer dependencies are not changed",
+      "options": [
+        { "arg": "-d, --dry-run", "desc": "Display the changes without modifying package.json" }
+      ]
+    },
     "list-dependencies": {
       "desc": "List dependencies",
       "options": [

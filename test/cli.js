@@ -45,6 +45,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["pin-dependencies"].action);
       assert.isFunction(actions.commands["unpin-dependencies"].action);
       assert.isFunction(actions.commands["set-range-style"].action);
+      assert.isFunction(actions.commands["sync-lockfile-versions"].action);
       done();
     });
     cli.exec();
@@ -1116,6 +1117,30 @@ describe("cli - set-range-style", function () {
       ["message1"],
       ["Dry run, %s is not modified", "package.json"],
     ]);
+    assert.equals(process.exitCode, 0);
+  });
+});
+
+describe("cli - sync-lockfile-versions", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should pass dry run option and log each message", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["sync-lockfile-versions"].action({});
+    });
+    sinon
+      .stub(PkjUtil.prototype, "syncLockfileVersions")
+      .callsFake(function (opts, cb) {
+        assert.equals(opts, { dryRun: undefined });
+        cb(null, ["message1"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [["message1"]]);
     assert.equals(process.exitCode, 0);
   });
 });

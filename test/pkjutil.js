@@ -1271,6 +1271,118 @@ describe("pkjutil - setRangeStyle", function () {
   });
 });
 
+describe("pkjutil - syncLockfileVersions", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function files(pkg, lock) {
+    const written = [];
+    sinon.stub(fs, "readFile").callsFake(function (file, encoding, cb) {
+      cb = cb || encoding;
+      if (file === "package.json") {
+        cb(null, JSON.stringify(pkg));
+      } else if (lock instanceof Error) {
+        cb(lock);
+      } else {
+        cb(null, typeof lock === "string" ? lock : JSON.stringify(lock));
+      }
+    });
+    sinon.stub(fs, "writeFile").callsFake(function (file, data, cb) {
+      written.push(JSON.parse(data));
+      cb(null);
+    });
+    return written;
+  }
+
+  const PKG = {
+    dependencies: {
+      a: "^1.2.0",
+      b: "~2.0.0",
+      c: "1.0.0",
+      d: ">= 1.0.0",
+      e: "^1.0.0",
+      f: "^1.0.0",
+      g: "^3.1.0",
+    },
+  };
+
+  it("should sync versions from lockfile version 2 or 3 packages and pass a message for each synced or skipped dependency", function (done) {
+    const written = files(PKG, {
+      lockfileVersion: 3,
+      packages: {
+        "node_modules/a": { version: "1.4.1" },
+        "node_modules/b": { version: "2.0.5" },
+        "node_modules/c": { version: "1.0.0" },
+        "node_modules/d": { version: "1.5.0" },
+        "node_modules/f": { version: "2.0.0" },
+        "node_modules/g": { version: "3.1.0" },
+      },
+    });
+    new PkjUtil().syncLockfileVersions(null, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "a - dependencies - synced to ^1.4.1",
+        "b - dependencies - synced to ~2.0.5",
+        "d - dependencies - skipped >= 1.0.0, not a single version",
+        "e - dependencies - skipped ^1.0.0, not in package-lock.json",
+        "f - dependencies - skipped ^1.0.0, locked 2.0.0 does not satisfy it",
+      ]);
+      assert.equals(written[0].dependencies.a, "^1.4.1");
+      assert.equals(written[0].dependencies.c, "1.0.0");
+      done();
+    });
+  });
+
+  it("should sync versions from lockfile version 1 dependencies without writing package.json on dry run", function (done) {
+    const written = files(
+      { dependencies: { a: "^1.2.0" } },
+      { lockfileVersion: 1, dependencies: { a: { version: "1.4.1" } } },
+    );
+    new PkjUtil().syncLockfileVersions(
+      { dryRun: true },
+      function (err, messages) {
+        assert.isNull(err);
+        assert.equals(messages, ["a - dependencies - synced to ^1.4.1"]);
+        assert.equals(written, []);
+        done();
+      },
+    );
+  });
+
+  it("should read package-lock.json next to the package file", function (done) {
+    files({}, {});
+    new PkjUtil("some/dir/package.json").syncLockfileVersions(
+      null,
+      function () {
+        assert.equals(
+          fs.readFile.firstCall.args[0],
+          p.join("some/dir", "package-lock.json"),
+        );
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when package-lock.json cannot be read", function (done) {
+    files(PKG, new Error("someerror"));
+    new PkjUtil().syncLockfileVersions(null, function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+
+  it("should pass error to callback when package-lock.json is invalid", function (done) {
+    files(PKG, "{");
+    new PkjUtil().syncLockfileVersions(null, function (err) {
+      assert.isTrue(
+        err.message.startsWith("Unable to parse package-lock.json"),
+      );
+      done();
+    });
+  });
+});
+
 describe("pkjutil - _rewriteDependencies", function () {
   afterEach(function () {
     sinon.restore();

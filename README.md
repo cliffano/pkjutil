@@ -114,6 +114,12 @@ pkjutil set-range-style ^
 pkjutil set-range-style exact
 ```
 
+Sync dependencies declared with a single version to the versions locked in package-lock.json, keeping their range operators, e.g. `^1.2.0` is synced to `^1.4.1` when 1.4.1 is locked, so that package.json shows what is actually installed:
+
+```bash
+pkjutil sync-lockfile-versions
+```
+
 These commands accept `--dry-run` to display the changes without modifying package.json.
 
 List dependencies:
