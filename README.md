@@ -166,6 +166,13 @@ Check that dependencies, dev, peer, and opt dependencies are sorted, without mod
 pkjutil check-sorted
 ```
 
+Check the licenses of installed packages, exits with status code 1 and lists each package with a license that is not allowed. With `--allow`, a package with any other license, or without a license, is not allowed. With `--deny`, only the listed licenses are not allowed. An `OR` license expression is allowed when any of its licenses is allowed:
+
+```bash
+pkjutil check-licenses --allow MIT,ISC,Apache-2.0,BSD-2-Clause,BSD-3-Clause
+pkjutil check-licenses --deny GPL-3.0,AGPL-3.0
+```
+
 Traverse dependencies, similar to 'npm ls' but listing dependency references instead of versions, of the packages installed in the directory of the package.json file:
 
 ```bash

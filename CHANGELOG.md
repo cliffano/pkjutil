@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add --dry-run and --exclude options to upgrade-dependencies to preview upgrades and keep some dependencies as they are
 - Add glob pattern support to --file option to run a command against multiple package.json files
 - Add --json option to list-* and traverse-dependencies commands
+- Add check-licenses command to check installed package licenses against allowed or denied licenses
 
 ### Changed
 - Change traverse-dependencies to read the packages installed in the directory of the --file package.json, instead of always the current directory

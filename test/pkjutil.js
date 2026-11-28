@@ -314,6 +314,107 @@ describe("pkjutil - checkSorted", function () {
   });
 });
 
+describe("pkjutil - checkLicenses", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function installed(pkgs) {
+    return sinon
+      .stub(PkjUtil.prototype, "_readInstalled")
+      .callsFake(function (dir, cb) {
+        cb(
+          null,
+          [{ name: "root", version: "1.0.0", license: "GPL-3.0" }].concat(pkgs),
+        );
+      });
+  }
+
+  it("should pass no problem when all licenses are allowed, ignoring the root package", function (done) {
+    const readInstalled = installed([
+      { name: "a", version: "1.0.0", license: "MIT" },
+      { name: "b", version: "1.0.0", license: { type: "isc" } },
+      { name: "c", version: "1.0.0", licenses: [{ type: "MIT" }, "GPL-2.0"] },
+      { name: "d", version: "1.0.0", license: "(MIT OR GPL-3.0)" },
+      { name: "e", version: "1.0.0", license: "MIT AND ISC" },
+      { name: "f", version: "1.0.0", license: "MIT WITH Some-exception" },
+    ]);
+    new PkjUtil("some/dir/package.json").checkLicenses(
+      { allow: ["MIT", "ISC"] },
+      function (err, problems) {
+        assert.isNull(err);
+        assert.equals(problems, []);
+        assert.equals(readInstalled.firstCall.args[0], p.resolve("some/dir"));
+        done();
+      },
+    );
+  });
+
+  it("should pass a problem for each package with a license that is not allowed", function (done) {
+    installed([
+      { name: "a", version: "1.0.0", license: "GPL-3.0" },
+      { name: "b", version: "1.0.0", license: "MIT AND GPL-3.0" },
+      { name: "c", version: "1.0.0" },
+      { name: "d", version: "1.0.0", license: " " },
+      { name: "d", version: "1.0.0", license: " " },
+    ]);
+    new PkjUtil().checkLicenses({ allow: ["MIT"] }, function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, [
+        "a@1.0.0 has license GPL-3.0, which is not allowed",
+        "b@1.0.0 has license MIT AND GPL-3.0, which is not allowed",
+        "c@1.0.0 has license UNKNOWN, which is not allowed",
+        "d@1.0.0 has license UNKNOWN, which is not allowed",
+      ]);
+      done();
+    });
+  });
+
+  it("should pass a problem for each package with a denied license", function (done) {
+    installed([
+      { name: "a", version: "1.0.0", license: "MIT" },
+      { name: "b", version: "1.0.0", license: "(MIT OR gpl-3.0)" },
+      { name: "c", version: "1.0.0" },
+    ]);
+    new PkjUtil().checkLicenses(
+      { deny: ["GPL-3.0"] },
+      function (err, problems) {
+        assert.isNull(err);
+        assert.equals(problems, [
+          "b@1.0.0 has denied license (MIT OR gpl-3.0)",
+        ]);
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when neither allowed nor denied licenses are specified", function (done) {
+    const readInstalled = installed([]);
+    new PkjUtil().checkLicenses({}, function (err, problems) {
+      assert.equals(
+        err.message,
+        "Allowed or denied licenses must be specified",
+      );
+      assert.isUndefined(problems);
+      assert.isTrue(readInstalled.notCalled);
+      done();
+    });
+  });
+
+  it("should pass error to callback when installed packages cannot be read", function (done) {
+    sinon
+      .stub(PkjUtil.prototype, "_readInstalled")
+      .callsFake(function (dir, cb) {
+        cb(new Error("someerror"));
+      });
+    new PkjUtil().checkLicenses({ deny: ["MIT"] }, function (err, problems) {
+      assert.equals(err.message, "someerror");
+      assert.isUndefined(problems);
+      done();
+    });
+  });
+});
+
 describe("pkjutil - traverseDependencies", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);

@@ -104,6 +104,17 @@
     "check-sorted": {
       "desc": "Check that dependencies, dev, peer, and opt dependencies are sorted, exit with status code 1 when they are not"
     },
+    "check-licenses": {
+      "desc": "Check the licenses of installed packages against allowed or denied licenses, exit with status code 1 when any is not allowed",
+      "options": [
+        { "arg": "-a, --allow <licenses>", "desc": "Comma separated allowed license IDs, a package with any other license or without a license is not allowed" },
+        { "arg": "-d, --deny <licenses>", "desc": "Comma separated denied license IDs" }
+      ],
+      "examples": [
+        "pkjutil check-licenses --allow MIT,ISC,Apache-2.0,BSD-2-Clause,BSD-3-Clause",
+        "pkjutil check-licenses --deny GPL-3.0,AGPL-3.0"
+      ]
+    },
     "traverse-dependencies": {
       "desc": "Traverse dependencies, similar to 'npm ls' but listing dependency references instead of versions, execute this command from package root directory",
       "options": [

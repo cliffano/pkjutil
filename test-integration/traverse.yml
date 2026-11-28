@@ -25,3 +25,18 @@
     {pkjutil} traverse-dependencies --json | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.stdout.write(Object.keys(r).filter((k) => k.startsWith("lodash@")).join(","))'
   exitcode: 0
   output: '^lodash@[0-9]+\.[0-9]+\.[0-9]+$'
+
+- description: Command check-licenses should pass when installed package licenses are not denied
+  command: '{pkjutil} check-licenses --deny GPL-3.0,AGPL-3.0'
+  exitcode: 0
+  output: 'All licenses are allowed'
+
+- description: Command check-licenses should fail when an installed package license is denied
+  command: '{pkjutil} check-licenses --deny MIT'
+  exitcode: 1
+  output: 'lodash@[0-9.]+ has denied license MIT[\s\S]*problems found'
+
+- description: Command check-licenses should fail when an installed package license is not allowed
+  command: '{pkjutil} check-licenses --allow ISC'
+  exitcode: 1
+  output: 'lodash@[0-9.]+ has license MIT, which is not allowed'

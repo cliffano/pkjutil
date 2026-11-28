@@ -91,6 +91,11 @@
   exitcode: 1
   output: 'No file matches nope/\*\.json'
 
+- description: Command check-licenses should fail when neither allowed nor denied licenses are specified
+  command: '{pkjutil} check-licenses'
+  exitcode: 1
+  output: 'Allowed or denied licenses must be specified'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

@@ -29,6 +29,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["sort-optdependencies"].action);
       assert.isFunction(actions.commands["sort-alldependencies"].action);
       assert.isFunction(actions.commands["check-sorted"].action);
+      assert.isFunction(actions.commands["check-licenses"].action);
       assert.isFunction(actions.commands["traverse-dependencies"].action);
       assert.isFunction(actions.commands["upgrade-version-patch"].action);
       assert.isFunction(actions.commands["upgrade-version-minor"].action);
@@ -500,6 +501,51 @@ describe("cli - check-sorted", function () {
       cb(new Error("someerror"));
     });
     cli.exec();
+    assert.equals(process.exitCode, 1);
+  });
+});
+
+describe("cli - check-licenses", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should pass allowed and denied licenses and log success message when all licenses are allowed", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-licenses"].action({
+        allow: "MIT, ISC",
+        deny: "GPL-3.0",
+      });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "checkLicenses")
+      .callsFake(function (opts, cb) {
+        assert.equals(opts, { allow: ["MIT", "ISC"], deny: ["GPL-3.0"] });
+        cb(null, []);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(log.calledOnceWithExactly("All licenses are allowed"));
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should log each problem and exit with status code 1 when a license is not allowed", function () {
+    const error = sinon.stub(console, "error");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-licenses"].action({ deny: "MIT" });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "checkLicenses")
+      .callsFake(function (opts, cb) {
+        assert.equals(opts, { allow: [], deny: ["MIT"] });
+        cb(null, ["a@1.0.0 has denied license MIT"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(error.firstCall.args[0], "a@1.0.0 has denied license MIT");
+    assert.isTrue(error.secondCall.args[0].includes("1 problem found"));
     assert.equals(process.exitCode, 1);
   });
 });

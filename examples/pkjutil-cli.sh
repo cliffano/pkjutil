@@ -33,4 +33,5 @@ run_command "Upgrade dependencies to the latest patch version" "${pkjutil} upgra
 run_command "Upgrade dependencies without crossing a major version" "${pkjutil} upgrade-dependencies --level minor"
 run_command "Upgrade dependencies to latest version" "${pkjutil} upgrade-dependencies"
 run_command "Upgrade minor version number of multiple package.json files matching a glob pattern" "../bin/pkjutil.js --file '../stage/test-examples/apps/*/package.json' upgrade-version-minor"
+run_command "Check that licenses of pkjutil's own installed packages are not GPL" "cd .. && bin/pkjutil.js check-licenses --deny GPL-3.0,AGPL-3.0; cd examples"
 run_command "Show the resulting package.json" "cat ../stage/test-examples/package.json"
