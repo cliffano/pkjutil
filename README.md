@@ -173,6 +173,12 @@ pkjutil check-licenses --allow MIT,ISC,Apache-2.0,BSD-2-Clause,BSD-3-Clause
 pkjutil check-licenses --deny GPL-3.0,AGPL-3.0
 ```
 
+Check that each dependency is declared with the same version across multiple package.json files, e.g. in a monorepo or across many repos. Exits with status code 1 and lists each dependency with different versions, and the files declaring each version:
+
+```bash
+pkjutil --file 'packages/*/package.json' check-consistency
+```
+
 Traverse dependencies, similar to 'npm ls' but listing dependency references instead of versions, of the packages installed in the directory of the package.json file:
 
 ```bash

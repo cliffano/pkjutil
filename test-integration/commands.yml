@@ -96,6 +96,18 @@
   exitcode: 1
   output: 'Allowed or denied licenses must be specified'
 
+- description: Command check-consistency should pass when dependency versions are consistent across matching files
+  command: |-
+    ../../../../../bin/pkjutil.js --file 'workspace/*/package.json' check-consistency
+  exitcode: 0
+  output: 'Dependency versions are consistent'
+
+- description: Command check-consistency should fail when a dependency has different versions across matching files
+  command: |-
+    ../../../../../bin/pkjutil.js --file 'inconsistent/*/package.json' check-consistency
+  exitcode: 1
+  output: 'alpha has different versions: \^1\.0\.0 \(inconsistent/x/package.json\), ~1\.2\.0 \(inconsistent/y/package.json\)\n.*1 problem found'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

@@ -30,6 +30,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["sort-alldependencies"].action);
       assert.isFunction(actions.commands["check-sorted"].action);
       assert.isFunction(actions.commands["check-licenses"].action);
+      assert.isFunction(actions.commands["check-consistency"].action);
       assert.isFunction(actions.commands["traverse-dependencies"].action);
       assert.isFunction(actions.commands["upgrade-version-patch"].action);
       assert.isFunction(actions.commands["upgrade-version-minor"].action);
@@ -546,6 +547,74 @@ describe("cli - check-licenses", function () {
     sinon.restore();
     assert.equals(error.firstCall.args[0], "a@1.0.0 has denied license MIT");
     assert.isTrue(error.secondCall.args[0].includes("1 problem found"));
+    assert.equals(process.exitCode, 1);
+  });
+});
+
+describe("cli - check-consistency", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should check all matching files together and log success message when versions are consistent", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(commander, "opts").returns({ file: "*/package.json" });
+    sinon.stub(fs, "globSync").returns(["b/package.json", "a/package.json"]);
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-consistency"].action({});
+    });
+    sinon.stub(PkjUtil, "checkConsistency").callsFake(function (files, cb) {
+      assert.equals(files, ["a/package.json", "b/package.json"]);
+      cb(null, []);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(
+      log.calledOnceWithExactly("Dependency versions are consistent"),
+    );
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should check the default package file when file option is not specified", function () {
+    sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-consistency"].action({});
+    });
+    sinon.stub(PkjUtil, "checkConsistency").callsFake(function (files, cb) {
+      assert.equals(files, ["package.json"]);
+      cb(null, []);
+    });
+    cli.exec();
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should log each problem and exit with status code 1 when versions are inconsistent", function () {
+    const error = sinon.stub(console, "error");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-consistency"].action({});
+    });
+    sinon.stub(PkjUtil, "checkConsistency").callsFake(function (files, cb) {
+      cb(null, ["someproblem"]);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.equals(error.firstCall.args[0], "someproblem");
+    assert.equals(process.exitCode, 1);
+  });
+
+  it("should exit with status code 1 when no file matches the pattern", function () {
+    const error = sinon.stub(console, "error");
+    sinon.stub(commander, "opts").returns({ file: "nope/*.json" });
+    sinon.stub(fs, "globSync").returns([]);
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["check-consistency"].action({});
+    });
+    const checkConsistency = sinon.stub(PkjUtil, "checkConsistency");
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(checkConsistency.notCalled);
+    assert.isTrue(error.firstCall.args[0].includes("No file matches"));
     assert.equals(process.exitCode, 1);
   });
 });

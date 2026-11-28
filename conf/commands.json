@@ -115,6 +115,12 @@
         "pkjutil check-licenses --deny GPL-3.0,AGPL-3.0"
       ]
     },
+    "check-consistency": {
+      "desc": "Check that each dependency is declared with the same version across the package.json files matching the --file glob pattern, exit with status code 1 when it is not",
+      "examples": [
+        "pkjutil --file 'packages/*/package.json' check-consistency"
+      ]
+    },
     "traverse-dependencies": {
       "desc": "Traverse dependencies, similar to 'npm ls' but listing dependency references instead of versions, execute this command from package root directory",
       "options": [

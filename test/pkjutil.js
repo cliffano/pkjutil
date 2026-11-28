@@ -415,6 +415,82 @@ describe("pkjutil - checkLicenses", function () {
   });
 });
 
+describe("pkjutil - checkConsistency", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function packages(pkgs) {
+    sinon.stub(PkjUtil.prototype, "_readPackage").callsFake(function (cb) {
+      if (pkgs[this.file] instanceof Error) {
+        cb(pkgs[this.file]);
+      } else {
+        cb(null, pkgs[this.file]);
+      }
+    });
+  }
+
+  it("should pass a problem for each dependency declared with different versions", function (done) {
+    packages({
+      "a/package.json": {
+        dependencies: { async: "^3.2.0", lodash: "^4.0.0" },
+        devDependencies: { mocha: "^10.0.0" },
+      },
+      "b/package.json": {
+        dependencies: { async: "~2.6.0" },
+        optionalDependencies: { lodash: "^4.0.0" },
+        peerDependencies: { mocha: ">= 8" },
+      },
+      "c/package.json": {
+        devDependencies: { async: "^3.2.0", mocha: "^11.0.0" },
+        optDependencies: { mocha: "^11.0.0" },
+      },
+    });
+    PkjUtil.checkConsistency(
+      ["a/package.json", "b/package.json", "c/package.json"],
+      function (err, problems) {
+        assert.isNull(err);
+        assert.equals(problems, [
+          "async has different versions: ^3.2.0 (a/package.json, c/package.json), ~2.6.0 (b/package.json)",
+          "mocha has different versions: ^10.0.0 (a/package.json), ^11.0.0 (c/package.json)",
+        ]);
+        done();
+      },
+    );
+  });
+
+  it("should pass no problem when versions are consistent", function (done) {
+    packages({
+      "a/package.json": { dependencies: { async: "^3.2.0" } },
+      "b/package.json": { devDependencies: { async: "^3.2.0" } },
+      "c/package.json": {},
+    });
+    PkjUtil.checkConsistency(
+      ["a/package.json", "b/package.json", "c/package.json"],
+      function (err, problems) {
+        assert.isNull(err);
+        assert.equals(problems, []);
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when a package file cannot be read", function (done) {
+    packages({
+      "a/package.json": {},
+      "b/package.json": new Error("someerror"),
+    });
+    PkjUtil.checkConsistency(
+      ["a/package.json", "b/package.json"],
+      function (err, problems) {
+        assert.equals(err.message, "someerror");
+        assert.isUndefined(problems);
+        done();
+      },
+    );
+  });
+});
+
 describe("pkjutil - traverseDependencies", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);
