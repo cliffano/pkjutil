@@ -1,5 +1,6 @@
 "use strict";
 import fs from "fs";
+import _ from "lodash";
 import p from "path";
 import referee from "@sinonjs/referee";
 import sinon from "sinon";
@@ -488,6 +489,163 @@ describe("pkjutil - checkConsistency", function () {
         done();
       },
     );
+  });
+});
+
+describe("pkjutil - validate", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  const VALID = {
+    name: "somename",
+    version: "1.2.3",
+    license: "MIT",
+  };
+
+  function validate(pkg, existing, cb) {
+    sinon.stub(PkjUtil.prototype, "_readPackage").callsFake(function (cb) {
+      cb(null, pkg);
+    });
+    sinon.stub(fs, "existsSync").callsFake(function (file) {
+      return (existing || []).includes(file);
+    });
+    new PkjUtil("some/dir/package.json").validate(cb);
+  }
+
+  it("should pass no problem when package.json is valid", function (done) {
+    validate(
+      {
+        name: "@some-scope/some.name",
+        version: "1.2.3-beta.1",
+        license: "(MIT OR Apache-2.0)",
+        engines: { node: ">= 22.0.0" },
+        dependencies: { dep1: "^1.0.0" },
+        optionalDependencies: { dep2: "^1.0.0" },
+        main: "./lib/main.js",
+        bin: { cli: "./bin/cli.js" },
+        exports: {
+          ".": "./lib/main.js",
+          "./sub/*": "./lib/sub/*.js",
+          "./conditional": { import: "./lib/main.js", default: null },
+          "./fallback": ["./lib/main.js"],
+        },
+      },
+      ["some/dir/lib/main.js", "some/dir/bin/cli.js"],
+      function (err, problems) {
+        assert.isNull(err);
+        assert.equals(problems, []);
+        done();
+      },
+    );
+  });
+
+  it("should not require name, version, and license when package is private", function (done) {
+    validate({ private: true, engines: {} }, [], function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, []);
+      done();
+    });
+  });
+
+  it("should pass problems for missing name, version, and license when package is not private", function (done) {
+    validate({}, [], function (err, problems) {
+      assert.isNull(err);
+      assert.equals(problems, [
+        "name must be a non-empty string",
+        "version undefined is not a valid semver version",
+        "license must be a non-empty string, e.g. MIT",
+      ]);
+      done();
+    });
+  });
+
+  [
+    [123, "name must be a non-empty string"],
+    ["a".repeat(215), "name must not be longer than 214 characters"],
+    ["SomeName", "name must be lowercase"],
+    ["_somename", "name must not start with . or _"],
+    [".somename", "name must not start with . or _"],
+    ["some name", "name must only contain URL-safe characters"],
+    ["@scope/some:name", "name must only contain URL-safe characters"],
+  ].forEach(function (testCase) {
+    it(
+      "should pass name problem when name is " +
+        String(testCase[0]).slice(0, 20),
+      function (done) {
+        validate(
+          _.assign({}, VALID, { name: testCase[0] }),
+          [],
+          function (err, problems) {
+            assert.isNull(err);
+            assert.equals(problems, [testCase[1]]);
+            done();
+          },
+        );
+      },
+    );
+  });
+
+  [
+    "UNLICENSED",
+    "SEE LICENSE IN LICENSE.txt",
+    "GPL-2.0+",
+    "Apache-2.0 WITH LLVM-exception",
+  ].forEach(function (license) {
+    it("should accept license " + license, function (done) {
+      validate(
+        _.assign({}, VALID, { license: license }),
+        [],
+        function (err, problems) {
+          assert.isNull(err);
+          assert.equals(problems, []);
+          done();
+        },
+      );
+    });
+  });
+
+  it("should pass a problem for each invalid field", function (done) {
+    validate(
+      {
+        name: "somename",
+        version: "1.0",
+        license: "MIT!",
+        engines: { node: ">=> 1" },
+        dependencies: ["dep1"],
+        devDependencies: { dep2: 1, dep3: "1.0.0" },
+        main: "./lib/missing.js",
+        bin: "./bin/missing.js",
+        exports: { ".": "./lib/missing.js", fallback: ["./lib/other.js"] },
+      },
+      [],
+      function (err, problems) {
+        assert.isNull(err);
+        assert.equals(problems, [
+          "version 1.0 is not a valid semver version",
+          "license MIT! is not a valid SPDX license expression",
+          "engines.node >=> 1 is not a valid semver range",
+          "dependencies must be an object",
+          "devDependencies.dep2 version must be a string",
+          "main file ./lib/missing.js does not exist",
+          "bin file ./bin/missing.js does not exist",
+          'exports["."] file ./lib/missing.js does not exist',
+          "exports.fallback[0] file ./lib/other.js does not exist",
+        ]);
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when package.json cannot be read", function (done) {
+    sinon.stub(PkjUtil.prototype, "_readPackage").callsFake(function (cb) {
+      cb(new Error("someerror"));
+    });
+    new PkjUtil().validate(function (err, problems) {
+      assert.equals(err.message, "someerror");
+      assert.isUndefined(problems);
+      done();
+    });
   });
 });
 

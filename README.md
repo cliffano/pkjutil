@@ -160,6 +160,12 @@ Sort dependencies, dev, peer, and opt dependencies:
 pkjutil sort-alldependencies
 ```
 
+Validate package.json: name, version, and license are required unless the package is private, name must follow npm's naming rules, version must be valid semver, `engines.node` must be a valid semver range, dependencies must map names to string versions, and the files referred to in `main`, `bin`, and `exports` must exist. Exits with status code 1 and lists each problem when it is invalid:
+
+```bash
+pkjutil validate
+```
+
 Check that dependencies, dev, peer, and opt dependencies are sorted, without modifying package.json. Exits with status code 1 and lists each unsorted dependencies type when they are not, handy as a CI step:
 
 ```bash

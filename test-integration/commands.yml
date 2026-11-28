@@ -108,6 +108,16 @@
   exitcode: 1
   output: 'alpha has different versions: \^1\.0\.0 \(inconsistent/x/package.json\), ~1\.2\.0 \(inconsistent/y/package.json\)\n.*1 problem found'
 
+- description: Command validate should pass when package file is valid
+  command: '../../../../../bin/pkjutil.js --file validpackage/package.json validate'
+  exitcode: 0
+  output: 'validpackage/package.json is valid'
+
+- description: Command validate should fail and list each problem when package file is invalid
+  command: '../../../../../bin/pkjutil.js --file badfields.json validate'
+  exitcode: 1
+  output: 'name must be lowercase\nversion 1.0 is not a valid semver version\nmain file ./missing.js does not exist\n.*3 problems found'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

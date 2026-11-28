@@ -101,6 +101,9 @@
     "sort-alldependencies": {
       "desc": "Sort dependencies, dev, peer, and opt dependencies"
     },
+    "validate": {
+      "desc": "Validate package.json name, version, license, engines, dependencies, and the files referred to in main, bin, and exports, exit with status code 1 when it is invalid"
+    },
     "check-sorted": {
       "desc": "Check that dependencies, dev, peer, and opt dependencies are sorted, exit with status code 1 when they are not"
     },

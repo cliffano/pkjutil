@@ -28,6 +28,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["sort-peerdependencies"].action);
       assert.isFunction(actions.commands["sort-optdependencies"].action);
       assert.isFunction(actions.commands["sort-alldependencies"].action);
+      assert.isFunction(actions.commands.validate.action);
       assert.isFunction(actions.commands["check-sorted"].action);
       assert.isFunction(actions.commands["check-licenses"].action);
       assert.isFunction(actions.commands["check-consistency"].action);
@@ -615,6 +616,41 @@ describe("cli - check-consistency", function () {
     sinon.restore();
     assert.isTrue(checkConsistency.notCalled);
     assert.isTrue(error.firstCall.args[0].includes("No file matches"));
+    assert.equals(process.exitCode, 1);
+  });
+});
+
+describe("cli - validate", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should log that package file is valid when there is no problem", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands.validate.action({});
+    });
+    sinon.stub(PkjUtil.prototype, "validate").callsFake(function (cb) {
+      cb(null, []);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.isTrue(log.calledOnceWithExactly("%s is valid", "package.json"));
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should log each problem and exit with status code 1 when package file is invalid", function () {
+    const error = sinon.stub(console, "error");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands.validate.action({});
+    });
+    sinon.stub(PkjUtil.prototype, "validate").callsFake(function (cb) {
+      cb(null, ["someproblem"]);
+    });
+    cli.exec();
+    sinon.restore();
+    assert.equals(error.firstCall.args[0], "someproblem");
     assert.equals(process.exitCode, 1);
   });
 });
