@@ -69,6 +69,19 @@
         "pkjutil unpin-dependencies --range ~"
       ]
     },
+    "set-range-style": {
+      "desc": "Set the range style (^, ~, or exact) of dependencies declared with a single version, peer dependencies are not changed",
+      "args": [
+        { "name": "style", "rules": [ "required" ] }
+      ],
+      "options": [
+        { "arg": "-d, --dry-run", "desc": "Display the changes without modifying package.json" }
+      ],
+      "examples": [
+        "pkjutil set-range-style ^",
+        "pkjutil set-range-style exact --dry-run"
+      ]
+    },
     "list-dependencies": {
       "desc": "List dependencies",
       "options": [

@@ -158,6 +158,23 @@
   exitcode: 0
   output: 'z - dependencies - skipped ~0.0.1, not installed'
 
+- description: Command set-range-style should set the range style of single version dependencies
+  command: |-
+    ../../../../../bin/pkjutil.js --file ranges.json set-range-style '~' && grep -q '"a": "~1.2.3"' ranges.json && grep -q '"b": "~2.0.0"' ranges.json && grep -q '"c": ">= 1.0.0"' ranges.json
+  exitcode: 0
+  output: 'a - dependencies - changed 1.2.3 to ~1.2.3\nb - dependencies - changed \^2.0.0 to ~2.0.0\nc - dependencies - skipped >= 1.0.0, not a single version'
+
+- description: Command set-range-style should remove range operators when style is exact
+  command: |-
+    ../../../../../bin/pkjutil.js --file ranges.json set-range-style exact && grep -q '"a": "1.2.3"' ranges.json
+  exitcode: 0
+  output: 'a - dependencies - changed ~1.2.3 to 1.2.3'
+
+- description: Command set-range-style should fail when style is invalid
+  command: '../../../../../bin/pkjutil.js --file ranges.json set-range-style huge'
+  exitcode: 1
+  output: 'Range style huge is invalid, it must be one of \^, ~, exact'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

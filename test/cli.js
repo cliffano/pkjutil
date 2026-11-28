@@ -44,6 +44,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["upgrade-dependencies"].action);
       assert.isFunction(actions.commands["pin-dependencies"].action);
       assert.isFunction(actions.commands["unpin-dependencies"].action);
+      assert.isFunction(actions.commands["set-range-style"].action);
       done();
     });
     cli.exec();
@@ -1076,6 +1077,37 @@ describe("cli - pin-dependencies and unpin-dependencies", function () {
       .stub(PkjUtil.prototype, "unpinDependencies")
       .callsFake(function (opts, cb) {
         assert.equals(opts, { range: "~", dryRun: true });
+        cb(null, ["message1"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [
+      ["message1"],
+      ["Dry run, %s is not modified", "package.json"],
+    ]);
+    assert.equals(process.exitCode, 0);
+  });
+});
+
+describe("cli - set-range-style", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should pass style argument and dry run option and log each message", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["set-range-style"].action({
+        args: ["~"],
+        dryRun: true,
+      });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "setRangeStyle")
+      .callsFake(function (style, opts, cb) {
+        assert.equals(style, "~");
+        assert.equals(opts, { dryRun: true });
         cb(null, ["message1"]);
       });
     cli.exec();

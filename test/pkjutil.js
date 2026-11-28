@@ -1187,6 +1187,89 @@ describe("pkjutil - unpinDependencies", function () {
   });
 });
 
+describe("pkjutil - setRangeStyle", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  const PKG =
+    '{"dependencies":{"a":"1.2.3","b":"^1.2.3","c":"~1.2.3-beta.1+build.5","d":">= 1.0.0","e":"github:some/repo","f":"v1.0.0"},"peerDependencies":{"a":"1.2.3"}}';
+
+  it("should change single versions to the specified style and skip other ranges", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
+    this.mockFs
+      .expects("writeFile")
+      .once()
+      .withArgs(
+        "package.json",
+        JSON.stringify(
+          {
+            dependencies: {
+              a: "^1.2.3",
+              b: "^1.2.3",
+              c: "^1.2.3-beta.1+build.5",
+              d: ">= 1.0.0",
+              e: "github:some/repo",
+              f: "^1.0.0",
+            },
+            peerDependencies: { a: "1.2.3" },
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+      .callsArgWith(2, null);
+    new PkjUtil().setRangeStyle("^", null, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "a - dependencies - changed 1.2.3 to ^1.2.3",
+        "c - dependencies - changed ~1.2.3-beta.1+build.5 to ^1.2.3-beta.1+build.5",
+        "d - dependencies - skipped >= 1.0.0, not a single version",
+        "e - dependencies - skipped github:some/repo, not a single version",
+        "f - dependencies - changed v1.0.0 to ^1.0.0",
+      ]);
+      done();
+    });
+  });
+
+  it("should remove range operators when style is exact, without writing package.json on dry run", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
+    this.mockFs.expects("writeFile").never();
+    new PkjUtil().setRangeStyle(
+      "exact",
+      { dryRun: true },
+      function (err, messages) {
+        assert.isNull(err);
+        assert.equals(messages.slice(0, 2), [
+          "b - dependencies - changed ^1.2.3 to 1.2.3",
+          "c - dependencies - changed ~1.2.3-beta.1+build.5 to 1.2.3-beta.1+build.5",
+        ]);
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when style is invalid", function (done) {
+    this.mockFs.expects("readFile").never();
+    new PkjUtil().setRangeStyle(">=", null, function (err, messages) {
+      assert.equals(
+        err.message,
+        "Range style >= is invalid, it must be one of ^, ~, exact",
+      );
+      assert.isUndefined(messages);
+      done();
+    });
+  });
+});
+
 describe("pkjutil - _rewriteDependencies", function () {
   afterEach(function () {
     sinon.restore();

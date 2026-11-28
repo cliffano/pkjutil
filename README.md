@@ -107,7 +107,14 @@ pkjutil unpin-dependencies
 pkjutil unpin-dependencies --range '~'
 ```
 
-Both commands accept `--dry-run` to display the changes without modifying package.json.
+Set the range style of dependencies declared with a single version (`1.2.3`, `^1.2.3`, or `~1.2.3`) to `^`, `~`, or `exact`, so that all of them use the same style. Dependencies declared with other ranges, e.g. `>= 1.0.0` or `1.x`, are skipped, and peer dependencies are never changed:
+
+```bash
+pkjutil set-range-style ^
+pkjutil set-range-style exact
+```
+
+These commands accept `--dry-run` to display the changes without modifying package.json.
 
 List dependencies:
 
