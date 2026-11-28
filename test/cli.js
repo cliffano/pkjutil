@@ -42,6 +42,8 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["upgrade-version-major"].action);
       assert.isFunction(actions.commands["upgrade-version"].action);
       assert.isFunction(actions.commands["upgrade-dependencies"].action);
+      assert.isFunction(actions.commands["pin-dependencies"].action);
+      assert.isFunction(actions.commands["unpin-dependencies"].action);
       done();
     });
     cli.exec();
@@ -1035,6 +1037,53 @@ describe("cli - upgrade-dependencies dry run", function () {
     cli.exec();
     sinon.restore();
     assert.isTrue(log.notCalled);
+    assert.equals(process.exitCode, 0);
+  });
+});
+
+describe("cli - pin-dependencies and unpin-dependencies", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should log each pin message", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["pin-dependencies"].action({});
+    });
+    sinon
+      .stub(PkjUtil.prototype, "pinDependencies")
+      .callsFake(function (opts, cb) {
+        assert.equals(opts, { dryRun: undefined });
+        cb(null, ["message1", "message2"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [["message1"], ["message2"]]);
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should pass range option and log dry run notice", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["unpin-dependencies"].action({
+        range: "~",
+        dryRun: true,
+      });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "unpinDependencies")
+      .callsFake(function (opts, cb) {
+        assert.equals(opts, { range: "~", dryRun: true });
+        cb(null, ["message1"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [
+      ["message1"],
+      ["Dry run, %s is not modified", "package.json"],
+    ]);
     assert.equals(process.exitCode, 0);
   });
 });

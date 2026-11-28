@@ -52,3 +52,21 @@
     cp package.json engines-new.json && {pkjutil} --file engines-new.json set-node-engine ">= 99.0.0" && {pkjutil} --file engines-new.json check-engines
   exitcode: 0
   output: 'Node engine version range is supported by all packages'
+
+- description: Command pin-dependencies should pin dependencies to installed versions
+  command: |-
+    cp package.json pinned.json && {pkjutil} --file pinned.json pin-dependencies && grep -qE '"lodash": "[0-9]+[.][0-9]+[.][0-9]+"' pinned.json
+  exitcode: 0
+  output: 'lodash - dependencies - pinned to [0-9]+\.[0-9]+\.[0-9]+'
+
+- description: Command unpin-dependencies with range option should unpin exact versions into ranges
+  command: |-
+    {pkjutil} --file pinned.json unpin-dependencies --range '~' && grep -qE '"lodash": "~[0-9]+[.][0-9]+[.][0-9]+"' pinned.json
+  exitcode: 0
+  output: 'lodash - dependencies - unpinned to ~[0-9]+\.[0-9]+\.[0-9]+'
+
+- description: Command pin-dependencies with dry-run flag should not modify package file
+  command: |-
+    cp package.json pinned-dry.json && {pkjutil} --file pinned-dry.json pin-dependencies --dry-run && cmp package.json pinned-dry.json
+  exitcode: 0
+  output: 'Dry run, pinned-dry.json is not modified'

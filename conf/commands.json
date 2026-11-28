@@ -53,6 +53,22 @@
         "pkjutil upgrade-dependencies --exclude lodash,async --dry-run"
       ]
     },
+    "pin-dependencies": {
+      "desc": "Pin dependencies to the exact versions installed in node_modules, peer dependencies are not pinned",
+      "options": [
+        { "arg": "-d, --dry-run", "desc": "Display the changes without modifying package.json" }
+      ]
+    },
+    "unpin-dependencies": {
+      "desc": "Unpin dependencies declared with exact versions into version ranges, peer dependencies are not unpinned",
+      "options": [
+        { "arg": "-r, --range <range>", "desc": "Range operator to unpin with", "choices": [ "^", "~" ], "action": "^" },
+        { "arg": "-d, --dry-run", "desc": "Display the changes without modifying package.json" }
+      ],
+      "examples": [
+        "pkjutil unpin-dependencies --range ~"
+      ]
+    },
     "list-dependencies": {
       "desc": "List dependencies",
       "options": [

@@ -1032,6 +1032,242 @@ describe("pkjutil - checkUnused", function () {
   });
 });
 
+describe("pkjutil - pinDependencies", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  function installed(versions) {
+    sinon
+      .stub(PkjUtil.prototype, "_readInstalledVersion")
+      .callsFake(function (name, cb) {
+        if (versions[name] instanceof Error) {
+          cb(versions[name]);
+        } else {
+          cb(null, versions[name] || null);
+        }
+      });
+  }
+
+  it("should pin dependencies to installed versions and pass a message for each pinned or skipped dependency", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .callsArgWith(
+        1,
+        null,
+        JSON.stringify({
+          dependencies: {
+            a: "^1.0.0",
+            b: "2.0.0",
+            c: "github:some/repo",
+            d: "^1.0.0",
+            e: "^1.0.0",
+          },
+          devDependencies: { f: "~1.2.0" },
+          peerDependencies: { a: "^1.0.0" },
+        }),
+      );
+    this.mockFs
+      .expects("writeFile")
+      .once()
+      .withArgs(
+        "package.json",
+        JSON.stringify(
+          {
+            dependencies: {
+              a: "1.4.1",
+              b: "2.0.0",
+              c: "github:some/repo",
+              d: "^1.0.0",
+              e: "^1.0.0",
+            },
+            devDependencies: { f: "1.2.3" },
+            peerDependencies: { a: "^1.0.0" },
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+      .callsArgWith(2, null);
+    installed({ a: "1.4.1", e: "2.0.0", f: "1.2.3" });
+    new PkjUtil().pinDependencies(null, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "a - dependencies - pinned to 1.4.1",
+        "c - dependencies - skipped github:some/repo, not a version range",
+        "d - dependencies - skipped ^1.0.0, not installed",
+        "e - dependencies - skipped ^1.0.0, installed 2.0.0 does not satisfy it",
+        "f - devDependencies - pinned to 1.2.3",
+      ]);
+      done();
+    });
+  });
+
+  it("should not write package.json when dry run is enabled", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .callsArgWith(1, null, '{"dependencies":{"a":"^1.0.0"}}');
+    this.mockFs.expects("writeFile").never();
+    installed({ a: "1.4.1" });
+    new PkjUtil().pinDependencies({ dryRun: true }, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, ["a - dependencies - pinned to 1.4.1"]);
+      done();
+    });
+  });
+
+  it("should pass error to callback when installed version cannot be read", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .callsArgWith(1, null, '{"dependencies":{"a":"^1.0.0"}}');
+    this.mockFs.expects("writeFile").never();
+    installed({ a: new Error("someerror") });
+    new PkjUtil().pinDependencies(null, function (err, messages) {
+      assert.equals(err.message, "someerror");
+      assert.isUndefined(messages);
+      done();
+    });
+  });
+});
+
+describe("pkjutil - unpinDependencies", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .callsArgWith(
+        1,
+        null,
+        '{"dependencies":{"a":"1.2.3","b":"^1.0.0"},"optDependencies":{"c":"v2.0.0"},"peerDependencies":{"a":"1.2.3"}}',
+      );
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  it("should unpin exact versions with caret range by default", function (done) {
+    this.mockFs.expects("writeFile").once().callsArgWith(2, null);
+    new PkjUtil().unpinDependencies(null, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "a - dependencies - unpinned to ^1.2.3",
+        "c - optDependencies - unpinned to ^2.0.0",
+      ]);
+      done();
+    });
+  });
+
+  it("should unpin exact versions with the specified range without writing package.json on dry run", function (done) {
+    this.mockFs.expects("writeFile").never();
+    new PkjUtil().unpinDependencies(
+      { range: "~", dryRun: true },
+      function (err, messages) {
+        assert.isNull(err);
+        assert.equals(messages[0], "a - dependencies - unpinned to ~1.2.3");
+        done();
+      },
+    );
+  });
+});
+
+describe("pkjutil - _rewriteDependencies", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should pass error to callback when package.json cannot be read", function (done) {
+    sinon.stub(fs, "readFile").callsArgWith(1, new Error("someerror"));
+    new PkjUtil()._rewriteDependencies(
+      function () {},
+      false,
+      function (err, messages) {
+        assert.equals(err.message, "someerror");
+        assert.isUndefined(messages);
+        done();
+      },
+    );
+  });
+});
+
+describe("pkjutil - _readInstalledVersion", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should read version from the package installed next to package.json", function (done) {
+    const readFile = sinon
+      .stub(fs, "readFile")
+      .callsArgWith(2, null, '{"version":"1.2.3"}');
+    new PkjUtil("some/dir/package.json")._readInstalledVersion(
+      "@scope/name",
+      function (err, version) {
+        assert.isNull(err);
+        assert.equals(version, "1.2.3");
+        assert.equals(
+          readFile.firstCall.args[0],
+          p.join("some/dir", "node_modules", "@scope/name", "package.json"),
+        );
+        done();
+      },
+    );
+  });
+
+  it("should pass null version when installed package has no version", function (done) {
+    sinon.stub(fs, "readFile").callsArgWith(2, null, "{}");
+    new PkjUtil()._readInstalledVersion("a", function (err, version) {
+      assert.isNull(err);
+      assert.isNull(version);
+      done();
+    });
+  });
+
+  it("should pass null version when package is not installed", function (done) {
+    const err = new Error("ENOENT");
+    err.code = "ENOENT";
+    sinon.stub(fs, "readFile").callsArgWith(2, err);
+    new PkjUtil()._readInstalledVersion("a", function (err, version) {
+      assert.isNull(err);
+      assert.isNull(version);
+      done();
+    });
+  });
+
+  it("should pass error to callback when installed package.json cannot be read", function (done) {
+    const err = new Error("EACCES");
+    err.code = "EACCES";
+    sinon.stub(fs, "readFile").callsArgWith(2, err);
+    new PkjUtil()._readInstalledVersion("a", function (err) {
+      assert.equals(err.message, "EACCES");
+      done();
+    });
+  });
+
+  it("should pass error to callback when installed package.json is invalid", function (done) {
+    sinon.stub(fs, "readFile").callsArgWith(2, null, "{");
+    new PkjUtil()._readInstalledVersion("a", function (err) {
+      assert.isTrue(err.message.startsWith("Unable to parse node_modules"));
+      done();
+    });
+  });
+});
+
 describe("pkjutil - traverseDependencies", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);

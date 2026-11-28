@@ -40,4 +40,6 @@ run_command "Check that dependency versions are consistent across multiple packa
 run_command "Check that pkjutil's own node engine range is supported by its installed packages" "cd .. && bin/pkjutil.js check-engines; cd examples"
 run_command "Check that pkjutil's own dependencies are all imported" "cd .. && bin/pkjutil.js check-unused --dev; cd examples"
 run_command "Check that pkjutil's own imported packages are all declared" "cd .. && bin/pkjutil.js check-missing --ignore stage; cd examples"
+run_command "Preview pinning pkjutil's own dependencies to their installed versions" "cd .. && bin/pkjutil.js pin-dependencies --dry-run; cd examples"
+run_command "Unpin exact versions into tilde ranges" "${pkjutil} unpin-dependencies --range '~'"
 run_command "Show the resulting package.json" "cat ../stage/test-examples/package.json"

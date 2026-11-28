@@ -94,6 +94,21 @@ Upgrade dependencies through a proxy set in `http_proxy` / `https_proxy` environ
 NODE_USE_ENV_PROXY=1 https_proxy=http://someproxy:8080 pkjutil upgrade-dependencies
 ```
 
+Pin dependencies to the exact versions installed in node_modules, e.g. `^1.2.0` is pinned to `1.4.1` when 1.4.1 is installed. Dependencies that are not installed, or whose installed version doesn't satisfy the declared range, are skipped. Peer dependencies are never pinned:
+
+```bash
+pkjutil pin-dependencies
+```
+
+Unpin dependencies declared with exact versions into `^` version ranges, or `~` ranges with `--range '~'` (quoted so that the shell doesn't expand it):
+
+```bash
+pkjutil unpin-dependencies
+pkjutil unpin-dependencies --range '~'
+```
+
+Both commands accept `--dry-run` to display the changes without modifying package.json.
+
 List dependencies:
 
 ```bash

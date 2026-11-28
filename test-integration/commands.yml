@@ -153,6 +153,11 @@
   exitcode: 0
   output: 'All imported packages are declared'
 
+- description: Command pin-dependencies should skip dependencies that are not installed
+  command: '{pkjutil} pin-dependencies --dry-run'
+  exitcode: 0
+  output: 'z - dependencies - skipped ~0.0.1, not installed'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0
