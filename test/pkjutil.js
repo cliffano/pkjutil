@@ -1201,7 +1201,7 @@ describe("pkjutil - setRangeStyle", function () {
   });
 
   const PKG =
-    '{"dependencies":{"a":"1.2.3","b":"^1.2.3","c":"~1.2.3-beta.1+build.5","d":">= 1.0.0","e":"github:some/repo","f":"v1.0.0"},"peerDependencies":{"a":"1.2.3"}}';
+    '{"dependencies":{"a":"1.2.3","b":"^1.2.3","c":"~1.2.3-beta.1+build.5","d":">= 1.0.0","e":"github:some/repo","f":"v1.0.0","g":"^1.0.0-dev"},"peerDependencies":{"a":"1.2.3"}}';
 
   it("should change single versions to the specified style and skip other ranges", function (done) {
     this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
@@ -1219,6 +1219,7 @@ describe("pkjutil - setRangeStyle", function () {
               d: ">= 1.0.0",
               e: "github:some/repo",
               f: "^1.0.0",
+              g: "^1.0.0-dev",
             },
             peerDependencies: { a: "1.2.3" },
           },
