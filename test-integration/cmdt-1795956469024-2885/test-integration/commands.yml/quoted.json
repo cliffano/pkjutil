@@ -1,0 +1,8 @@
+{
+  "name": "quoted",
+  "version": "1.0.0",
+  "dependencies": {
+    "alpha": "file:./some-dir",
+    "beta": "file:./\"quoted dir\""
+  }
+}

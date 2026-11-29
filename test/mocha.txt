@@ -147,6 +147,9 @@
   [32m  [32m✔[39m[0m[90m should pass dev dependency module names when type is devDependencies[0m
   [32m  [32m✔[39m[0m[90m should sort all dependency types module names when type is null[0m
 
+[0m  pkjutil - sortDependencies with special characters[0m
+  [32m  [32m✔[39m[0m[90m should keep versions containing quotes and backslashes when sorting[0m
+
 [0m  pkjutil - sortFields[0m
   [32m  [32m✔[39m[0m[90m should sort known fields in standard order followed by unknown fields in their order[0m
 
@@ -369,5 +372,5 @@
   [32m  [32m✔[39m[0m[90m should pass error to callback when graph can't be read[0m
 
 
-[92m [0m[32m 241 passing[0m[90m (350ms)[0m
+[92m [0m[32m 242 passing[0m[90m (273ms)[0m
 
