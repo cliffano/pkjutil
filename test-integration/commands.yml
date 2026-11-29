@@ -139,14 +139,14 @@
   output: 'unused is declared in dependencies but not imported\ndevunused is declared in devDependencies but not imported\n.*2 problems found'
 
 - description: Command check-missing with ignore option should fail when an imported package is not declared
-  command: '../../../../../bin/pkjutil.js --file imports/package.json check-missing --ignore dist'
+  command: '../../../../../bin/pkjutil.js --file imports/package.json check-missing --ignore generated'
   exitcode: 1
   output: '^missingpkg is imported but not declared, in lib/index.js\n.*1 problem found'
 
 - description: Command check-missing should scan directories that are not ignored
   command: '../../../../../bin/pkjutil.js --file imports/package.json check-missing'
   exitcode: 1
-  output: '^bundled is imported but not declared, in dist/bundle.js\nmissingpkg is imported'
+  output: '^bundled is imported but not declared, in generated/bundle.js\nmissingpkg is imported'
 
 - description: Command check-missing should pass when every imported package is declared
   command: '../../../../../bin/pkjutil.js --file validpackage/package.json check-missing'
