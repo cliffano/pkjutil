@@ -47,4 +47,6 @@ run_command "Preview syncing pkjutil's own dependency versions to its package-lo
 run_command "Sort top level fields in standard order" "${pkjutil} sort-fields"
 run_command "Normalise package.json" "${pkjutil} normalise"
 run_command "Remove the sinon dev dependency" "${pkjutil} remove-dependency sinon"
+run_command "Set the test script" "${pkjutil} set-field scripts.test 'mocha --recursive'"
+run_command "Apply a template, keeping fields that already exist" "${pkjutil} apply-template template.json --keep-existing"
 run_command "Show the resulting package.json" "cat ../stage/test-examples/package.json"

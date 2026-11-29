@@ -226,6 +226,46 @@
   exitcode: 1
   output: 'No dependency name specified'
 
+- description: Command set-field should parse a JSON value and set a nested field
+  command: |-
+    ../../../../../bin/pkjutil.js --file fields.json set-field 'exports["./feature"].import' '["./lib/feature.js"]' && node -e 'process.stdout.write(JSON.stringify(JSON.parse(require("fs").readFileSync("fields.json", "utf8")).exports))'
+  exitcode: 0
+  output: 'exports\["./feature"\].import - set to \["./lib/feature.js"\]\n."./feature":."import":\["./lib/feature.js"\]..'
+
+- description: Command set-field with string flag should set the value as a string
+  command: |-
+    ../../../../../bin/pkjutil.js --file fields.json set-field version 2 --string && grep -q '"version": "2"' fields.json
+  exitcode: 0
+  output: 'version - changed "1.0.0" to "2"'
+
+- description: Command set-field with dry-run flag should not modify package file
+  command: |-
+    ../../../../../bin/pkjutil.js --file fields.json set-field private true --dry-run && ! grep -q 'private' fields.json
+  exitcode: 0
+  output: 'private - set to true\nDry run, fields.json is not modified'
+
+- description: Command set-field should fail when field path reaches the object prototype
+  command: '../../../../../bin/pkjutil.js --file fields.json set-field __proto__.polluted true'
+  exitcode: 1
+  output: 'Unsafe field path: __proto__.polluted'
+
+- description: Command apply-template with keep-existing flag should only add missing fields
+  command: |-
+    ../../../../../bin/pkjutil.js --file fields.json apply-template template.json --keep-existing && grep -q '"test": "mocha"' fields.json && grep -q '"lint": "eslint"' fields.json
+  exitcode: 0
+  output: 'license - set to "MIT"\nscripts.test - kept "mocha"\nscripts.lint - set to "eslint"\nkeywords - kept \["old"\]\nengines - set to ."node":">= 22.0.0".'
+
+- description: Command apply-template should deep merge template fields into package file
+  command: |-
+    ../../../../../bin/pkjutil.js --file fields.json apply-template template.json && grep -q '"test": "mocha --recursive"' fields.json && grep -q '"new"' fields.json && grep -q '"version": "2"' fields.json
+  exitcode: 0
+  output: 'scripts.test - changed "mocha" to "mocha --recursive"\nscripts.lint - unchanged "eslint"\nkeywords - changed \["old"\] to \["new"\]'
+
+- description: Command apply-template should fail when template file does not exist
+  command: '../../../../../bin/pkjutil.js --file fields.json apply-template nonexistent.json'
+  exitcode: 1
+  output: 'ENOENT'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

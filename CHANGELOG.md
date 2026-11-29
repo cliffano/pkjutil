@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add sort-fields command to sort package.json top level fields in a standard order
 - Add normalise command to remove empty dependencies fields, expand repository shorthand, and remove duplicate keywords
 - Add remove-dependency command to remove dependencies from every dependencies type without running npm
+- Add set-field and apply-template commands to set a field value and deep merge a template JSON file into package.json
 
 ### Changed
 - Change traverse-dependencies to read the packages installed in the directory of the --file package.json, instead of always the current directory

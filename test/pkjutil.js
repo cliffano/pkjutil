@@ -2893,3 +2893,286 @@ describe("pkjutil - removeDependencies", function () {
     });
   });
 });
+
+describe("pkjutil - setField", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  const PKG = '{"name":"a","scripts":{"test":"mocha"},"private":true}';
+
+  function expectWrite(mockFs, pkg) {
+    mockFs
+      .expects("writeFile")
+      .once()
+      .withArgs("package.json", JSON.stringify(pkg, null, 2) + "\n")
+      .callsArgWith(2, null);
+  }
+
+  it("should parse value as JSON and set a new nested field", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
+    expectWrite(this.mockFs, {
+      name: "a",
+      scripts: { test: "mocha" },
+      private: true,
+      exports: { "./a.js": { import: ["x", 1] } },
+    });
+    new PkjUtil().setField(
+      'exports["./a.js"].import',
+      '["x",1]',
+      null,
+      function (err, messages) {
+        assert.isNull(err);
+        assert.equals(messages, ['exports["./a.js"].import - set to ["x",1]']);
+        done();
+      },
+    );
+  });
+
+  it("should use value as a string when it is not valid JSON and change the existing field", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
+    expectWrite(this.mockFs, {
+      name: "a",
+      scripts: { test: "mocha --recursive" },
+      private: true,
+    });
+    new PkjUtil().setField(
+      "scripts.test",
+      "mocha --recursive",
+      {},
+      function (err, messages) {
+        assert.isNull(err);
+        assert.equals(messages, [
+          'scripts.test - changed "mocha" to "mocha --recursive"',
+        ]);
+        done();
+      },
+    );
+  });
+
+  it("should use value as a string when string option is set", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
+    this.mockFs.expects("writeFile").once().callsArgWith(2, null);
+    new PkjUtil().setField(
+      "private",
+      "true",
+      { string: true },
+      function (err, messages) {
+        assert.isNull(err);
+        assert.equals(messages, ['private - changed true to "true"']);
+        done();
+      },
+    );
+  });
+
+  it("should report unchanged value without writing package.json on dry run", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, PKG);
+    this.mockFs.expects("writeFile").never();
+    new PkjUtil().setField(
+      "private",
+      "true",
+      { dryRun: true },
+      function (err, messages) {
+        assert.isNull(err);
+        assert.equals(messages, ["private - unchanged true"]);
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when package.json can't be read", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .callsArgWith(1, new Error("someerror"));
+    new PkjUtil().setField("a", "1", null, function (err, messages) {
+      assert.equals(err.message, "someerror");
+      assert.isUndefined(messages);
+      done();
+    });
+  });
+
+  it("should pass error to callback when field path is invalid", function (done) {
+    this.mockFs.expects("readFile").never();
+    const pkjUtil = new PkjUtil();
+    pkjUtil.setField("", "1", null, function (err) {
+      assert.equals(err.message, "Invalid field path: ");
+      pkjUtil.setField("a..b", "1", null, function (err) {
+        assert.equals(err.message, "Invalid field path: a..b");
+        done();
+      });
+    });
+  });
+
+  it("should pass error to callback when field path reaches the object prototype", function (done) {
+    this.mockFs.expects("readFile").never();
+    new PkjUtil().setField("a.__proto__.b", "1", null, function (err) {
+      assert.equals(err.message, "Unsafe field path: a.__proto__.b");
+      done();
+    });
+  });
+});
+
+describe("pkjutil - applyTemplate", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  const PKG =
+    '{"name":"a","scripts":{"test":"mocha"},"keywords":["x"],"repository":"some/repo"}';
+  const TEMPLATE =
+    '{"license":"MIT","scripts":{"test":"mocha --recursive","lint":"eslint"},"keywords":["y"],"repository":{"type":"git"},"name":"a"}';
+
+  it("should deep merge objects and replace other values", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .withArgs("template.json")
+      .once()
+      .callsArgWith(1, null, TEMPLATE);
+    this.mockFs
+      .expects("readFile")
+      .withArgs("package.json")
+      .once()
+      .callsArgWith(1, null, PKG);
+    this.mockFs
+      .expects("writeFile")
+      .once()
+      .withArgs(
+        "package.json",
+        JSON.stringify(
+          {
+            name: "a",
+            scripts: { test: "mocha --recursive", lint: "eslint" },
+            keywords: ["y"],
+            repository: { type: "git" },
+            license: "MIT",
+          },
+          null,
+          2,
+        ) + "\n",
+      )
+      .callsArgWith(2, null);
+    new PkjUtil().applyTemplate(
+      "template.json",
+      null,
+      function (err, messages) {
+        assert.isNull(err);
+        assert.equals(messages, [
+          'license - set to "MIT"',
+          'scripts.test - changed "mocha" to "mocha --recursive"',
+          'scripts.lint - set to "eslint"',
+          'keywords - changed ["x"] to ["y"]',
+          'repository - changed "some/repo" to {"type":"git"}',
+          'name - unchanged "a"',
+        ]);
+        done();
+      },
+    );
+  });
+
+  it("should keep existing fields without writing package.json on dry run", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .withArgs("template.json")
+      .once()
+      .callsArgWith(1, null, TEMPLATE);
+    this.mockFs
+      .expects("readFile")
+      .withArgs("package.json")
+      .once()
+      .callsArgWith(1, null, PKG);
+    this.mockFs.expects("writeFile").never();
+    new PkjUtil().applyTemplate(
+      "template.json",
+      { keepExisting: true, dryRun: true },
+      function (err, messages) {
+        assert.isNull(err);
+        assert.equals(messages, [
+          'license - set to "MIT"',
+          'scripts.test - kept "mocha"',
+          'scripts.lint - set to "eslint"',
+          'keywords - kept ["x"]',
+          'repository - kept "some/repo"',
+          'name - kept "a"',
+        ]);
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when package.json can't be read", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .withArgs("template.json")
+      .once()
+      .callsArgWith(1, null, TEMPLATE);
+    this.mockFs
+      .expects("readFile")
+      .withArgs("package.json")
+      .once()
+      .callsArgWith(1, new Error("someerror"));
+    new PkjUtil().applyTemplate(
+      "template.json",
+      null,
+      function (err, messages) {
+        assert.equals(err.message, "someerror");
+        assert.isUndefined(messages);
+        done();
+      },
+    );
+  });
+
+  it("should pass error to callback when template can't be read", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .callsArgWith(1, new Error("someerror"));
+    new PkjUtil().applyTemplate("template.json", null, function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+
+  it("should pass error to callback when template is not a JSON object", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, '["a"]');
+    new PkjUtil().applyTemplate("template.json", null, function (err) {
+      assert.equals(
+        err.message,
+        "Template template.json must be a JSON object",
+      );
+      done();
+    });
+  });
+
+  it("should pass error to callback when a template field reaches the object prototype", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .callsArgWith(
+        1,
+        null,
+        '{"a":"b","c":{"d":1},"scripts":{"x.y":{"__proto__":{"polluted":true}}}}',
+      );
+    new PkjUtil().applyTemplate("template.json", null, function (err) {
+      assert.equals(err.message, 'Unsafe field path: scripts["x.y"].__proto__');
+      assert.isUndefined({}.polluted);
+      done();
+    });
+  });
+});

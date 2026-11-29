@@ -212,6 +212,22 @@ Remove dependencies from package.json without running npm, from dependencies, de
 pkjutil remove-dependency lodash async
 ```
 
+Set a package.json field value. The field path is dot separated, with square brackets for keys containing dots. The value is parsed as JSON when it is valid JSON, e.g. `true`, `3`, `["a"]`, or `{"a":1}`, otherwise it is used as a string. Accepts `--string` to always use the value as a string, and `--dry-run` to display the change without modifying package.json:
+
+```bash
+pkjutil set-field scripts.test "mocha --recursive"
+pkjutil set-field private true
+pkjutil set-field 'exports["./feature"]' ./lib/feature.js
+pkjutil set-field version 2 --string
+```
+
+Apply a template JSON file to package.json, handy for keeping the same license, scripts, engines, or publish settings across many packages. Template fields are deep merged into package.json: objects are merged, while any other values, including arrays, are replaced. Accepts `--keep-existing` to only add the fields that are not already in package.json, and `--dry-run` to display the changes without modifying package.json:
+
+```bash
+pkjutil apply-template template.json
+pkjutil --file 'packages/*/package.json' apply-template template.json --keep-existing
+```
+
 Check that dependencies, dev, peer, and opt dependencies are sorted, without modifying package.json. Exits with status code 1 and lists each unsorted dependencies type when they are not, handy as a CI step:
 
 ```bash

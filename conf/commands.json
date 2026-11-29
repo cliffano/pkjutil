@@ -95,6 +95,37 @@
         "pkjutil remove-dependency lodash async"
       ]
     },
+    "set-field": {
+      "desc": "Set a package.json field value, the field path is dot separated with square brackets for keys containing dots, the value is parsed as JSON when it is valid JSON, otherwise it is used as a string",
+      "args": [
+        { "name": "path", "rules": [ "required" ] },
+        { "name": "value", "rules": [ "required" ] }
+      ],
+      "options": [
+        { "arg": "-s, --string", "desc": "Use the value as a string even when it is valid JSON" },
+        { "arg": "-d, --dry-run", "desc": "Display the change without modifying package.json" }
+      ],
+      "examples": [
+        "pkjutil set-field scripts.test \"mocha --recursive\"",
+        "pkjutil set-field private true",
+        "pkjutil set-field 'exports[\"./feature\"]' ./lib/feature.js",
+        "pkjutil set-field version 2 --string"
+      ]
+    },
+    "apply-template": {
+      "desc": "Apply a template JSON file to package.json, template fields are deep merged, objects are merged while any other values, including arrays, are replaced",
+      "args": [
+        { "name": "file", "rules": [ "required" ] }
+      ],
+      "options": [
+        { "arg": "-k, --keep-existing", "desc": "Only add the template fields that are not already in package.json" },
+        { "arg": "-d, --dry-run", "desc": "Display the changes without modifying package.json" }
+      ],
+      "examples": [
+        "pkjutil apply-template template.json",
+        "pkjutil apply-template template.json --keep-existing --dry-run"
+      ]
+    },
     "list-dependencies": {
       "desc": "List dependencies",
       "options": [

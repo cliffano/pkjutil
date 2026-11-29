@@ -1231,6 +1231,67 @@ describe("cli - remove-dependency", function () {
   });
 });
 
+describe("cli - set-field", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should pass path, value, and options and log each message", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["set-field"].action({
+        args: ["private", "true"],
+        string: true,
+        dryRun: true,
+      });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "setField")
+      .callsFake(function (path, value, opts, cb) {
+        assert.equals(path, "private");
+        assert.equals(value, "true");
+        assert.equals(opts, { string: true, dryRun: true });
+        cb(null, ["message1"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [
+      ["message1"],
+      ["Dry run, %s is not modified", "package.json"],
+    ]);
+    assert.equals(process.exitCode, 0);
+  });
+});
+
+describe("cli - apply-template", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should pass template file and options and log each message", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["apply-template"].action({
+        args: ["template.json"],
+        keepExisting: true,
+      });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "applyTemplate")
+      .callsFake(function (file, opts, cb) {
+        assert.equals(file, "template.json");
+        assert.equals(opts, { keepExisting: true, dryRun: undefined });
+        cb(null, ["message1"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [["message1"]]);
+    assert.equals(process.exitCode, 0);
+  });
+});
+
 describe("cli - set-node-engine", function () {
   afterEach(function () {
     process.exitCode = undefined;
