@@ -234,6 +234,33 @@ describe("pkjutil - sortDependencies", function () {
   });
 });
 
+describe("pkjutil - sortDependencies with special characters", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should keep versions containing quotes and backslashes when sorting", function (done) {
+    const pkg = {
+      dependencies: {
+        b: 'file:"some dir"',
+        a: "file:some\\dir",
+      },
+    };
+    sinon.stub(fs, "readFile").callsArgWith(1, null, JSON.stringify(pkg));
+    const writeFile = sinon.stub(fs, "writeFile").callsArgWith(2, null);
+    new PkjUtil().sortDependencies("dependencies", function (err, result) {
+      assert.isNull(err);
+      assert.equals(Object.keys(result.dependencies), ["a", "b"]);
+      assert.equals(result.dependencies, pkg.dependencies);
+      assert.equals(
+        JSON.parse(writeFile.firstCall.args[1]).dependencies,
+        pkg.dependencies,
+      );
+      done();
+    });
+  });
+});
+
 describe("pkjutil - sortFields", function () {
   beforeEach(function () {
     this.mockFs = sinon.mock(fs);

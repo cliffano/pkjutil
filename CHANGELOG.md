@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Change traverse-dependencies to read the packages installed in the directory of the --file package.json, instead of always the current directory
 
 ### Fixed
+- Fix sort-dependencies failing with a JSON parse error when a dependency version contains a double quote or a backslash
 - Fix check-missing integration test failing on a fresh checkout, its fixture was in a gitignored dist directory
 - Fix long command output, e.g. traverse-dependencies, being cut short when piped to a busy reader, by letting the process exit once output is flushed instead of calling process.exit
 

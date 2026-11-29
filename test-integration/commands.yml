@@ -297,6 +297,12 @@
   exitcode: 1
   output: '--depth must be an integer greater than or equal to 0'
 
+- description: Command sort-dependencies should keep versions containing quotes
+  command: |-
+    ../../../../../bin/pkjutil.js --file quoted.json sort-dependencies && node -e 'process.stdout.write(JSON.stringify(JSON.parse(require("fs").readFileSync("quoted.json", "utf8")).dependencies))'
+  exitcode: 0
+  output: 'Dependencies sorted\n."alpha":"file:./some-dir","beta":"file:./."quoted dir.""'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0
