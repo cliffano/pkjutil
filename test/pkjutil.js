@@ -1,4 +1,5 @@
 "use strict";
+import child_process from "child_process";
 import fs from "fs";
 import _ from "lodash";
 import p from "path";
@@ -3172,6 +3173,142 @@ describe("pkjutil - applyTemplate", function () {
     new PkjUtil().applyTemplate("template.json", null, function (err) {
       assert.equals(err.message, 'Unsafe field path: scripts["x.y"].__proto__');
       assert.isUndefined({}.polluted);
+      done();
+    });
+  });
+});
+
+describe("pkjutil - diff", function () {
+  beforeEach(function () {
+    this.mockFs = sinon.mock(fs);
+  });
+
+  afterEach(function () {
+    try {
+      this.mockFs.verify();
+    } finally {
+      sinon.restore();
+    }
+  });
+
+  function enoent() {
+    const err = new Error("ENOENT: no such file or directory");
+    err.code = "ENOENT";
+    return err;
+  }
+
+  it("should list added, removed, and changed fields when comparing two files", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .withArgs("a.json")
+      .once()
+      .callsArgWith(1, null, '{"a":1,"d":{"x":1,"y":[1],"r":"o"},"g":true}');
+    this.mockFs
+      .expects("readFile")
+      .withArgs("b.json")
+      .once()
+      .callsArgWith(
+        1,
+        null,
+        '{"a":2,"d":{"x":1,"y":[2],"./z":"n"},"g":true,"n":null}',
+      );
+    PkjUtil.diff("a.json", "b.json", function (err, changes) {
+      assert.isNull(err);
+      assert.equals(changes, [
+        { change: "changed", path: "a", from: 1, to: 2 },
+        { change: "changed", path: "d.y", from: [1], to: [2] },
+        { change: "removed", path: "d.r", from: "o" },
+        { change: "added", path: 'd["./z"]', to: "n" },
+        { change: "added", path: "n", to: null },
+      ]);
+      done();
+    });
+  });
+
+  it("should read a git revision and path using git show when there is no such file", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .withArgs("HEAD:package.json")
+      .once()
+      .callsArgWith(1, enoent());
+    this.mockFs
+      .expects("readFile")
+      .withArgs("package.json")
+      .once()
+      .callsArgWith(1, null, '{"version":"1.0.1"}');
+    sinon
+      .stub(child_process, "execFile")
+      .callsFake(function (bin, args, opts, cb) {
+        assert.equals(bin, "git");
+        assert.equals(args, ["show", "HEAD:package.json"]);
+        cb(null, '{"version":"1.0.0"}', "");
+      });
+    PkjUtil.diff("HEAD:package.json", "package.json", function (err, changes) {
+      assert.isNull(err);
+      assert.equals(changes, [
+        { change: "changed", path: "version", from: "1.0.0", to: "1.0.1" },
+      ]);
+      done();
+    });
+  });
+
+  it("should pass git error message to callback when git show fails", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, enoent());
+    sinon
+      .stub(child_process, "execFile")
+      .callsArgWith(3, new Error("someerror"), "", "fatal: invalid object\n");
+    PkjUtil.diff("nope:package.json", "b.json", function (err, changes) {
+      assert.equals(err.message, "fatal: invalid object");
+      assert.isUndefined(changes);
+      done();
+    });
+  });
+
+  it("should pass error to callback when git show fails without error output", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, enoent());
+    sinon
+      .stub(child_process, "execFile")
+      .callsArgWith(3, new Error("someerror"), "", "");
+    PkjUtil.diff("nope:package.json", "b.json", function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+
+  it("should pass error to callback when git show output is not valid JSON", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, enoent());
+    sinon.stub(child_process, "execFile").callsArgWith(3, null, "{", "");
+    PkjUtil.diff("HEAD:a.js", "b.json", function (err) {
+      assert.match(err.message, /^Unable to parse HEAD:a.js: /);
+      done();
+    });
+  });
+
+  it("should pass error to callback without running git when file does not exist and is not a git revision and path", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, enoent());
+    const execFile = sinon.stub(child_process, "execFile");
+    PkjUtil.diff("--output=x:y", "b.json", function (err) {
+      assert.equals(err.code, "ENOENT");
+      assert.equals(execFile.callCount, 0);
+      done();
+    });
+  });
+
+  it("should pass error to callback when file can't be read", function (done) {
+    this.mockFs
+      .expects("readFile")
+      .once()
+      .callsArgWith(1, new Error("someerror"));
+    PkjUtil.diff("a:b", "b.json", function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+
+  it("should pass error to callback when JSON is not an object", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, null, "[1]");
+    PkjUtil.diff("a.json", "b.json", function (err) {
+      assert.equals(err.message, "a.json must be a JSON object");
       done();
     });
   });

@@ -266,6 +266,27 @@
   exitcode: 1
   output: 'ENOENT'
 
+- description: Command diff should list changes between a git revision and a package file
+  command: '../../../../../bin/pkjutil.js diff HEAD:test-integration/fixtures/fields.json fields.json'
+  exitcode: 0
+  output: '~ version: "1.0.0" -> "2"\n~ scripts.test: "mocha" -> "mocha --recursive"\n\+ scripts.lint: "eslint"\n~ keywords: \["old"\] -> \["new"\]\n\+ exports: .*\n\+ license: "MIT"'
+
+- description: Command diff with json flag should display changes as a valid JSON array
+  command: |-
+    ../../../../../bin/pkjutil.js --file fields.json diff HEAD:test-integration/fixtures/fields.json --json | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.stdout.write(r.map((c) => c.change + " " + c.path).join(","))'
+  exitcode: 0
+  output: 'changed version,changed scripts.test,added scripts.lint,changed keywords,added exports,added license,added engines'
+
+- description: Command diff should display no differences when package files are the same
+  command: '../../../../../bin/pkjutil.js diff fields.json fields.json'
+  exitcode: 0
+  output: 'No differences'
+
+- description: Command diff should fail when git revision does not exist
+  command: '../../../../../bin/pkjutil.js diff nosuchrevision:package.json fields.json'
+  exitcode: 1
+  output: 'nosuchrevision'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

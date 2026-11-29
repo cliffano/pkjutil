@@ -228,6 +228,13 @@ pkjutil apply-template template.json
 pkjutil --file 'packages/*/package.json' apply-template template.json --keep-existing
 ```
 
+Compare two package.json files field by field, listing each added (`+`), removed (`-`), and changed (`~`) field. Each one is either a file path, or a git revision and path read using `git show`, e.g. `v1.0.0:package.json`, where the path is relative to the repository root, or to the current directory when it starts with `./`. The second one defaults to the `--file` package.json. Accepts `--json` to display the changes as JSON:
+
+```bash
+pkjutil diff v1.0.0:package.json
+pkjutil diff old/package.json new/package.json --json
+```
+
 Check that dependencies, dev, peer, and opt dependencies are sorted, without modifying package.json. Exits with status code 1 and lists each unsorted dependencies type when they are not, handy as a CI step:
 
 ```bash

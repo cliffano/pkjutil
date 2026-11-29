@@ -126,6 +126,16 @@
         "pkjutil apply-template template.json --keep-existing --dry-run"
       ]
     },
+    "diff": {
+      "desc": "Compare two package.json files field by field, each one is either a file path or a git revision and path such as HEAD:package.json, the second one defaults to the --file package.json",
+      "options": [
+        { "arg": "-j, --json", "desc": "Display the result as JSON" }
+      ],
+      "examples": [
+        "pkjutil diff v1.0.0:package.json",
+        "pkjutil diff old/package.json new/package.json --json"
+      ]
+    },
     "list-dependencies": {
       "desc": "List dependencies",
       "options": [

@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add normalise command to remove empty dependencies fields, expand repository shorthand, and remove duplicate keywords
 - Add remove-dependency command to remove dependencies from every dependencies type without running npm
 - Add set-field and apply-template commands to set a field value and deep merge a template JSON file into package.json
+- Add diff command to compare two package.json files, or a package.json file with its version in a git revision
 
 ### Changed
 - Change traverse-dependencies to read the packages installed in the directory of the --file package.json, instead of always the current directory

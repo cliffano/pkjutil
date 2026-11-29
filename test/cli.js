@@ -1292,6 +1292,75 @@ describe("cli - apply-template", function () {
   });
 });
 
+describe("cli - diff", function () {
+  beforeEach(function () {
+    this.log = sinon.stub(console, "log");
+    this.error = sinon.stub(console, "error");
+  });
+
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  function run(args, changes) {
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands.diff.action(args);
+    });
+    return sinon.stub(PkjUtil, "diff").callsArgWith(2, null, changes);
+  }
+
+  it("should compare against the --file package.json and log each change", function () {
+    sinon.stub(commander, "opts").returns({ file: "some/package.json" });
+    const diff = run({ args: ["HEAD:package.json"] }, [
+      { change: "added", path: "a", to: 1 },
+      { change: "removed", path: "b", from: "x" },
+      { change: "changed", path: "c", from: [1], to: [2] },
+    ]);
+    cli.exec();
+    assert.equals(diff.args[0].slice(0, 2), [
+      "HEAD:package.json",
+      "some/package.json",
+    ]);
+    assert.equals(this.log.args, [
+      ["+ %s: %s", "a", "1"],
+      ["- %s: %s", "b", '"x"'],
+      ["~ %s: %s -> %s", "c", "[1]", "[2]"],
+    ]);
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should compare against package.json when --file is not set and log no differences", function () {
+    sinon.stub(commander, "opts").returns({});
+    const diff = run({ args: ["HEAD:package.json"] }, []);
+    cli.exec();
+    assert.equals(diff.args[0][1], "package.json");
+    assert.equals(this.log.args, [["No differences"]]);
+  });
+
+  it("should compare the two sources and log changes as JSON when json flag is set", function () {
+    const changes = [{ change: "added", path: "a", to: 1 }];
+    const diff = run({ args: ["a.json", "b.json"], json: true }, changes);
+    cli.exec();
+    assert.equals(diff.args[0].slice(0, 2), ["a.json", "b.json"]);
+    assert.equals(this.log.args, [[JSON.stringify(changes, null, 2)]]);
+  });
+
+  it("should log usage error when there is no source", function () {
+    const diff = run({ args: [] }, []);
+    cli.exec();
+    assert.equals(diff.callCount, 0);
+    assert.equals(process.exitCode, 1);
+  });
+
+  it("should log usage error when there are too many sources", function () {
+    const diff = run({ args: ["a", "b", "c"] }, []);
+    cli.exec();
+    assert.equals(diff.callCount, 0);
+    assert.equals(process.exitCode, 1);
+  });
+});
+
 describe("cli - set-node-engine", function () {
   afterEach(function () {
     process.exitCode = undefined;
