@@ -1,0 +1,6 @@
+{
+  "name": "Bad Name",
+  "version": "1.0",
+  "license": "MIT",
+  "main": "./missing.js"
+}

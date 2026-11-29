@@ -1,0 +1,22 @@
+{
+  "name": "fields",
+  "version": "2",
+  "scripts": {
+    "test": "mocha --recursive",
+    "lint": "eslint"
+  },
+  "keywords": [
+    "new"
+  ],
+  "exports": {
+    "./feature": {
+      "import": [
+        "./lib/feature.js"
+      ]
+    }
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">= 22.0.0"
+  }
+}

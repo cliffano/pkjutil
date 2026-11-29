@@ -1,0 +1,22 @@
+{
+  "name": "somename",
+  "version": "2.0.3",
+  "engines": {
+    "node": ">= 22.0.0"
+  },
+  "dependencies": {
+    "a": "~0.0.1",
+    "m": "~0.0.1",
+    "z": "~0.0.1"
+  },
+  "devDependencies": {
+    "n": "~0.0.1",
+    "x": "~0.0.1"
+  },
+  "peerDependencies": {
+    "x": "~0.0.1"
+  },
+  "optDependencies": {
+    "n": "~0.0.1"
+  }
+}

@@ -3,6 +3,13 @@
 [0m  cli - exec[0m
   [32m  [32m✔[39m[0m[90m should contain commands with actions[0m
 
+[0m  cli - multiple files[0m
+  [32m  [32m✔[39m[0m[90m should run command against each matching file in alphabetical order under a header[0m
+  [32m  [32m✔[39m[0m[90m should continue with the next file and exit with status code 1 when a file fails[0m
+  [32m  [32m✔[39m[0m[90m should print a single JSON object keyed by file path without headers when json flag is set[0m
+  [32m  [32m✔[39m[0m[90m should exit with status code 1 when no file matches the pattern[0m
+  [32m  [32m✔[39m[0m[90m should not expand file path without glob characters[0m
+
 [0m  cli - list-*[0m
   [32m  [32m✔[39m[0m[90m should list dependencies[0m
   [32m  [32m✔[39m[0m[90m should list dev dependencies[0m
@@ -17,8 +24,62 @@
   [32m  [32m✔[39m[0m[90m should sort opt dependencies[0m
   [32m  [32m✔[39m[0m[90m should sort all dependencies[0m
 
+[0m  cli - json output[0m
+  [32m  [32m✔[39m[0m[90m should print dependencies as a JSON array when list command json flag is set[0m
+  [32m  [32m✔[39m[0m[90m should print traversed dependencies as a JSON object when traverse json flag is set[0m
+
+[0m  cli - sort-fields[0m
+  [32m  [32m✔[39m[0m[90m should log success message when fields are sorted[0m
+
+[0m  cli - normalise[0m
+  [32m  [32m✔[39m[0m[90m should log each change and dry run notice[0m
+  [32m  [32m✔[39m[0m[90m should log nothing to normalise message when there is no change[0m
+
+[0m  cli - check-sorted[0m
+  [32m  [32m✔[39m[0m[90m should log success message when dependencies are sorted[0m
+  [32m  [32m✔[39m[0m[90m should log each problem and exit with status code 1 when dependencies are not sorted[0m
+  [32m  [32m✔[39m[0m[90m should use singular problem count when there is one problem[0m
+  [32m  [32m✔[39m[0m[90m should log error and exit with status code 1 when check fails[0m
+
+[0m  cli - check-licenses[0m
+  [32m  [32m✔[39m[0m[90m should pass allowed and denied licenses and log success message when all licenses are allowed[0m
+  [32m  [32m✔[39m[0m[90m should log each problem and exit with status code 1 when a license is not allowed[0m
+
+[0m  cli - check-consistency[0m
+  [32m  [32m✔[39m[0m[90m should check all matching files together and log success message when versions are consistent[0m
+  [32m  [32m✔[39m[0m[90m should check the default package file when file option is not specified[0m
+  [32m  [32m✔[39m[0m[90m should log each problem and exit with status code 1 when versions are inconsistent[0m
+  [32m  [32m✔[39m[0m[90m should exit with status code 1 when no file matches the pattern[0m
+
+[0m  cli - validate[0m
+  [32m  [32m✔[39m[0m[90m should log that package file is valid when there is no problem[0m
+  [32m  [32m✔[39m[0m[90m should log each problem and exit with status code 1 when package file is invalid[0m
+
+[0m  cli - check-engines[0m
+  [32m  [32m✔[39m[0m[90m should log success message when range is supported by all packages[0m
+  [32m  [32m✔[39m[0m[90m should log each problem and exit with status code 1 when range is not supported[0m
+
+[0m  cli - check-duplicates[0m
+  [32m  [32m✔[39m[0m[90m should log success message when there is no duplicate[0m
+  [32m  [32m✔[39m[0m[90m should log each problem and exit with status code 1 when there are duplicates[0m
+
+[0m  cli - check-unused and check-missing[0m
+  [32m  [32m✔[39m[0m[90m should pass dev and ignore options and log success message when all dependencies are imported[0m
+  [32m  [32m✔[39m[0m[90m should exit with status code 1 when a dependency is not imported[0m
+  [32m  [32m✔[39m[0m[90m should pass ignore option and log success message when all imported packages are declared[0m
+  [32m  [32m✔[39m[0m[90m should exit with status code 1 when an imported package is not declared[0m
+
 [0m  cli - traverse-dependencies[0m
   [32m  [32m✔[39m[0m[90m should log packages with their dependencies[0m
+
+[0m  cli - traverse-dependencies modes[0m
+  [32m  [32m✔[39m[0m[90m should log the dependencies tree with notes when depth option is set[0m
+  [32m  [32m✔[39m[0m[90m should log the dependencies tree as JSON when json flag is set[0m
+  [32m  [32m✔[39m[0m[90m should log the dependency paths when why option is set[0m
+  [32m  [32m✔[39m[0m[90m should log the dependency paths without a truncated note when all paths are listed[0m
+  [32m  [32m✔[39m[0m[90m should log packages installed in more than one version when duplicates flag is set[0m
+  [32m  [32m✔[39m[0m[90m should log no duplicates when every package is installed in one version[0m
+  [32m  [32m✔[39m[0m[90m should log error when more than one mode is set[0m
 
 [0m  cli - upgrade-version-*[0m
   [32m  [32m✔[39m[0m[90m should pass patch type and log upgraded version when upgrade-version-patch is called[0m
@@ -28,10 +89,41 @@
   [32m  [32m✔[39m[0m[90m should pass patch type and log upgraded version when upgrade-version alias is called[0m
 
 [0m  cli - upgrade-dependencies[0m
-  [32m  [32m✔[39m[0m[90m should pass file and registry options when upgrade-dependencies is called with registry option[0m
+  [32m  [32m✔[39m[0m[90m should pass file, registry, level, and exclude options when upgrade-dependencies is called with those options[0m
+
+[0m  cli - upgrade-dependencies dry run[0m
+  [32m  [32m✔[39m[0m[90m should log that package file is not modified when dry run is enabled[0m
+  [32m  [32m✔[39m[0m[90m should not log dry run message when dry run is not enabled[0m
+
+[0m  cli - pin-dependencies and unpin-dependencies[0m
+  [32m  [32m✔[39m[0m[90m should log each pin message[0m
+  [32m  [32m✔[39m[0m[90m should pass range option and log dry run notice[0m
+
+[0m  cli - set-range-style[0m
+  [32m  [32m✔[39m[0m[90m should pass style argument and dry run option and log each message[0m
+
+[0m  cli - sync-lockfile-versions[0m
+  [32m  [32m✔[39m[0m[90m should pass dry run option and log each message[0m
+
+[0m  cli - remove-dependency[0m
+  [32m  [32m✔[39m[0m[90m should pass names and log each message[0m
+
+[0m  cli - set-field[0m
+  [32m  [32m✔[39m[0m[90m should pass path, value, and options and log each message[0m
+
+[0m  cli - apply-template[0m
+  [32m  [32m✔[39m[0m[90m should pass template file and options and log each message[0m
+
+[0m  cli - diff[0m
+  [32m  [32m✔[39m[0m[90m should compare against the --file package.json and log each change[0m
+  [32m  [32m✔[39m[0m[90m should compare against package.json when --file is not set and log no differences[0m
+  [32m  [32m✔[39m[0m[90m should compare the two sources and log changes as JSON when json flag is set[0m
+  [32m  [32m✔[39m[0m[90m should log usage error when there is no source[0m
+  [32m  [32m✔[39m[0m[90m should log usage error when there are too many sources[0m
 
 [0m  cli - set-node-engine[0m
   [32m  [32m✔[39m[0m[90m should pass version and exit when set-node-engine is called[0m
+  [32m  [32m✔[39m[0m[90m should set exit code without calling process.exit so that pending output is flushed[0m
   [32m  [32m✔[39m[0m[90m should use the file from global option when file option is specified[0m
 
 [0m  pkjutil - listDependencies[0m
@@ -55,9 +147,118 @@
   [32m  [32m✔[39m[0m[90m should pass dev dependency module names when type is devDependencies[0m
   [32m  [32m✔[39m[0m[90m should sort all dependency types module names when type is null[0m
 
+[0m  pkjutil - sortFields[0m
+  [32m  [32m✔[39m[0m[90m should sort known fields in standard order followed by unknown fields in their order[0m
+
+[0m  pkjutil - normalise[0m
+  [32m  [32m✔[39m[0m[90m should remove empty dependencies fields, expand repository shorthand, and remove duplicate keywords[0m
+  [32m  [32m✔[39m[0m[90m should expand repository gitlab:someuser/some.repo.git[0m
+  [32m  [32m✔[39m[0m[90m should expand repository bitbucket:someuser/somerepo[0m
+  [32m  [32m✔[39m[0m[90m should expand repository github:someuser/somerepo[0m
+  [32m  [32m✔[39m[0m[90m should expand repository https://example.com/some/repo.git[0m
+  [32m  [32m✔[39m[0m[90m should use singular keyword message when one duplicate is removed and not write package.json on dry run[0m
+  [32m  [32m✔[39m[0m[90m should pass no message when there is nothing to normalise[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json cannot be read[0m
+
+[0m  pkjutil - checkSorted[0m
+  [32m  [32m✔[39m[0m[90m should pass no problem when all dependencies types are sorted[0m
+  [32m  [32m✔[39m[0m[90m should pass a problem for each unsorted dependencies type[0m
+  [32m  [32m✔[39m[0m[90m should only check the specified dependencies type[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json cannot be read[0m
+
+[0m  pkjutil - checkLicenses[0m
+  [32m  [32m✔[39m[0m[90m should pass no problem when all licenses are allowed, ignoring the root package[0m
+  [32m  [32m✔[39m[0m[90m should pass a problem for each package with a license that is not allowed[0m
+  [32m  [32m✔[39m[0m[90m should pass a problem for each package with a denied license[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when neither allowed nor denied licenses are specified[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when installed packages cannot be read[0m
+
+[0m  pkjutil - checkConsistency[0m
+  [32m  [32m✔[39m[0m[90m should pass a problem for each dependency declared with different versions[0m
+  [32m  [32m✔[39m[0m[90m should pass no problem when versions are consistent[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when a package file cannot be read[0m
+
+[0m  pkjutil - validate[0m
+  [32m  [32m✔[39m[0m[90m should pass no problem when package.json is valid[0m
+  [32m  [32m✔[39m[0m[90m should not require name, version, and license when package is private[0m
+  [32m  [32m✔[39m[0m[90m should pass problems for missing name, version, and license when package is not private[0m
+  [32m  [32m✔[39m[0m[90m should pass name problem when name is 123[0m
+  [32m  [32m✔[39m[0m[90m should pass name problem when name is aaaaaaaaaaaaaaaaaaaa[0m
+  [32m  [32m✔[39m[0m[90m should pass name problem when name is SomeName[0m
+  [32m  [32m✔[39m[0m[90m should pass name problem when name is _somename[0m
+  [32m  [32m✔[39m[0m[90m should pass name problem when name is .somename[0m
+  [32m  [32m✔[39m[0m[90m should pass name problem when name is some name[0m
+  [32m  [32m✔[39m[0m[90m should pass name problem when name is @scope/some:name[0m
+  [32m  [32m✔[39m[0m[90m should accept license UNLICENSED[0m
+  [32m  [32m✔[39m[0m[90m should accept license SEE LICENSE IN LICENSE.txt[0m
+  [32m  [32m✔[39m[0m[90m should accept license GPL-2.0+[0m
+  [32m  [32m✔[39m[0m[90m should accept license Apache-2.0 WITH LLVM-exception[0m
+  [32m  [32m✔[39m[0m[90m should pass a problem for each invalid field[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json cannot be read[0m
+
+[0m  pkjutil - checkEngines[0m
+  [32m  [32m✔[39m[0m[90m should pass a problem for each installed package that does not support the whole range[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when engines.node is not set[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when engines.node is not a valid range[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when installed packages cannot be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json cannot be read[0m
+
+[0m  pkjutil - checkDuplicates[0m
+  [32m  [32m✔[39m[0m[90m should pass a problem for each duplicate dependency[0m
+  [32m  [32m✔[39m[0m[90m should pass no problem when a peer dependency is in dev dependencies with a satisfying version[0m
+  [32m  [32m✔[39m[0m[90m should pass no problem when package.json has no dependencies[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json cannot be read[0m
+
+[0m  pkjutil - _readPackageAndImports[0m
+  [32m  [32m✔[39m[0m[90m should collect imported package names from source files, skipping other files and directories[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when a directory cannot be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when a source file cannot be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json cannot be read[0m
+
+[0m  pkjutil - checkUnused[0m
+  [32m  [32m✔[39m[0m[90m should pass a problem for each dependency that is not imported, without dev dependencies by default[0m
+  [32m  [32m✔[39m[0m[90m should also check dev dependencies when dev option is set[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when scan fails[0m
+  [32m  [32m✔[39m[0m[90m should pass no problem when every dependency is imported[0m
+[0m    checkMissing[0m
+    [32m  [32m✔[39m[0m[90m should pass a problem for each imported package that is not declared[0m
+    [32m  [32m✔[39m[0m[90m should pass error to callback when scan fails[0m
+
+[0m  pkjutil - pinDependencies[0m
+  [32m  [32m✔[39m[0m[90m should pin dependencies to installed versions and pass a message for each pinned or skipped dependency[0m
+  [32m  [32m✔[39m[0m[90m should not write package.json when dry run is enabled[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when installed version cannot be read[0m
+
+[0m  pkjutil - unpinDependencies[0m
+  [32m  [32m✔[39m[0m[90m should unpin exact versions with caret range by default[0m
+  [32m  [32m✔[39m[0m[90m should unpin exact versions with the specified range without writing package.json on dry run[0m
+
+[0m  pkjutil - setRangeStyle[0m
+  [32m  [32m✔[39m[0m[90m should change single versions to the specified style and skip other ranges[0m
+  [32m  [32m✔[39m[0m[90m should remove range operators when style is exact, without writing package.json on dry run[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when style is invalid[0m
+
+[0m  pkjutil - syncLockfileVersions[0m
+  [32m  [32m✔[39m[0m[90m should sync versions from lockfile version 2 or 3 packages and pass a message for each synced or skipped dependency[0m
+  [32m  [32m✔[39m[0m[90m should sync versions from lockfile version 1 dependencies without writing package.json on dry run[0m
+  [32m  [32m✔[39m[0m[90m should read package-lock.json next to the package file[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package-lock.json cannot be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package-lock.json is invalid[0m
+
+[0m  pkjutil - _rewriteDependencies[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json cannot be read[0m
+
+[0m  pkjutil - _readInstalledVersion[0m
+  [32m  [32m✔[39m[0m[90m should read version from the package installed next to package.json[0m
+  [32m  [32m✔[39m[0m[90m should pass null version when installed package has no version[0m
+  [32m  [32m✔[39m[0m[90m should pass null version when package is not installed[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when installed package.json cannot be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when installed package.json is invalid[0m
+
 [0m  pkjutil - traverseDependencies[0m
   [32m  [32m✔[39m[0m[90m should pass error to callback when reading installed packages fails[0m
   [32m  [32m✔[39m[0m[90m should format dependencies result when installed packages are read[0m
+  [32m  [32m✔[39m[0m[90m should read installed packages in the directory of the package file[0m
   [32m  [32m✔[39m[0m[90m should read installed packages when only node_modules exists[0m
   [32m  [32m✔[39m[0m[90m should pass error to callback when neither package.json nor node_modules exist[0m
 
@@ -91,14 +292,82 @@
   [32m  [32m✔[39m[0m[90m should upgrade wildcards to latest version[0m
   [32m  [32m✔[39m[0m[90m should do nothing when package.json does not specify dependencies, devDependencies, peerDependencies field[0m
 
+[0m  pkjutil - upgradeDependencies level[0m
+  [32m  [32m✔[39m[0m[90m should upgrade to latest version with the same major number when level is minor[0m
+  [32m  [32m✔[39m[0m[90m should upgrade to latest version with the same major and minor numbers when level is patch[0m
+  [32m  [32m✔[39m[0m[90m should not upgrade to version newer than the latest dist-tag[0m
+  [32m  [32m✔[39m[0m[90m should keep version when it is already the latest within the level[0m
+  [32m  [32m✔[39m[0m[90m should keep version when no published version is within the level[0m
+  [32m  [32m✔[39m[0m[90m should skip dependency without numeric version when level is minor[0m
+  [32m  [32m✔[39m[0m[90m should not write package.json when dry run is enabled[0m
+  [32m  [32m✔[39m[0m[90m should keep excluded dependencies without requesting the registry[0m
+  [32m  [32m✔[39m[0m[90m should request latest version without headers when level is major[0m
+
 [0m  pkjutil - _httpGet[0m
   [32m  [32m✔[39m[0m[90m should pass response body to callback when status code is 200[0m
+  [32m  [32m✔[39m[0m[90m should send request headers without modifying them[0m
   [32m  [32m✔[39m[0m[90m should pass error with status code and body to callback when status code is not 200[0m
   [32m  [32m✔[39m[0m[90m should pass error cause to callback when fetch fails with a network error[0m
   [32m  [32m✔[39m[0m[90m should pass error to callback when fetch fails without a cause[0m
   [32m  [32m✔[39m[0m[90m should send credentials as basic authorization header when URL contains credentials[0m
   [32m  [32m✔[39m[0m[90m should call back only once when callback throws an error[0m
 
+[0m  pkjutil - removeDependencies[0m
+  [32m  [32m✔[39m[0m[90m should remove dependencies from every type and remove types left empty[0m
+  [32m  [32m✔[39m[0m[90m should remove optional dependencies[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback without writing package.json when any name is not a dependency[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when no name is specified[0m
 
-[92m [0m[32m 65 passing[0m[90m (75ms)[0m
+[0m  pkjutil - setField[0m
+  [32m  [32m✔[39m[0m[90m should parse value as JSON and set a new nested field[0m
+  [32m  [32m✔[39m[0m[90m should use value as a string when it is not valid JSON and change the existing field[0m
+  [32m  [32m✔[39m[0m[90m should use value as a string when string option is set[0m
+  [32m  [32m✔[39m[0m[90m should report unchanged value without writing package.json on dry run[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json can't be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when field path is invalid[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when field path reaches the object prototype[0m
+
+[0m  pkjutil - applyTemplate[0m
+  [32m  [32m✔[39m[0m[90m should deep merge objects and replace other values[0m
+  [32m  [32m✔[39m[0m[90m should keep existing fields without writing package.json on dry run[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json can't be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when template can't be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when template is not a JSON object[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when a template field reaches the object prototype[0m
+
+[0m  pkjutil - diff[0m
+  [32m  [32m✔[39m[0m[90m should list added, removed, and changed fields when comparing two files[0m
+  [32m  [32m✔[39m[0m[90m should read a git revision and path using git show when there is no such file[0m
+  [32m  [32m✔[39m[0m[90m should pass git error message to callback when git show fails[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when git show fails without error output[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when git show output is not valid JSON[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback without running git when file does not exist and is not a git revision and path[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when file can't be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when JSON is not an object[0m
+
+[0m  pkjutil - _readInstalled dirs[0m
+  [32m  [32m✔[39m[0m[90m should map package directory paths to real paths and real paths to packages[0m
+
+[0m  pkjutil - _readGraph[0m
+  [32m  [32m✔[39m[0m[90m should resolve dependencies from nested, then ancestor node_modules directories[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when root package.json does not exist[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when installed packages can't be read[0m
+
+[0m  pkjutil - dependencyTree[0m
+  [32m  [32m✔[39m[0m[90m should list direct dependencies only when depth is 0[0m
+  [32m  [32m✔[39m[0m[90m should mark deduped and cycle dependencies[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when graph can't be read[0m
+
+[0m  pkjutil - whyDependency[0m
+  [32m  [32m✔[39m[0m[90m should list the dependency paths to each installed copy of the package[0m
+  [32m  [32m✔[39m[0m[90m should list the first 100 paths only when there are more[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package is not installed[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when graph can't be read[0m
+
+[0m  pkjutil - installedDuplicates[0m
+  [32m  [32m✔[39m[0m[90m should list packages installed in more than one version sorted by version[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when graph can't be read[0m
+
+
+[92m [0m[32m 241 passing[0m[90m (304ms)[0m
 

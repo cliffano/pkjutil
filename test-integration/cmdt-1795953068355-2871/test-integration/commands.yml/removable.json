@@ -1,0 +1,7 @@
+{
+  "name": "removable",
+  "version": "1.0.0",
+  "dependencies": {
+    "beta": "^2.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "levels",
+  "version": "1.0.0",
+  "dependencies": {
+    "async": "~2.6.4",
+    "semver": "^6.3.2"
+  }
+}

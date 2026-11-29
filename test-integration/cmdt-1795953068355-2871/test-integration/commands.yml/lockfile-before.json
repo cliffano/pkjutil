@@ -1,0 +1,9 @@
+{
+  "name": "lockfile",
+  "version": "1.0.0",
+  "dependencies": {
+    "alpha": "^1.2.0",
+    "beta": "~2.0.0",
+    "gamma": ">= 1.0.0"
+  }
+}

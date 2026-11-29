@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "scripts": {
+    "test": "mocha --recursive",
+    "lint": "eslint"
+  },
+  "keywords": ["new"],
+  "engines": {
+    "node": ">= 22.0.0"
+  }
+}

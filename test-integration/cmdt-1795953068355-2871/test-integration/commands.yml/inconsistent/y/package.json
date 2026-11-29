@@ -1,0 +1,8 @@
+{
+  "name": "y",
+  "version": "1.0.0",
+  "devDependencies": {
+    "alpha": "~1.2.0",
+    "gamma": "^3.0.0"
+  }
+}
