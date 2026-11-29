@@ -25,19 +25,19 @@ npm install -g pkjutil
 
 ## Usage
 
-Upgrade patch version number:
+Upgrade the patch version number in package.json, e.g. `1.2.3` is upgraded to `1.2.4`. `upgrade-version` is an alias for `upgrade-version-patch`. It displays the upgraded version, or only the version number with `--parsable`, handy for scripts. A pre-release identifier is kept, e.g. `1.2.3-pre.0` is upgraded to `1.2.4-pre.0`:
 
 ```bash
 pkjutil upgrade-version
 ```
 
-Upgrade minor version number with custom package.json file path:
+Upgrade the minor version number and reset the patch number, e.g. `1.2.3` is upgraded to `1.3.0`. Like every other command, it works on package.json in the current directory by default, and `--file` points it at another package.json file:
 
 ```bash
 pkjutil upgrade-version-minor --file /tmp/package.json
 ```
 
-Upgrade major version number:
+Upgrade the major version number and reset the minor and patch numbers, e.g. `1.2.3` is upgraded to `2.0.0`, for a release with breaking changes:
 
 ```bash
 pkjutil upgrade-version-major
@@ -50,13 +50,13 @@ pkjutil --file 'packages/*/package.json' upgrade-version-minor
 pkjutil --file '**/package.json' check-sorted
 ```
 
-Upgrade dependencies:
+Upgrade dependencies, dev, peer, and opt dependencies to the latest versions published in the npm registry, keeping their range operators, e.g. `~0.0.1` is upgraded to `~0.0.18`. A version without numeric major.minor.patch, e.g. `0.0.x`, is replaced with the latest version. Pre-release versions, and versions newer than the `latest` dist-tag, are not considered. Each dependency is listed as upgraded, already latest, or skipped when its version is not a version number, e.g. a git URL:
 
 ```bash
 pkjutil upgrade-dependencies
 ```
 
-Upgrade dependencies using custom registry:
+Upgrade dependencies using a custom registry, e.g. a private registry or a mirror. Credentials can be included in the registry URL, e.g. `http://user:pass@registry:port`:
 
 ```bash
 pkjutil upgrade-dependencies --registry http://someregistry
@@ -122,31 +122,31 @@ pkjutil sync-lockfile-versions
 
 These commands accept `--dry-run` to display the changes without modifying package.json.
 
-List dependencies:
+List the names of the dependencies in package.json, one per line, so that the output can be piped to other commands. Versions are not listed, use `traverse-dependencies` to see the installed packages:
 
 ```bash
 pkjutil list-dependencies
 ```
 
-List dev dependencies:
+List the names of the dev dependencies, i.e. the packages only needed for development and testing, one per line:
 
 ```bash
 pkjutil list-devdependencies
 ```
 
-List peer dependencies:
+List the names of the peer dependencies, i.e. the packages that the package expects its consumers to install, one per line:
 
 ```bash
 pkjutil list-peerdependencies
 ```
 
-List optional dependencies (non-standard property in package.json):
+List the names of the opt dependencies, one per line. `optDependencies` is a non-standard property in package.json, not to be confused with npm's standard `optionalDependencies`:
 
 ```bash
 pkjutil list-optdependencies
 ```
 
-List dependencies, dev, peer, and opt dependencies:
+List the names of the dependencies, dev, peer, and opt dependencies together, one per line. A package declared in more than one of them is listed once:
 
 ```bash
 pkjutil list-alldependencies
@@ -158,31 +158,31 @@ Display the result of any list command as JSON, e.g. to pipe it to `jq`:
 pkjutil list-alldependencies --json
 ```
 
-Sort dependencies:
+Sort the dependencies in package.json in alphabetical order by name, keeping their versions, so that additions are easier to spot in diffs. npm sorts dependencies when it installs a package, but hand edits don't, and package.json is overwritten with 2-space indentation:
 
 ```bash
 pkjutil sort-dependencies
 ```
 
-Sort dev dependencies:
+Sort the dev dependencies in alphabetical order by name, keeping their versions:
 
 ```bash
 pkjutil sort-devdependencies
 ```
 
-Sort peer dependencies:
+Sort the peer dependencies in alphabetical order by name, keeping their version ranges:
 
 ```bash
 pkjutil sort-peerdependencies
 ```
 
-Sort optional dependencies (non-standard property in package.json):
+Sort the opt dependencies in alphabetical order by name. `optDependencies` is a non-standard property in package.json, not to be confused with npm's standard `optionalDependencies`:
 
 ```bash
 pkjutil sort-optdependencies
 ```
 
-Sort dependencies, dev, peer, and opt dependencies:
+Sort the dependencies, dev, peer, and opt dependencies in one go, each in alphabetical order by name. Use `check-sorted` to check the order without modifying package.json, e.g. in CI:
 
 ```bash
 pkjutil sort-alldependencies
@@ -278,13 +278,13 @@ Check that each dependency is declared with the same version across multiple pac
 pkjutil --file 'packages/*/package.json' check-consistency
 ```
 
-Traverse dependencies, similar to 'npm ls' but listing dependency references instead of versions, of the packages installed in the directory of the package.json file:
+Traverse dependencies, similar to `npm ls` but listing what each package declares instead of what is resolved. The package itself, and every package installed in the `node_modules` directory next to package.json, is listed with its version, followed by its dependencies, dev, peer, and opt dependencies, with the versions as written in its package.json. Optional dependencies are listed under dependencies, as npm does:
 
 ```bash
 pkjutil traverse-dependencies
 ```
 
-Traverse dependencies and display the result as JSON:
+Traverse dependencies and display the result as JSON, an object keyed by `name@version` of each installed package, with its declared dependencies grouped by type, handy for further processing:
 
 ```bash
 pkjutil traverse-dependencies --json
@@ -312,7 +312,13 @@ Only one of `--depth`, `--why`, and `--duplicates` can be used at a time, each o
 
 With a glob pattern in `--file`, `--json` displays a single JSON object keyed by file path.
 
-Show help guide:
+Set the `engines.node` version range in package.json, i.e. the Node.js versions that the package supports. The `engines` field is created when package.json doesn't have one. Use `check-engines` to check that the range is supported by all installed packages:
+
+```bash
+pkjutil set-node-engine ">= 22.0.0"
+```
+
+Show the help guide, listing every command with its description and options. Each command also has its own help guide, e.g. `pkjutil upgrade-dependencies --help`, which shows its options:
 
 ```bash
 pkjutil --help
