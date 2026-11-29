@@ -917,6 +917,154 @@ describe("cli - traverse-dependencies", function () {
   });
 });
 
+describe("cli - traverse-dependencies modes", function () {
+  beforeEach(function () {
+    this.log = sinon.stub(console, "log");
+    this.error = sinon.stub(console, "error");
+  });
+
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  function run(args) {
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["traverse-dependencies"].action(args);
+    });
+    cli.exec();
+  }
+
+  function lines(log) {
+    return log.args.map(function (args) {
+      return args[0].replace(/%s/g, function () {
+        return args.splice(1, 1)[0];
+      });
+    });
+  }
+
+  it("should log the dependencies tree with notes when depth option is set", function () {
+    sinon
+      .stub(PkjUtil.prototype, "dependencyTree")
+      .callsFake(function (depth, cb) {
+        assert.equals(depth, 2);
+        cb(null, {
+          name: "r",
+          version: "1.0.0",
+          dependencies: [
+            {
+              name: "a",
+              version: "1.0.0",
+              type: "dependencies",
+              dependencies: [
+                {
+                  name: "b",
+                  version: "1.0.0",
+                  type: "peerDependencies",
+                  deduped: true,
+                },
+                {
+                  name: "c",
+                  version: "1.0.0",
+                  type: "optionalDependencies",
+                  cycle: true,
+                },
+              ],
+            },
+            {
+              name: "d",
+              version: "1.0.0",
+              type: "devDependencies",
+              dependencies: [
+                { name: "e", version: "1.0.0", type: "dependencies" },
+              ],
+            },
+            { name: "m", range: "^1", type: "dependencies", missing: true },
+          ],
+        });
+      });
+    run({ depth: "2" });
+    assert.equals(lines(this.log), [
+      "r@1.0.0",
+      "├── a@1.0.0",
+      "│   ├── b@1.0.0 (peer, deduped)",
+      "│   └── c@1.0.0 (optional, cycle)",
+      "├── d@1.0.0 (dev)",
+      "│   └── e@1.0.0",
+      "└── m@^1 missing",
+    ]);
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should log the dependencies tree as JSON when json flag is set", function () {
+    const tree = { name: "r", version: "1.0.0", dependencies: [] };
+    sinon.stub(PkjUtil.prototype, "dependencyTree").callsArgWith(1, null, tree);
+    run({ depth: "0", json: true });
+    assert.equals(this.log.args, [[JSON.stringify(tree, null, 2)]]);
+  });
+
+  it("should log the dependency paths when why option is set", function () {
+    sinon
+      .stub(PkjUtil.prototype, "whyDependency")
+      .callsFake(function (name, cb) {
+        assert.equals(name, "c");
+        cb(null, {
+          paths: [
+            [
+              { name: "r", version: "1.0.0" },
+              { name: "a", version: "1.0.0", type: "devDependencies" },
+              { name: "c", version: "1.0.0", type: "dependencies" },
+            ],
+          ],
+          truncated: true,
+        });
+      });
+    run({ why: "c" });
+    assert.equals(lines(this.log), [
+      "r@1.0.0 > a@1.0.0 (dev) > c@1.0.0",
+      "More paths are not listed",
+    ]);
+  });
+
+  it("should log the dependency paths without a truncated note when all paths are listed", function () {
+    sinon
+      .stub(PkjUtil.prototype, "whyDependency")
+      .callsArgWith(1, null, { paths: [], truncated: false });
+    run({ why: "c" });
+    assert.equals(this.log.args, []);
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should log packages installed in more than one version when duplicates flag is set", function () {
+    sinon
+      .stub(PkjUtil.prototype, "installedDuplicates")
+      .callsArgWith(0, null, { a: ["1.0.0", "2.0.0"] });
+    run({ duplicates: true });
+    assert.equals(lines(this.log), ["a: 1.0.0, 2.0.0"]);
+  });
+
+  it("should log no duplicates when every package is installed in one version", function () {
+    sinon
+      .stub(PkjUtil.prototype, "installedDuplicates")
+      .callsArgWith(0, null, {});
+    run({ duplicates: true });
+    assert.equals(this.log.args, [
+      ["No package is installed in more than one version"],
+    ]);
+  });
+
+  it("should log error when more than one mode is set", function () {
+    const tree = sinon.stub(PkjUtil.prototype, "dependencyTree");
+    run({ depth: "1", duplicates: true });
+    assert.equals(tree.callCount, 0);
+    assert.equals(process.exitCode, 1);
+    assert.equals(
+      this.error.args[0][0],
+      "Only one of --depth, --why, and --duplicates can be used".red,
+    );
+  });
+});
+
 describe("cli - upgrade-version-*", function () {
   beforeEach(function () {
     sinon.stub(commander, "opts").returns({ file: "somepackage.json" });

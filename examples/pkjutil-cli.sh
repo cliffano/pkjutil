@@ -51,4 +51,7 @@ run_command "Set the test script" "${pkjutil} set-field scripts.test 'mocha --re
 run_command "Apply a template, keeping fields that already exist" "${pkjutil} apply-template template.json --keep-existing"
 run_command "Compare the resulting package.json with the example package.json" "${pkjutil} diff package.json ../stage/test-examples/package.json"
 run_command "Compare the example package.json with its committed version" "../bin/pkjutil.js diff HEAD:./package.json package.json"
+run_command "List pkjutil's own installed direct dependencies" "cd .. && bin/pkjutil.js traverse-dependencies --depth 0; cd examples"
+run_command "Find why lodash is installed in pkjutil's own node_modules" "cd .. && bin/pkjutil.js traverse-dependencies --why lodash; cd examples"
+run_command "List packages installed in more than one version in pkjutil's own node_modules" "cd .. && bin/pkjutil.js traverse-dependencies --duplicates; cd examples"
 run_command "Show the resulting package.json" "cat ../stage/test-examples/package.json"

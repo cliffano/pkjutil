@@ -290,6 +290,26 @@ Traverse dependencies and display the result as JSON:
 pkjutil traverse-dependencies --json
 ```
 
+List the installed dependencies tree up to a depth, where `0` lists the direct dependencies only. Each dependency is resolved the way Node.js does, from the `node_modules` directory of the package that depends on it, then from the `node_modules` directories of its ancestors. Dev, optional, and peer dependencies are noted, a package already listed elsewhere in the tree is noted as deduped and not expanded again, a package depending on its own ancestor is noted as cycle, and a dependency that is not installed is noted as missing:
+
+```bash
+pkjutil traverse-dependencies --depth 1
+```
+
+Find why a package is installed, by listing the dependency paths from package.json to each installed copy of the package, up to 100 paths:
+
+```bash
+pkjutil traverse-dependencies --why lodash
+```
+
+List the packages installed in more than one version:
+
+```bash
+pkjutil traverse-dependencies --duplicates
+```
+
+Only one of `--depth`, `--why`, and `--duplicates` can be used at a time, each one accepts `--json` to display the result as JSON.
+
 With a glob pattern in `--file`, `--json` displays a single JSON object keyed by file path.
 
 Show help guide:

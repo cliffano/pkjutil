@@ -26,6 +26,32 @@
   exitcode: 0
   output: '^lodash@[0-9]+\.[0-9]+\.[0-9]+$'
 
+- description: Command traverse-dependencies with depth option should display the direct dependencies tree
+  command: '{pkjutil} traverse-dependencies --depth 0'
+  exitcode: 0
+  output: '^pkjutil@[^\n]+\n├── async@[0-9.]+\n├── bagofcli@[0-9.]+\n'
+
+- description: Command traverse-dependencies with depth option should display nested dependencies
+  command: '{pkjutil} traverse-dependencies --depth 1'
+  exitcode: 0
+  output: '├── bagofcli@[0-9.]+\n│   ├── async@[0-9.]+ .deduped.\n'
+
+- description: Command traverse-dependencies with why option should display the dependency paths to a package
+  command: '{pkjutil} traverse-dependencies --why lodash'
+  exitcode: 0
+  output: 'pkjutil@[^ ]+ > lodash@[0-9.]+\n[\s\S]*pkjutil@[^ ]+ > bagofcli@[0-9.]+ > lodash@[0-9.]+'
+
+- description: Command traverse-dependencies with why option should fail when package is not installed
+  command: '{pkjutil} traverse-dependencies --why nonexistentpackage'
+  exitcode: 1
+  output: 'nonexistentpackage is not installed'
+
+- description: Command traverse-dependencies with duplicates and json flags should display a valid JSON object
+  command: |-
+    {pkjutil} traverse-dependencies --duplicates --json | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); process.stdout.write(Object.values(r).every((v) => v.length > 1) ? "valid" : "invalid")'
+  exitcode: 0
+  output: '^valid$'
+
 - description: Command check-licenses should pass when installed package licenses are not denied
   command: '{pkjutil} check-licenses --deny GPL-3.0,AGPL-3.0'
   exitcode: 0

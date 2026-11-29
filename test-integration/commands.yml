@@ -287,6 +287,16 @@
   exitcode: 1
   output: 'nosuchrevision'
 
+- description: Command traverse-dependencies should fail when more than one of depth, why, and duplicates options is used
+  command: '{pkjutil} traverse-dependencies --depth 1 --duplicates'
+  exitcode: 1
+  output: 'Only one of --depth, --why, and --duplicates can be used'
+
+- description: Command traverse-dependencies should fail when depth is negative
+  command: '{pkjutil} traverse-dependencies --depth -1'
+  exitcode: 1
+  output: '--depth must be an integer greater than or equal to 0'
+
 - description: Command sort-dependencies should sort dependencies
   command: '{pkjutil} sort-dependencies'
   exitcode: 0

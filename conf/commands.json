@@ -244,10 +244,16 @@
     "traverse-dependencies": {
       "desc": "Traverse dependencies, similar to 'npm ls' but listing dependency references instead of versions, execute this command from package root directory",
       "options": [
-        { "arg": "-j, --json", "desc": "Display the result as JSON" }
+        { "arg": "-j, --json", "desc": "Display the result as JSON" },
+        { "arg": "--depth <depth>", "desc": "List the installed dependencies tree up to this depth instead, 0 lists the direct dependencies only", "integer": true, "min": 0 },
+        { "arg": "--why <name>", "desc": "List the dependency paths from package.json to each installed copy of this package instead" },
+        { "arg": "--duplicates", "desc": "List the packages installed in more than one version instead" }
       ],
       "examples": [
-        "pkjutil traverse-dependencies --json"
+        "pkjutil traverse-dependencies --json",
+        "pkjutil traverse-dependencies --depth 1",
+        "pkjutil traverse-dependencies --why lodash",
+        "pkjutil traverse-dependencies --duplicates"
       ]
     }
   }

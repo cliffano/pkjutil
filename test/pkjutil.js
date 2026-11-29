@@ -1756,47 +1756,47 @@ describe("pkjutil - traverseDependencies", function () {
   });
 });
 
-describe("pkjutil - _readInstalled", function () {
-  // Fake filesystem: dirs map to entry names, files map to contents,
-  // links map a path to its real path, errors map a path to an error code.
-  function fakeFs(tree) {
-    function fsError(code) {
-      const err = new Error(code);
-      err.code = code;
-      return err;
+// Fake filesystem: dirs map to entry names, files map to contents,
+// links map a path to its real path, errors map a path to an error code.
+function fakeFs(tree) {
+  function fsError(code) {
+    const err = new Error(code);
+    err.code = code;
+    return err;
+  }
+  sinon.stub(fs, "realpath").callsFake(function (path, cb) {
+    if (tree.errors && tree.errors[path]) {
+      cb(fsError(tree.errors[path]));
+    } else {
+      cb(null, (tree.links && tree.links[path]) || path);
     }
-    sinon.stub(fs, "realpath").callsFake(function (path, cb) {
-      if (tree.errors && tree.errors[path]) {
-        cb(fsError(tree.errors[path]));
-      } else {
-        cb(null, (tree.links && tree.links[path]) || path);
-      }
-    });
-    sinon.stub(fs, "readdir").callsFake(function (path, cb) {
-      if (tree.errors && tree.errors[path]) {
-        cb(fsError(tree.errors[path]));
-      } else if (tree.dirs[path]) {
-        cb(null, tree.dirs[path]);
-      } else {
-        cb(fsError(tree.files[path] !== undefined ? "ENOTDIR" : "ENOENT"));
-      }
-    });
-    sinon.stub(fs, "readFile").callsFake(function (path, encoding, cb) {
-      assert.equals(encoding, "utf8");
-      if (tree.errors && tree.errors[path]) {
-        cb(fsError(tree.errors[path]));
-      } else if (tree.files[path] !== undefined) {
-        cb(null, tree.files[path]);
-      } else {
-        cb(fsError("ENOENT"));
-      }
-    });
-  }
+  });
+  sinon.stub(fs, "readdir").callsFake(function (path, cb) {
+    if (tree.errors && tree.errors[path]) {
+      cb(fsError(tree.errors[path]));
+    } else if (tree.dirs[path]) {
+      cb(null, tree.dirs[path]);
+    } else {
+      cb(fsError(tree.files[path] !== undefined ? "ENOTDIR" : "ENOENT"));
+    }
+  });
+  sinon.stub(fs, "readFile").callsFake(function (path, encoding, cb) {
+    assert.equals(encoding, "utf8");
+    if (tree.errors && tree.errors[path]) {
+      cb(fsError(tree.errors[path]));
+    } else if (tree.files[path] !== undefined) {
+      cb(null, tree.files[path]);
+    } else {
+      cb(fsError("ENOENT"));
+    }
+  });
+}
 
-  function pkgJson(name, version) {
-    return JSON.stringify({ name: name, version: version });
-  }
+function pkgJson(name, version) {
+  return JSON.stringify({ name: name, version: version });
+}
 
+describe("pkjutil - _readInstalled", function () {
   function names(pkgs) {
     return pkgs.map(function (pkg) {
       return pkg.name + "@" + pkg.version;
@@ -3309,6 +3309,332 @@ describe("pkjutil - diff", function () {
     this.mockFs.expects("readFile").once().callsArgWith(1, null, "[1]");
     PkjUtil.diff("a.json", "b.json", function (err) {
       assert.equals(err.message, "a.json must be a JSON object");
+      done();
+    });
+  });
+});
+
+describe("pkjutil - _readInstalled dirs", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should map package directory paths to real paths and real paths to packages", function (done) {
+    fakeFs({
+      dirs: {
+        "/app/node_modules": ["a", "b", "empty"],
+        "/app/node_modules/b/node_modules": ["a"],
+      },
+      links: {
+        "/app/node_modules/b/node_modules/a": "/app/node_modules/a",
+      },
+      files: {
+        "/app/package.json": pkgJson("app", "1.0.0"),
+        "/app/node_modules/a/package.json": pkgJson("a", "1.0.0"),
+        "/app/node_modules/b/package.json": pkgJson("b", "1.0.0"),
+      },
+    });
+    new PkjUtil()._readInstalled("/app", function (err, pkgs, dirs) {
+      assert.isNull(err);
+      assert.equals(dirs.paths, {
+        "/app": "/app",
+        "/app/node_modules/a": "/app/node_modules/a",
+        "/app/node_modules/b": "/app/node_modules/b",
+        "/app/node_modules/b/node_modules/a": "/app/node_modules/a",
+        "/app/node_modules/empty": "/app/node_modules/empty",
+      });
+      assert.equals(Object.keys(dirs.packages), [
+        "/app",
+        "/app/node_modules/a",
+        "/app/node_modules/b",
+      ]);
+      assert.equals(dirs.packages["/app/node_modules/b"].name, "b");
+      done();
+    });
+  });
+});
+
+describe("pkjutil - _readGraph", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function edges(graph, dir) {
+    return graph.nodes[dir].edges.map(function (edge) {
+      return [edge.name, edge.type, edge.range, edge.dir];
+    });
+  }
+
+  it("should resolve dependencies from nested, then ancestor node_modules directories", function (done) {
+    fakeFs({
+      dirs: {
+        "/app/node_modules": ["a", "b", "@s"],
+        "/app/node_modules/@s": ["c"],
+        "/app/node_modules/a/node_modules": ["b"],
+      },
+      files: {
+        "/app/package.json": JSON.stringify({
+          name: "app",
+          version: "1.0.0",
+          dependencies: { a: "^1.0.0" },
+          devDependencies: { "@s/c": "^1.0.0", a: "^9.0.0" },
+          optionalDependencies: { gone: "^1.0.0" },
+        }),
+        "/app/node_modules/a/package.json": JSON.stringify({
+          name: "a",
+          version: "1.0.0",
+          dependencies: { b: "^2.0.0", "@s/c": "^1.0.0" },
+          devDependencies: { x: "^1.0.0" },
+          peerDependencies: { missing: "^1.0.0" },
+        }),
+        "/app/node_modules/a/node_modules/b/package.json": pkgJson(
+          "b",
+          "2.0.0",
+        ),
+        "/app/node_modules/b/package.json": pkgJson("b", "1.0.0"),
+        "/app/node_modules/@s/c/package.json": pkgJson("@s/c", "1.0.0"),
+      },
+    });
+    new PkjUtil("/app/package.json")._readGraph(function (err, graph) {
+      assert.isNull(err);
+      assert.equals(graph.root, "/app");
+      assert.equals(graph.pkgs.length, 5);
+      assert.equals(edges(graph, "/app"), [
+        ["a", "dependencies", "^1.0.0", "/app/node_modules/a"],
+        ["@s/c", "devDependencies", "^1.0.0", "/app/node_modules/@s/c"],
+        ["gone", "optionalDependencies", "^1.0.0", null],
+      ]);
+      assert.equals(edges(graph, "/app/node_modules/a"), [
+        ["b", "dependencies", "^2.0.0", "/app/node_modules/a/node_modules/b"],
+        ["@s/c", "dependencies", "^1.0.0", "/app/node_modules/@s/c"],
+        ["missing", "peerDependencies", "^1.0.0", null],
+      ]);
+      assert.equals(edges(graph, "/app/node_modules/b"), []);
+      done();
+    });
+  });
+
+  it("should pass error to callback when root package.json does not exist", function (done) {
+    fakeFs({ dirs: { "/app/node_modules": [] }, files: {} });
+    new PkjUtil("/app/package.json")._readGraph(function (err) {
+      assert.equals(err.message, "Unable to find /app/package.json");
+      done();
+    });
+  });
+
+  it("should pass error to callback when installed packages can't be read", function (done) {
+    sinon
+      .stub(PkjUtil.prototype, "_readInstalled")
+      .callsArgWith(1, new Error("someerror"));
+    new PkjUtil()._readGraph(function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+});
+
+// Graph for dependencyTree, whyDependency, and installedDuplicates:
+// root -> a, b (dev), m (missing), o (missing optional)
+// a -> c, b; b -> c, a (cycle back to a when reached via a); c -> c (self)
+function stubGraph() {
+  function node(name, version, edges) {
+    return {
+      pkg: { name: name, version: version },
+      edges: edges.map(function (edge) {
+        return { name: edge[0], type: edge[1], range: "^1", dir: edge[2] };
+      }),
+    };
+  }
+  const graph = {
+    root: "/r",
+    nodes: {
+      "/r": node("r", "1.0.0", [
+        ["a", "dependencies", "/a"],
+        ["b", "devDependencies", "/b"],
+        ["m", "dependencies", null],
+        ["o", "optionalDependencies", null],
+      ]),
+      "/a": node("a", "1.0.0", [
+        ["c", "dependencies", "/c"],
+        ["b", "peerDependencies", "/b"],
+      ]),
+      "/b": node("b", "1.0.0", [
+        ["c", "dependencies", "/b/c"],
+        ["a", "dependencies", "/a"],
+      ]),
+      "/c": node("c", "1.0.0", [["c", "dependencies", "/c"]]),
+      "/b/c": node("c", "0.9.0", []),
+      "/unreached": node("c", "x", []),
+    },
+  };
+  sinon.stub(PkjUtil.prototype, "_readGraph").callsArgWith(0, null, graph);
+  return graph;
+}
+
+describe("pkjutil - dependencyTree", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should list direct dependencies only when depth is 0", function (done) {
+    stubGraph();
+    new PkjUtil().dependencyTree(0, function (err, tree) {
+      assert.isNull(err);
+      assert.equals(tree, {
+        name: "r",
+        version: "1.0.0",
+        dependencies: [
+          { type: "dependencies", name: "a", version: "1.0.0" },
+          { type: "devDependencies", name: "b", version: "1.0.0" },
+          { name: "m", type: "dependencies", range: "^1", missing: true },
+        ],
+      });
+      done();
+    });
+  });
+
+  it("should mark deduped and cycle dependencies", function (done) {
+    stubGraph();
+    new PkjUtil().dependencyTree(10, function (err, tree) {
+      assert.isNull(err);
+      const a = tree.dependencies[0];
+      assert.equals(a.dependencies[0], {
+        type: "dependencies",
+        name: "c",
+        version: "1.0.0",
+        dependencies: [
+          { name: "c", version: "1.0.0", type: "dependencies", cycle: true },
+        ],
+      });
+      const b = a.dependencies[1];
+      assert.equals(b.type, "peerDependencies");
+      assert.equals(b.dependencies, [
+        { type: "dependencies", name: "c", version: "0.9.0", dependencies: [] },
+        { name: "a", version: "1.0.0", type: "dependencies", cycle: true },
+      ]);
+      assert.equals(tree.dependencies[1], {
+        name: "b",
+        version: "1.0.0",
+        type: "devDependencies",
+        deduped: true,
+      });
+      done();
+    });
+  });
+
+  it("should pass error to callback when graph can't be read", function (done) {
+    sinon
+      .stub(PkjUtil.prototype, "_readGraph")
+      .callsArgWith(0, new Error("someerror"));
+    new PkjUtil().dependencyTree(0, function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+});
+
+describe("pkjutil - whyDependency", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function labels(paths) {
+    return paths.map(function (path) {
+      return path
+        .map(function (node) {
+          return (
+            node.name + "@" + node.version + (node.type ? ":" + node.type : "")
+          );
+        })
+        .join(" > ");
+    });
+  }
+
+  it("should list the dependency paths to each installed copy of the package", function (done) {
+    stubGraph();
+    new PkjUtil().whyDependency("c", function (err, result) {
+      assert.isNull(err);
+      assert.equals(labels(result.paths), [
+        "r@1.0.0 > a@1.0.0:dependencies > c@1.0.0:dependencies",
+        "r@1.0.0 > b@1.0.0:devDependencies > a@1.0.0:dependencies > c@1.0.0:dependencies",
+        "r@1.0.0 > b@1.0.0:devDependencies > c@0.9.0:dependencies",
+        "r@1.0.0 > a@1.0.0:dependencies > b@1.0.0:peerDependencies > c@0.9.0:dependencies",
+      ]);
+      assert.isFalse(result.truncated);
+      done();
+    });
+  });
+
+  it("should list the first 100 paths only when there are more", function (done) {
+    const graph = { root: "/r", nodes: {} };
+    const rootEdges = [];
+    for (let i = 0; i < 101; i += 1) {
+      rootEdges.push({ name: "p" + i, type: "dependencies", dir: "/p" + i });
+      graph.nodes["/p" + i] = {
+        pkg: { name: "p" + i, version: "1.0.0" },
+        edges: [{ name: "t", type: "dependencies", dir: "/t" }],
+      };
+    }
+    graph.nodes["/r"] = {
+      pkg: { name: "r", version: "1.0.0" },
+      edges: rootEdges,
+    };
+    graph.nodes["/t"] = { pkg: { name: "t", version: "1.0.0" }, edges: [] };
+    sinon.stub(PkjUtil.prototype, "_readGraph").callsArgWith(0, null, graph);
+    new PkjUtil().whyDependency("t", function (err, result) {
+      assert.isNull(err);
+      assert.equals(result.paths.length, 100);
+      assert.isTrue(result.truncated);
+      done();
+    });
+  });
+
+  it("should pass error to callback when package is not installed", function (done) {
+    stubGraph();
+    new PkjUtil().whyDependency("r", function (err) {
+      assert.equals(err.message, "r is not installed");
+      done();
+    });
+  });
+
+  it("should pass error to callback when graph can't be read", function (done) {
+    sinon
+      .stub(PkjUtil.prototype, "_readGraph")
+      .callsArgWith(0, new Error("someerror"));
+    new PkjUtil().whyDependency("a", function (err) {
+      assert.equals(err.message, "someerror");
+      done();
+    });
+  });
+});
+
+describe("pkjutil - installedDuplicates", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should list packages installed in more than one version sorted by version", function (done) {
+    const graph = stubGraph();
+    graph.nodes["/d1"] = { pkg: { name: "d", version: "10.0.0" }, edges: [] };
+    graph.nodes["/d2"] = { pkg: { name: "d", version: "9.0.0" }, edges: [] };
+    graph.nodes["/d3"] = { pkg: { name: "d", version: "9.0.0" }, edges: [] };
+    graph.nodes["/r2"] = { pkg: { name: "r", version: "2.0.0" }, edges: [] };
+    new PkjUtil().installedDuplicates(function (err, result) {
+      assert.isNull(err);
+      assert.equals(result, {
+        c: ["0.9.0", "1.0.0", "x"],
+        d: ["9.0.0", "10.0.0"],
+      });
+      done();
+    });
+  });
+
+  it("should pass error to callback when graph can't be read", function (done) {
+    sinon
+      .stub(PkjUtil.prototype, "_readGraph")
+      .callsArgWith(0, new Error("someerror"));
+    new PkjUtil().installedDuplicates(function (err) {
+      assert.equals(err.message, "someerror");
       done();
     });
   });
