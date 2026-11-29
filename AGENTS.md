@@ -737,17 +737,18 @@ Common generated subdirectories under `.bob/`:
 
 The Makefile (Suntory) orchestrates standard build targets, with `make ci` running the following steps in sequence:
 
-- deps              # 1. Install dependencies
-- clean             # 2. Clean temp files
-- style             # 3. Format & check code (prettier)
-- lint              # 4. Static analysis (eslint)
-- test              # 5. Unit tests (mocha)
-- coverage          # 6. Coverage reports (c8)
-- complexity        # 7. Complexity analysis
-- doc               # 8. Generate documentation (jsdoc)
-- package           # 9. Build distribution
-- reinstall         # 10. Clean install from package
-- test-integration  # 11. Integration tests
+- clean             # 1. Clean temp files
+- style             # 2. Format & check code (prettier)
+- lint              # 3. Static analysis (eslint)
+- test              # 4. Unit tests (mocha)
+- coverage          # 5. Coverage reports (c8)
+- complexity        # 6. Complexity analysis
+- doc               # 7. Generate documentation (jsdoc)
+- package           # 8. Build distribution
+- reinstall         # 9. Clean install from package
+- test-integration  # 10. Integration tests
+
+`make ci` doesn't install dependencies, run `make deps` first on a fresh checkout or after dependencies change.
 
 All steps must pass before code is merged. Developers should run `make ci` locally before pushing to ensure the CI pipeline will pass.
 
