@@ -15,7 +15,15 @@
 
 PkjUtil is a package.json utility tool.
 
-This is handy for upgrading major/minor/patch version in package.json file, and also to upgrade all dependencies to latest version.
+It's a command line tool for the chores around package.json that would otherwise be hand edits or one-off scripts, from bumping the version number before a release to keeping dependencies tidy across many packages. It can:
+
+- **Upgrade versions:** bump the major, minor, or patch version number, and upgrade dependencies to the latest versions in the npm registry, optionally within the same major or minor version, with a dry run to preview the upgrades.
+- **Manage dependency versions:** pin dependencies to their installed versions, unpin them back into ranges, give them all the same range style, sync them to the versions in package-lock.json, or remove dependencies without running npm.
+- **Tidy up package.json:** sort dependencies and top level fields, normalise repository shorthands, empty fields, and duplicate keywords, set any field, or apply a template file shared across packages.
+- **Check package.json in CI:** validate fields and the files they refer to, and check that dependencies are sorted, imported, declared, not duplicated, consistent across packages, under allowed licenses, and supported by the Node.js engine range. Each check exits with status code 1 when it finds a problem.
+- **Inspect dependencies:** list dependencies, traverse the installed dependencies tree, find why a package is installed, list packages installed in more than one version, and compare package.json with another file or a git revision.
+
+Every command works on package.json in the current directory by default, on another file with `--file`, or on many files at once with a glob pattern, e.g. every package in a monorepo. Most commands that modify package.json accept `--dry-run`, and most commands that display results accept `--json`.
 
 ## Installation
 
@@ -322,14 +330,6 @@ Show the help guide, listing every command with its description and options. Eac
 
 ```bash
 pkjutil --help
-```
-
-## Examples
-
-[examples/pkjutil-cli.sh](examples/pkjutil-cli.sh) runs each command against a copy of [examples/package.json](examples/package.json):
-
-```bash
-make test-examples
 ```
 
 ## Colophon
