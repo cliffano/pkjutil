@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+- Improve various security settings via Suntory 1.14.0
+
+### Fixed
+- Fix traverse-dependencies integration test failing when more than one version of lodash is installed
+
 ## 3.1.0 - 2026-11-29
 ### Added
 - Add check-sorted command to check that dependencies are sorted without modifying package.json
