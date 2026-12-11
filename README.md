@@ -4,7 +4,7 @@
 
 <!-- BEGIN:BADGES -->
 [![Build Status](https://github.com/cliffano/pkjutil/workflows/CI/badge.svg)](https://github.com/cliffano/pkjutil/actions?query=workflow%3ACI)
-[![Dependencies Status](https://img.shields.io/librariesio/release/npm/pkjutil)](https://libraries.io/npm/pkjutil)
+[![Dependencies Status](https://img.shields.io/badge/dependencies-npmgraph-blue)](https://npmgraph.js.org/?q=pkjutil#color=outdated)
 [![Code Scanning Status](https://github.com/cliffano/pkjutil/workflows/CodeQL/badge.svg)](https://github.com/cliffano/pkjutil/actions?query=workflow%3ACodeQL)
 [![Coverage Status](https://coveralls.io/repos/github/cliffano/pkjutil/badge.svg?branch=main)](https://coveralls.io/r/cliffano/pkjutil?branch=main)
 [![Security Status](https://snyk.io/test/github/cliffano/pkjutil/badge.svg)](https://snyk.io/test/github/cliffano/pkjutil)
