@@ -3180,10 +3180,7 @@ describe("pkjutil - applyTemplate", function () {
   it("should pass error to callback when template is not a JSON object", function (done) {
     this.mockFs.expects("readFile").once().callsArgWith(1, null, '["a"]');
     new PkjUtil().applyTemplate("template.json", null, function (err) {
-      assert.equals(
-        err.message,
-        "Template template.json must be a JSON object",
-      );
+      assert.equals(err.message, "template.json must be a JSON object");
       done();
     });
   });
@@ -3336,6 +3333,15 @@ describe("pkjutil - diff", function () {
     this.mockFs.expects("readFile").once().callsArgWith(1, null, "[1]");
     PkjUtil.diff("a.json", "b.json", function (err) {
       assert.equals(err.message, "a.json must be a JSON object");
+      done();
+    });
+  });
+
+  it("should pass error to callback when git show output is not a JSON object", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, enoent());
+    sinon.stub(child_process, "execFile").callsArgWith(3, null, "null", "");
+    PkjUtil.diff("HEAD:package.json", "b.json", function (err) {
+      assert.equals(err.message, "HEAD:package.json must be a JSON object");
       done();
     });
   });
@@ -3663,6 +3669,90 @@ describe("pkjutil - installedDuplicates", function () {
     new PkjUtil().installedDuplicates(function (err) {
       assert.equals(err.message, "someerror");
       done();
+    });
+  });
+});
+
+describe("pkjutil - _readPackage", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should pass error to callback when package.json is valid JSON but not an object", function (done) {
+    const contents = ["null", "[]", '"a"', "1", "true"];
+    const readFile = sinon.stub(fs, "readFile");
+    contents.forEach(function (content, i) {
+      readFile.onCall(i).callsArgWith(1, null, content);
+    });
+    let count = 0;
+    contents.forEach(function () {
+      new PkjUtil()._readPackage(function (err, pkg) {
+        assert.equals(err.message, "package.json must be a JSON object");
+        assert.isUndefined(pkg);
+        count += 1;
+        if (count === contents.length) {
+          done();
+        }
+      });
+    });
+  });
+});
+
+describe("pkjutil - sorting fields named __proto__", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should keep a top level field named __proto__ when sorting fields", function (done) {
+    sinon
+      .stub(fs, "readFile")
+      .callsArgWith(1, null, '{"__proto__":{"a":1},"name":"x"}');
+    const writeFile = sinon.stub(fs, "writeFile").callsArgWith(2, null);
+    new PkjUtil().sortFields(function (err) {
+      assert.isNull(err);
+      assert.equals(
+        writeFile.firstCall.args[1],
+        '{\n  "name": "x",\n  "__proto__": {\n    "a": 1\n  }\n}\n',
+      );
+      done();
+    });
+  });
+
+  it("should keep a dependency named __proto__ when sorting dependencies", function (done) {
+    sinon
+      .stub(fs, "readFile")
+      .callsArgWith(1, null, '{"dependencies":{"b":"1","__proto__":"2"}}');
+    const writeFile = sinon.stub(fs, "writeFile").callsArgWith(2, null);
+    new PkjUtil().sortDependencies("dependencies", function (err) {
+      assert.isNull(err);
+      assert.equals(
+        Object.keys(JSON.parse(writeFile.firstCall.args[1]).dependencies),
+        ["__proto__", "b"],
+      );
+      done();
+    });
+  });
+});
+
+describe("pkjutil - upgradeVersion with invalid version", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should pass error to callback without writing package.json when version is invalid or missing", function (done) {
+    const readFile = sinon.stub(fs, "readFile");
+    readFile.onCall(0).callsArgWith(1, null, '{"version":"1.x"}');
+    readFile.onCall(1).callsArgWith(1, null, '{"name":"a"}');
+    const writeFile = sinon.stub(fs, "writeFile");
+    const pkjUtil = new PkjUtil();
+    pkjUtil.upgradeVersion("patch", function (err, pkg) {
+      assert.equals(err.message, 'Invalid version "1.x" in package.json');
+      assert.isUndefined(pkg);
+      pkjUtil.upgradeVersion("major", function (err) {
+        assert.equals(err.message, "Invalid version undefined in package.json");
+        assert.equals(writeFile.callCount, 0);
+        done();
+      });
     });
   });
 });
