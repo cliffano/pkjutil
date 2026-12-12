@@ -3180,10 +3180,7 @@ describe("pkjutil - applyTemplate", function () {
   it("should pass error to callback when template is not a JSON object", function (done) {
     this.mockFs.expects("readFile").once().callsArgWith(1, null, '["a"]');
     new PkjUtil().applyTemplate("template.json", null, function (err) {
-      assert.equals(
-        err.message,
-        "Template template.json must be a JSON object",
-      );
+      assert.equals(err.message, "template.json must be a JSON object");
       done();
     });
   });
@@ -3336,6 +3333,15 @@ describe("pkjutil - diff", function () {
     this.mockFs.expects("readFile").once().callsArgWith(1, null, "[1]");
     PkjUtil.diff("a.json", "b.json", function (err) {
       assert.equals(err.message, "a.json must be a JSON object");
+      done();
+    });
+  });
+
+  it("should pass error to callback when git show output is not a JSON object", function (done) {
+    this.mockFs.expects("readFile").once().callsArgWith(1, enoent());
+    sinon.stub(child_process, "execFile").callsArgWith(3, null, "null", "");
+    PkjUtil.diff("HEAD:package.json", "b.json", function (err) {
+      assert.equals(err.message, "HEAD:package.json must be a JSON object");
       done();
     });
   });
@@ -3663,6 +3669,31 @@ describe("pkjutil - installedDuplicates", function () {
     new PkjUtil().installedDuplicates(function (err) {
       assert.equals(err.message, "someerror");
       done();
+    });
+  });
+});
+
+describe("pkjutil - _readPackage", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should pass error to callback when package.json is valid JSON but not an object", function (done) {
+    const contents = ["null", "[]", '"a"', "1", "true"];
+    const readFile = sinon.stub(fs, "readFile");
+    contents.forEach(function (content, i) {
+      readFile.onCall(i).callsArgWith(1, null, content);
+    });
+    let count = 0;
+    contents.forEach(function () {
+      new PkjUtil()._readPackage(function (err, pkg) {
+        assert.equals(err.message, "package.json must be a JSON object");
+        assert.isUndefined(pkg);
+        count += 1;
+        if (count === contents.length) {
+          done();
+        }
+      });
     });
   });
 });

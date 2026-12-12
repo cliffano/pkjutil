@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+- Fix commands failing with a TypeError when package.json is valid JSON but not an object, e.g. null, they now fail with a must be a JSON object error
+
 ## 3.2.0 - 2026-12-12
 ### Changed
 - Improve various security settings via Suntory 1.14.0
