@@ -128,32 +128,32 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should use the file from global option when file option is specified[0m
 
 [0m  pkjutil - setField[0m
-  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[31m (85ms)[0m
+  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[31m (168ms)[0m
 
 [0m  pkjutil - applyTemplate[0m
-  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (105ms)[0m
+  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (177ms)[0m
 
 [0m  pkjutil - validate[0m
-  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[31m (85ms)[0m
+  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[31m (110ms)[0m
 
 [0m  pkjutil - sortDependencies[0m
-  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (170ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (265ms)[0m
 
 [0m  pkjutil - sortFields[0m
-  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (174ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (250ms)[0m
 
 [0m  pkjutil - normalise[0m
-  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (153ms)[0m
+  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (213ms)[0m
 
 [0m  pkjutil - setRangeStyle[0m
-  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (161ms)[0m
+  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (205ms)[0m
 
 [0m  pkjutil - diff[0m
-  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[31m (93ms)[0m
-  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (98ms)[0m
+  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[31m (124ms)[0m
+  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (132ms)[0m
 
 [0m  pkjutil - upgradeVersion[0m
-  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[31m (76ms)[0m
+  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[31m (106ms)[0m
 
 [0m  pkjutil - listDependencies[0m
   [32m  [32m✔[39m[0m[90m should pass dependency module names when type is dependencies[0m
@@ -412,7 +412,7 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should pass error to callback without writing package.json when version is invalid or missing[0m
 
 
-[92m [0m[32m 257 passing[0m[90m (1s)[0m
+[92m [0m[32m 257 passing[0m[90m (2s)[0m
 
 SUCCESS | exit code 0
 ------------|---------|----------|---------|---------|-------------------
