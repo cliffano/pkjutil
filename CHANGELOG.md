@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+- Add fast-check property-based tests for package.json input handling, sorting, normalising, range styles, diff, and version upgrades
+
 ### Fixed
 - Fix upgrade-version-* failing with a TypeError when package.json version is missing or not a valid version
 - Fix sort-fields and sort-dependencies dropping a field or dependency named __proto__
