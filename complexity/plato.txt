@@ -22,6 +22,6 @@ SyntaxError: Unexpected token, expected ( (1761:14)
     at pp$1.parseBlock (/home/runner/work/pkjutil/pkjutil/node_modules/babylon/lib/index.js:2247:8)
     at pp$1.parseStatement (/home/runner/work/pkjutil/pkjutil/node_modules/babylon/lib/index.js:1868:19)
     at Parser.parseStatement (/home/runner/work/pkjutil/pkjutil/node_modules/babylon/lib/index.js:5910:22)
-(node:2785) [DEP0187] DeprecationWarning: Passing invalid argument types to fs.existsSync is deprecated
+(node:2788) [DEP0187] DeprecationWarning: Passing invalid argument types to fs.existsSync is deprecated
 (Use `node --trace-deprecation ...` to show where the warning was created)
 Done!
