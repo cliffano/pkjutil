@@ -373,7 +373,7 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should pass error to callback when graph can't be read[0m
 
 
-[92m [0m[32m 242 passing[0m[90m (239ms)[0m
+[92m [0m[32m 242 passing[0m[90m (279ms)[0m
 
 SUCCESS | exit code 0
 ------------|---------|----------|---------|---------|-------------------
