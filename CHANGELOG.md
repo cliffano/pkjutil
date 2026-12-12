@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 
 ### Fixed
+- Fix upgrade-version-* failing with a TypeError when package.json version is missing or not a valid version
 - Fix sort-fields and sort-dependencies dropping a field or dependency named __proto__
 - Fix commands failing with a TypeError when package.json is valid JSON but not an object, e.g. null, they now fail with a must be a JSON object error
 

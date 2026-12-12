@@ -3733,3 +3733,26 @@ describe("pkjutil - sorting fields named __proto__", function () {
     });
   });
 });
+
+describe("pkjutil - upgradeVersion with invalid version", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should pass error to callback without writing package.json when version is invalid or missing", function (done) {
+    const readFile = sinon.stub(fs, "readFile");
+    readFile.onCall(0).callsArgWith(1, null, '{"version":"1.x"}');
+    readFile.onCall(1).callsArgWith(1, null, '{"name":"a"}');
+    const writeFile = sinon.stub(fs, "writeFile");
+    const pkjUtil = new PkjUtil();
+    pkjUtil.upgradeVersion("patch", function (err, pkg) {
+      assert.equals(err.message, 'Invalid version "1.x" in package.json');
+      assert.isUndefined(pkg);
+      pkjUtil.upgradeVersion("major", function (err) {
+        assert.equals(err.message, "Invalid version undefined in package.json");
+        assert.equals(writeFile.callCount, 0);
+        done();
+      });
+    });
+  });
+});
