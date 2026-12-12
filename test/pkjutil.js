@@ -3697,3 +3697,39 @@ describe("pkjutil - _readPackage", function () {
     });
   });
 });
+
+describe("pkjutil - sorting fields named __proto__", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should keep a top level field named __proto__ when sorting fields", function (done) {
+    sinon
+      .stub(fs, "readFile")
+      .callsArgWith(1, null, '{"__proto__":{"a":1},"name":"x"}');
+    const writeFile = sinon.stub(fs, "writeFile").callsArgWith(2, null);
+    new PkjUtil().sortFields(function (err) {
+      assert.isNull(err);
+      assert.equals(
+        writeFile.firstCall.args[1],
+        '{\n  "name": "x",\n  "__proto__": {\n    "a": 1\n  }\n}\n',
+      );
+      done();
+    });
+  });
+
+  it("should keep a dependency named __proto__ when sorting dependencies", function (done) {
+    sinon
+      .stub(fs, "readFile")
+      .callsArgWith(1, null, '{"dependencies":{"b":"1","__proto__":"2"}}');
+    const writeFile = sinon.stub(fs, "writeFile").callsArgWith(2, null);
+    new PkjUtil().sortDependencies("dependencies", function (err) {
+      assert.isNull(err);
+      assert.equals(
+        Object.keys(JSON.parse(writeFile.firstCall.args[1]).dependencies),
+        ["__proto__", "b"],
+      );
+      done();
+    });
+  });
+});
