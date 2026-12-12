@@ -1,4 +1,4 @@
-[90mlib/cli.js[39m 123ms (unchanged)
-[90mlib/pkjutil.js[39m 133ms (unchanged)
-[90mtest/cli.js[39m 121ms (unchanged)
-[90mtest/pkjutil.js[39m 169ms (unchanged)
+[90mlib/cli.js[39m 96ms (unchanged)
+[90mlib/pkjutil.js[39m 144ms (unchanged)
+[90mtest/cli.js[39m 134ms (unchanged)
+[90mtest/pkjutil.js[39m 142ms (unchanged)
