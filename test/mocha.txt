@@ -372,5 +372,5 @@
   [32m  [32m✔[39m[0m[90m should pass error to callback when graph can't be read[0m
 
 
-[92m [0m[32m 242 passing[0m[90m (192ms)[0m
+[92m [0m[32m 242 passing[0m[90m (362ms)[0m
 
