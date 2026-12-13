@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add fast-check property-based tests for package.json input handling, sorting, normalising, range styles, diff, and version upgrades
 
 ### Changed
-- Upgrade Suntory to 1.14.1
+- Upgrade Suntory to 1.15.0
 
 ### Fixed
 - Fix upgrade-version-* failing with a TypeError when package.json version is missing or not a valid version
