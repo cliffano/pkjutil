@@ -28,8 +28,9 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path-to-lcov: .bob/coverage/c8/lcov.info
           fail-on-error: false
+      # Publish docs from the first matrix job only, avoiding concurrent gh-pages pushes
       - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        if: github.event_name != 'pull_request'
+        if: strategy.job-index == 0 && github.event_name != 'pull_request'
         with:
           github_token: ${{ secrets.STUDIO_GITHUB_TOKEN }}
           publish_dir: .bob
