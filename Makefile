@@ -4,7 +4,7 @@
 ################################################################
 
 # Suntory info
-SUNTORY_VERSION = 1.14.1
+SUNTORY_VERSION = 1.15.0
 
 UPDATE_GH_ID = cliffano
 UPDATE_MAKEFILE = suntory
