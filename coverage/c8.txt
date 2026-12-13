@@ -127,34 +127,6 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should set exit code without calling process.exit so that pending output is flushed[0m
   [32m  [32m✔[39m[0m[90m should use the file from global option when file option is specified[0m
 
-[0m  pkjutil - setField[0m
-  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[33m (75ms)[0m
-
-[0m  pkjutil - applyTemplate[0m
-  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (79ms)[0m
-
-[0m  pkjutil - validate[0m
-  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[33m (59ms)[0m
-
-[0m  pkjutil - sortDependencies[0m
-  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (121ms)[0m
-
-[0m  pkjutil - sortFields[0m
-  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (145ms)[0m
-
-[0m  pkjutil - normalise[0m
-  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (114ms)[0m
-
-[0m  pkjutil - setRangeStyle[0m
-  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (112ms)[0m
-
-[0m  pkjutil - diff[0m
-  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[33m (62ms)[0m
-  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (78ms)[0m
-
-[0m  pkjutil - upgradeVersion[0m
-  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[33m (58ms)[0m
-
 [0m  pkjutil - listDependencies[0m
   [32m  [32m✔[39m[0m[90m should pass dependency module names when type is dependencies[0m
   [32m  [32m✔[39m[0m[90m should pass dev dependency module names when type is devDependencies[0m
@@ -376,7 +348,6 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should pass error to callback without running git when file does not exist and is not a git revision and path[0m
   [32m  [32m✔[39m[0m[90m should pass error to callback when file can't be read[0m
   [32m  [32m✔[39m[0m[90m should pass error to callback when JSON is not an object[0m
-  [32m  [32m✔[39m[0m[90m should pass error to callback when git show output is not a JSON object[0m
 
 [0m  pkjutil - _readInstalled dirs[0m
   [32m  [32m✔[39m[0m[90m should map package directory paths to real paths and real paths to packages[0m
@@ -401,18 +372,8 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should list packages installed in more than one version sorted by version[0m
   [32m  [32m✔[39m[0m[90m should pass error to callback when graph can't be read[0m
 
-[0m  pkjutil - _readPackage[0m
-  [32m  [32m✔[39m[0m[90m should pass error to callback when package.json is valid JSON but not an object[0m
 
-[0m  pkjutil - sorting fields named __proto__[0m
-  [32m  [32m✔[39m[0m[90m should keep a top level field named __proto__ when sorting fields[0m
-  [32m  [32m✔[39m[0m[90m should keep a dependency named __proto__ when sorting dependencies[0m
-
-[0m  pkjutil - upgradeVersion with invalid version[0m
-  [32m  [32m✔[39m[0m[90m should pass error to callback without writing package.json when version is invalid or missing[0m
-
-
-[92m [0m[32m 257 passing[0m[90m (1s)[0m
+[92m [0m[32m 242 passing[0m[90m (276ms)[0m
 
 SUCCESS | exit code 0
 ------------|---------|----------|---------|---------|-------------------
