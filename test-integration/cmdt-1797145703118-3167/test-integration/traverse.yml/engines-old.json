@@ -7,7 +7,7 @@
     "utility",
     "tool"
   ],
-  "version": "3.3.0",
+  "version": "3.3.1-pre.0",
   "homepage": "https://github.com/cliffano/pkjutil",
   "author": "Cliffano Subagio <cliffano@gmail.com> (http://blog.cliffano.com)",
   "contributors": [
@@ -46,7 +46,7 @@
   },
   "scripts": {},
   "engines": {
-    "node": ">= 99.0.0"
+    "node": ">= 0.10.0"
   },
   "license": "MIT"
 }
