@@ -1,0 +1,97 @@
+{
+  "name": "hashery",
+  "version": "3.0.6",
+  "description": "Browser Compatible Object Hashing",
+  "type": "module",
+  "main": "dist/node/index.mjs",
+  "types": "dist/node/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/node/index.d.mts",
+        "default": "./dist/node/index.mjs"
+      },
+      "require": {
+        "types": "./dist/node/index.d.cts",
+        "default": "./dist/node/index.cjs"
+      }
+    },
+    "./browser": {
+      "import": "./dist/browser/index.js",
+      "default": "./dist/browser/index.iife.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jaredwray/hashery.git"
+  },
+  "author": "Jared Wray <me@jaredwray.com>",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "hookified": "^3.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.5",
+    "@faker-js/faker": "^10.6.0",
+    "@monstermann/tinybench-pretty-printer": "^0.3.0",
+    "@types/node": "^24.19.2",
+    "@types/object-hash": "^3.0.6",
+    "@vitest/coverage-v8": "^5.1.0",
+    "docula": "^3.0.2",
+    "dotenv": "^18.0.9",
+    "object-hash": "^3.0.0",
+    "rimraf": "^6.1.4",
+    "tinybench": "^6.2.3",
+    "tsdown": "^0.23.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.158.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "webcrypto",
+    "object-hash",
+    "hash",
+    "hashing",
+    "sha256",
+    "sha384",
+    "sha512",
+    "djb2",
+    "murmur",
+    "fnv1",
+    "crc32",
+    "digest",
+    "deterministic",
+    "stable-hash",
+    "json-hash",
+    "browser-compatible",
+    "native-crypto",
+    "secure",
+    "standards-based",
+    "esmodule",
+    "lightweight",
+    "fast",
+    "modern"
+  ],
+  "scripts": {
+    "clean": "rimraf ./dist ./coverage ./node_modules ./pnpm-lock.yaml ./site/README.md ./site/dist",
+    "build": "rimraf ./dist && tsdown",
+    "benchmark": "pnpm benchmark:main && pnpm benchmark:vs-others",
+    "benchmark:main": "tsx benchmark/hashing.ts",
+    "benchmark:vs-others": "tsx benchmark/hashery-vs-others.ts",
+    "lint": "biome check --write --error-on-warnings",
+    "test": "pnpm lint && vitest run --coverage",
+    "test:ci": "biome check --error-on-warnings && vitest run --coverage",
+    "website:build": "rimraf ./site/README.md ./site/dist && pnpm docula",
+    "website:dev": "rimraf ./site/README.md ./site/dist && pnpm docula dev"
+  }
+}

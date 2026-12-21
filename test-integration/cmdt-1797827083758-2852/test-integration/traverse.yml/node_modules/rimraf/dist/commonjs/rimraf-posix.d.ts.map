@@ -1,0 +1,1 @@
+{"version":3,"file":"rimraf-posix.d.ts","sources":["../../src/rimraf-posix.ts"],"names":[],"mappings":"AAUA,OAAO,KAAK,EAAE,kBAAkB,EAAE,iBAAiB,EAAE,MAAM,YAAY,CAAA;AAKvE,eAAO,MAAM,WAAW,SAChB,MAAM,OACP,kBAAkB,qBAQxB,CAAA;AAED,eAAO,MAAM,eAAe,SAAU,MAAM,OAAO,iBAAiB,YAOnE,CAAA"}

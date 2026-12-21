@@ -1,0 +1,1 @@
+{"version":3,"file":"fix-eperm.d.ts","sources":["../../src/fix-eperm.ts"],"names":[],"mappings":"AAKA,eAAO,MAAM,QAAQ,OACd,CAAC,IAAI,EAAE,MAAM,KAAK,OAAO,CAAC,OAAO,CAAC,YAC1B,MAAM,KAAG,OAAO,CAAC,IAAI,CAiBjC,CAAA;AAEH,eAAO,MAAM,YAAY,OAClB,CAAC,IAAI,EAAE,MAAM,KAAK,OAAO,YACvB,MAAM,KAAG,IAYf,CAAA"}
