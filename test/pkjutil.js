@@ -3790,7 +3790,7 @@ describe("pkjutil - syncOverrides", function () {
     const httpGet = sinon
       .stub(PkjUtil.prototype, "_httpGet")
       .callsFake(function (url, headers, cb) {
-        const name = decodeURIComponent(url.replace(/^.*\/(@[^/]+%2f)?/, "$1"));
+        const name = decodeURIComponent(url.slice(url.lastIndexOf("/") + 1));
         const versions = metadata[name];
         if (versions instanceof Error) {
           cb(versions);
@@ -3941,7 +3941,7 @@ describe("pkjutil - syncOverrides", function () {
         assert.isNull(err);
         assert.equals(
           stubs.httpGet.firstCall.args[0],
-          "https://someregistry/@s%2fv",
+          "https://someregistry/@s%2Fv",
         );
         assert.equals(stubs.written[0].overrides, {
           "b@1": { "@s/v": "^2.0.0" },
@@ -3949,6 +3949,26 @@ describe("pkjutil - syncOverrides", function () {
         done();
       },
     );
+  });
+
+  it("should encode every slash and special character of a name so that it stays one path segment", function (done) {
+    const lock = _.cloneDeep(LOCK);
+    lock.packages["node_modules/b"].dependencies = { "@s/../x?y": "*" };
+    lock.packages["node_modules/@s/../x?y"] = { version: "1.0.0" };
+    const stubs = setup(
+      { name: "x" },
+      lock,
+      { "@s/../x?y": METADATA.v },
+      { "@s/../x?y": ADVISORIES.v },
+    );
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.isNull(err);
+      assert.equals(
+        stubs.httpGet.firstCall.args[0],
+        "https://registry.npmjs.org/@s%2F..%2Fx%3Fy",
+      );
+      done();
+    });
   });
 
   it("should key the override by name when the declaring package is a direct dependency", function (done) {
