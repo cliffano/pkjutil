@@ -127,32 +127,32 @@
   [32m  [32m✔[39m[0m[90m should use the file from global option when file option is specified[0m
 
 [0m  pkjutil - setField[0m
-  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[33m (68ms)[0m
+  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[31m (104ms)[0m
 
 [0m  pkjutil - applyTemplate[0m
-  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (77ms)[0m
+  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (126ms)[0m
 
 [0m  pkjutil - validate[0m
-  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[33m (64ms)[0m
+  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[31m (99ms)[0m
 
 [0m  pkjutil - sortDependencies[0m
-  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (122ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (210ms)[0m
 
 [0m  pkjutil - sortFields[0m
-  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (136ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (205ms)[0m
 
 [0m  pkjutil - normalise[0m
-  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (117ms)[0m
+  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (223ms)[0m
 
 [0m  pkjutil - setRangeStyle[0m
-  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (126ms)[0m
+  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (217ms)[0m
 
 [0m  pkjutil - diff[0m
-  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[33m (66ms)[0m
-  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[33m (72ms)[0m
+  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[31m (116ms)[0m
+  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (142ms)[0m
 
 [0m  pkjutil - upgradeVersion[0m
-  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[33m (57ms)[0m
+  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[31m (88ms)[0m
 
 [0m  pkjutil - listDependencies[0m
   [32m  [32m✔[39m[0m[90m should pass dependency module names when type is dependencies[0m
@@ -411,5 +411,5 @@
   [32m  [32m✔[39m[0m[90m should pass error to callback without writing package.json when version is invalid or missing[0m
 
 
-[92m [0m[32m 257 passing[0m[90m (1s)[0m
+[92m [0m[32m 257 passing[0m[90m (2s)[0m
 
