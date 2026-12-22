@@ -470,3 +470,128 @@ describe("pkjutil - upgradeVersion", function () {
     );
   });
 });
+
+describe("pkjutil - syncOverrides", function () {
+  const versionTupleArb = fc.tuple(
+    fc.nat({ max: 3 }),
+    fc.nat({ max: 3 }),
+    fc.nat({ max: 3 }),
+  );
+
+  it("should only write overrides that fix every advisory without downgrading, and change nothing when run again", async function () {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.uniqueArray(versionTupleArb, {
+          minLength: 1,
+          maxLength: 12,
+          selector: function (tuple) {
+            return tuple.join(".");
+          },
+        }),
+        fc.nat(),
+        fc.constantFrom("^", "~", ""),
+        fc.array(
+          fc.tuple(fc.constantFrom("<", ">=", "range"), fc.nat(), fc.nat()),
+          { maxLength: 3 },
+        ),
+        async function (tuples, pick, operator, advisorySpecs) {
+          const versions = tuples
+            .map(function (tuple) {
+              return tuple.join(".");
+            })
+            .sort(semver.compare);
+          const installed = versions[pick % versions.length];
+          const declared = operator + installed;
+          const advisories = advisorySpecs.map(function ([kind, i, j], id) {
+            const low = versions[i % versions.length];
+            const high = versions[j % versions.length];
+            const range =
+              kind === "<"
+                ? "<" + high
+                : kind === ">="
+                  ? ">=" + low
+                  : ">=" + low + " <" + high;
+            return { id: id, vulnerable_versions: range };
+          });
+          // a (direct) > b@1 > v
+          const lock = JSON.stringify({
+            lockfileVersion: 3,
+            packages: {
+              "": { dependencies: { a: "^1.0.0" } },
+              "node_modules/a": {
+                version: "1.0.0",
+                dependencies: { b: "^1.0.0" },
+              },
+              "node_modules/b": {
+                version: "1.0.0",
+                dependencies: { v: declared },
+              },
+              "node_modules/v": { version: installed },
+            },
+          });
+          const sandbox = sinon.createSandbox();
+          sandbox
+            .stub(PkjUtil.prototype, "_httpGet")
+            .callsFake(function (url, headers, cb) {
+              cb(
+                null,
+                JSON.stringify({
+                  versions: _.fromPairs(
+                    versions.map(function (version) {
+                      return [version, {}];
+                    }),
+                  ),
+                }),
+              );
+            });
+          sandbox
+            .stub(PkjUtil.prototype, "_httpPost")
+            .callsFake(function (url, body, cb) {
+              cb(null, JSON.stringify({ v: advisories }));
+            });
+          function sync(pkg) {
+            return run(
+              { "package.json": pkg, "package-lock.json": lock },
+              function (cb) {
+                new PkjUtil("package.json").syncOverrides({}, cb);
+              },
+            );
+          }
+          try {
+            const first = await sync(JSON.stringify({ name: "x" }));
+            assert.isUndefined(first.thrown);
+            assert.isNull(first.err);
+            const pkg = JSON.parse(first.written["package.json"]);
+            const overrides = pkg.overrides || {};
+            assert.equals(_.without(Object.keys(overrides), "b@1"), []);
+            if (overrides["b@1"]) {
+              const value = overrides["b@1"].v;
+              const resolvedVersion = semver.maxSatisfying(versions, value);
+              const withoutOverride = semver.maxSatisfying(versions, declared);
+              assert.isTrue(resolvedVersion !== null);
+              advisories.forEach(function (advisory) {
+                assert.isFalse(
+                  semver.satisfies(
+                    resolvedVersion,
+                    advisory.vulnerable_versions,
+                  ),
+                );
+              });
+              assert.isTrue(
+                semver.gte(semver.minVersion(value), withoutOverride),
+              );
+            }
+
+            const second = await sync(first.written["package.json"]);
+            assert.isNull(second.err);
+            second.result.forEach(function (message) {
+              assert.isFalse(/ - (added|updated to|removed)/.test(message));
+            });
+          } finally {
+            sandbox.restore();
+          }
+        },
+      ),
+    );
+  });
+});

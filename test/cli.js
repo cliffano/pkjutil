@@ -48,6 +48,7 @@ describe("cli - exec", function () {
       assert.isFunction(actions.commands["unpin-dependencies"].action);
       assert.isFunction(actions.commands["set-range-style"].action);
       assert.isFunction(actions.commands["sync-lockfile-versions"].action);
+      assert.isFunction(actions.commands["sync-overrides"].action);
       done();
     });
     cli.exec();
@@ -1352,6 +1353,73 @@ describe("cli - sync-lockfile-versions", function () {
     sinon.restore();
     assert.equals(log.args, [["message1"]]);
     assert.equals(process.exitCode, 0);
+  });
+});
+
+describe("cli - sync-overrides", function () {
+  afterEach(function () {
+    process.exitCode = undefined;
+    sinon.restore();
+  });
+
+  it("should pass registry and dry run options and log each message when there are messages", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["sync-overrides"].action({
+        registry: "https://someregistry",
+        dryRun: true,
+      });
+    });
+    sinon
+      .stub(PkjUtil.prototype, "syncOverrides")
+      .callsFake(function (opts, cb) {
+        assert.equals(opts, {
+          registry: "https://someregistry",
+          dryRun: true,
+        });
+        cb(null, ["message1"]);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [
+      ["message1"],
+      ["Dry run, %s is not modified", "package.json"],
+    ]);
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should log that overrides are in sync when there is no message", function () {
+    const log = sinon.stub(console, "log");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["sync-overrides"].action({});
+    });
+    sinon
+      .stub(PkjUtil.prototype, "syncOverrides")
+      .callsFake(function (opts, cb) {
+        cb(null, []);
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(log.args, [
+      ["No vulnerable sub-dependencies, overrides are in sync"],
+    ]);
+    assert.equals(process.exitCode, 0);
+  });
+
+  it("should set exit code 1 when syncing fails", function () {
+    const error = sinon.stub(console, "error");
+    sinon.stub(bag, "command").value(function (base, actions) {
+      actions.commands["sync-overrides"].action({});
+    });
+    sinon
+      .stub(PkjUtil.prototype, "syncOverrides")
+      .callsFake(function (opts, cb) {
+        cb(new Error("some error"));
+      });
+    cli.exec();
+    sinon.restore();
+    assert.equals(error.args.length, 1);
+    assert.equals(process.exitCode, 1);
   });
 });
 

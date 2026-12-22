@@ -192,6 +192,23 @@
   exitcode: 1
   output: 'ENOENT'
 
+- description: Command sync-overrides with dry-run flag should display changes without modifying package file
+  command: |-
+    cp overrides/package.json overrides-before.json && ../../../../../bin/pkjutil.js --file overrides/package.json sync-overrides --dry-run && cmp overrides/package.json overrides-before.json
+  exitcode: 0
+  output: 'minimatch - overrides\.otherdep@1 - added \^3\.[0-9]+\.[0-9]+, fixes GHSA[\s\S]*Dry run, overrides/package\.json is not modified'
+
+- description: Command sync-overrides should add a managed override for a vulnerable sub-dependency
+  command: |-
+    ../../../../../bin/pkjutil.js --file overrides/package.json sync-overrides && grep -q '"otherdep@1"' overrides/package.json && grep -q '"managedOverrides"' overrides/package.json
+  exitcode: 0
+  output: 'minimatch - overrides\.otherdep@1 - added \^3\.[0-9]+\.[0-9]+[\s\S]*Run npm install to update package-lock\.json with the overrides'
+
+- description: Command sync-overrides should fail when package-lock.json does not exist
+  command: '{pkjutil} sync-overrides'
+  exitcode: 1
+  output: 'ENOENT'
+
 - description: Command sort-fields should sort top level fields in standard order
   command: |-
     ../../../../../bin/pkjutil.js --file unsortedfields.json sort-fields && node -e 'process.stdout.write(Object.keys(JSON.parse(require("fs").readFileSync("unsortedfields.json", "utf8"))).join(","))'

@@ -129,6 +129,34 @@ Sync dependencies declared with a single version to the versions locked in packa
 pkjutil sync-lockfile-versions
 ```
 
+Sync the overrides of vulnerable sub-dependencies with the advisories from the npm registry, the same ones used by `npm audit`. The dependency graph is read from package-lock.json, which has to be lockfileVersion 2 or 3. Only package.json is modified, so run `npm install` afterwards to update package-lock.json:
+
+```bash
+pkjutil sync-overrides
+npm install
+```
+
+An override is added when a vulnerable sub-dependency can't be fixed by a package-lock.json update, i.e. the latest version within its declared range is still vulnerable. It's set to the lowest fixed version at or above that version, preferring the same major version, and it's keyed by the package declaring the dependency along with that package's major version, so that it doesn't apply to a newer major of that package:
+
+```json
+"overrides": {
+  "glob@13": { "minimatch": "^11.0.10" },
+  "cheerio": { "parse5": "^8.1.1" }
+}
+```
+
+A declaring package that is also a direct dependency is keyed by its name only, e.g. `cheerio` above, since npm rejects an overrides key with a version range for a direct dependency.
+
+Each run also removes the overrides that are no longer needed, once the declared ranges resolve to fixed versions, or when no package declares the dependency anymore, e.g. after upgrading the package that declared it. Running it after `upgrade-dependencies` keeps the overrides in sync. The overrides it manages are tracked in the `pkjutil.managedOverrides` field, so that overrides written by hand are never changed or removed, and a dependency that is already overridden by hand is skipped. Direct dependencies are never overridden, a vulnerable direct dependency is reported instead, to be upgraded with `upgrade-dependencies`.
+
+A vulnerable sub-dependency whose declared range already has a fixed version is reported but not overridden, since re-resolving it in package-lock.json is enough. `npm audit fix` and `npm update` may keep a locked version that still satisfies its range, in which case remove its entry from package-lock.json and run `npm install` again.
+
+Use another registry with `--registry`:
+
+```bash
+pkjutil sync-overrides --registry https://someregistry
+```
+
 These commands accept `--dry-run` to display the changes without modifying package.json.
 
 List the names of the dependencies in package.json, one per line, so that the output can be piped to other commands. Versions are not listed, use `traverse-dependencies` to see the installed packages:
