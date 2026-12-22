@@ -106,6 +106,11 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
 [0m  cli - sync-lockfile-versions[0m
   [32m  [32m✔[39m[0m[90m should pass dry run option and log each message[0m
 
+[0m  cli - sync-overrides[0m
+  [32m  [32m✔[39m[0m[90m should pass registry and dry run options and log each message when there are messages[0m
+  [32m  [32m✔[39m[0m[90m should log that overrides are in sync when there is no message[0m
+  [32m  [32m✔[39m[0m[90m should set exit code 1 when syncing fails[0m
+
 [0m  cli - remove-dependency[0m
   [32m  [32m✔[39m[0m[90m should pass names and log each message[0m
 
@@ -128,32 +133,35 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should use the file from global option when file option is specified[0m
 
 [0m  pkjutil - setField[0m
-  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[31m (104ms)[0m
+  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[31m (89ms)[0m
 
 [0m  pkjutil - applyTemplate[0m
-  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (126ms)[0m
+  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (106ms)[0m
 
 [0m  pkjutil - validate[0m
-  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[31m (99ms)[0m
+  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[31m (81ms)[0m
 
 [0m  pkjutil - sortDependencies[0m
-  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (210ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (183ms)[0m
 
 [0m  pkjutil - sortFields[0m
-  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (205ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (159ms)[0m
 
 [0m  pkjutil - normalise[0m
-  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (223ms)[0m
+  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (172ms)[0m
 
 [0m  pkjutil - setRangeStyle[0m
-  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (217ms)[0m
+  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (177ms)[0m
 
 [0m  pkjutil - diff[0m
-  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[31m (116ms)[0m
-  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (142ms)[0m
+  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[31m (97ms)[0m
+  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (102ms)[0m
 
 [0m  pkjutil - upgradeVersion[0m
-  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[31m (88ms)[0m
+  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[31m (95ms)[0m
+
+[0m  pkjutil - syncOverrides[0m
+  [32m  [32m✔[39m[0m[90m should only write overrides that fix every advisory without downgrading, and change nothing when run again[0m[31m (278ms)[0m
 
 [0m  pkjutil - listDependencies[0m
   [32m  [32m✔[39m[0m[90m should pass dependency module names when type is dependencies[0m
@@ -411,14 +419,47 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
 [0m  pkjutil - upgradeVersion with invalid version[0m
   [32m  [32m✔[39m[0m[90m should pass error to callback without writing package.json when version is invalid or missing[0m
 
+[0m  pkjutil - syncOverrides[0m
+  [32m  [32m✔[39m[0m[90m should add an override when the declared range has no fixed version[0m
+  [32m  [32m✔[39m[0m[90m should not write package.json nor ask to run npm install when it is a dry run[0m
+  [32m  [32m✔[39m[0m[90m should use the registry option with a trailing slash and encode scoped names[0m
+  [32m  [32m✔[39m[0m[90m should key the override by name when the declaring package is a direct dependency[0m
+  [32m  [32m✔[39m[0m[90m should prefer a fixed version in the same major and skip deprecated versions[0m
+  [32m  [32m✔[39m[0m[90m should list up to three advisory IDs followed by the number of the others[0m
+  [32m  [32m✔[39m[0m[90m should fall back to deprecated versions when nothing else satisfies a declared range[0m
+  [32m  [32m✔[39m[0m[90m should report when there is no fixed version[0m
+  [32m  [32m✔[39m[0m[90m should remove a managed override when the declared ranges resolve to fixed versions[0m
+  [32m  [32m✔[39m[0m[90m should remove a managed override when no package declares the dependency anymore[0m
+  [32m  [32m✔[39m[0m[90m should keep a managed override that still fixes the advisories[0m
+  [32m  [32m✔[39m[0m[90m should update a managed override that no longer fixes the advisories[0m
+  [32m  [32m✔[39m[0m[90m should stop tracking a managed override removed by hand[0m
+  [32m  [32m✔[39m[0m[90m should skip a dependency that is overridden by hand[0m
+  [32m  [32m✔[39m[0m[90m should treat the dot key of a hand written override as its own package[0m
+  [32m  [32m✔[39m[0m[90m should skip a dependency whose overrides key is not an object[0m
+  [32m  [32m✔[39m[0m[90m should not add an override under a package that another override replaces[0m
+  [32m  [32m✔[39m[0m[90m should resolve nested lockfile locations and links before hoisted ones[0m
+  [32m  [32m✔[39m[0m[90m should not fetch versions when nothing is vulnerable nor managed[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package-lock.json can't be read[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package-lock.json is not valid JSON[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when package-lock.json has no packages field[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when overrides is not an object[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when advisories can't be requested[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when advisories response is not valid JSON[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when advisories response is not an object[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when versions can't be requested[0m
+  [32m  [32m✔[39m[0m[90m should pass error to callback when versions response is not valid JSON[0m
 
-[92m [0m[32m 257 passing[0m[90m (2s)[0m
+[0m  pkjutil - _httpPost[0m
+  [32m  [32m✔[39m[0m[90m should send the JSON body with a POST request[0m
+
+
+[92m [0m[32m 290 passing[0m[90m (2s)[0m
 
 SUCCESS | exit code 0
-------------|---------|----------|---------|---------|-------------------
-File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
-------------|---------|----------|---------|---------|-------------------
-All files   |     100 |      100 |     100 |     100 |                   
- cli.js     |     100 |      100 |     100 |     100 |                   
- pkjutil.js |     100 |      100 |     100 |     100 |                   
-------------|---------|----------|---------|---------|-------------------
+------------|---------|----------|---------|---------|-------------------------------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                         
+------------|---------|----------|---------|---------|-------------------------------------------
+All files   |     100 |    99.03 |     100 |     100 |                                           
+ cli.js     |     100 |      100 |     100 |     100 |                                           
+ pkjutil.js |     100 |    98.83 |     100 |     100 | 147,163,322,378,395,494,593,602,2335,2346 
+------------|---------|----------|---------|---------|-------------------------------------------

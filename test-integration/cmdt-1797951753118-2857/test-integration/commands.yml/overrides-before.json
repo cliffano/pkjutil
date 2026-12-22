@@ -1,0 +1,7 @@
+{
+  "name": "overrides-fixture",
+  "version": "1.0.0",
+  "dependencies": {
+    "somedep": "^1.0.0"
+  }
+}
