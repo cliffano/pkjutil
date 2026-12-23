@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+- Add sync-overrides command to add overrides for vulnerable sub-dependencies that a package-lock.json update can't fix, and remove them once they are no longer needed
+
 ### Changed
 - Upgrade Suntory to 1.16.0
 

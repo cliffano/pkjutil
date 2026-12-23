@@ -3756,3 +3756,660 @@ describe("pkjutil - upgradeVersion with invalid version", function () {
     });
   });
 });
+
+describe("pkjutil - syncOverrides", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  function advisory(id, range) {
+    return {
+      id: id,
+      url: "https://github.com/advisories/GHSA-" + id + "-aaaa-bbbb",
+      vulnerable_versions: range,
+    };
+  }
+
+  // stub package.json, package-lock.json, registry metadata, and advisories
+  function setup(pkg, lock, metadata, advisories) {
+    const written = [];
+    sinon.stub(fs, "readFile").callsFake(function (file, encoding, cb) {
+      cb = cb || encoding;
+      if (file === "package.json") {
+        cb(null, JSON.stringify(pkg));
+      } else if (lock instanceof Error) {
+        cb(lock);
+      } else {
+        cb(null, typeof lock === "string" ? lock : JSON.stringify(lock));
+      }
+    });
+    sinon.stub(fs, "writeFile").callsFake(function (file, data, cb) {
+      written.push(JSON.parse(data));
+      cb(null);
+    });
+    const httpGet = sinon
+      .stub(PkjUtil.prototype, "_httpGet")
+      .callsFake(function (url, headers, cb) {
+        const name = decodeURIComponent(url.slice(url.lastIndexOf("/") + 1));
+        const versions = metadata[name];
+        if (versions instanceof Error) {
+          cb(versions);
+        } else {
+          cb(
+            null,
+            typeof versions === "string"
+              ? versions
+              : JSON.stringify({ versions: versions }),
+          );
+        }
+      });
+    const httpPost = sinon
+      .stub(PkjUtil.prototype, "_httpPost")
+      .callsFake(function (url, body, cb) {
+        if (advisories instanceof Error) {
+          cb(advisories);
+        } else {
+          cb(
+            null,
+            typeof advisories === "string"
+              ? advisories
+              : JSON.stringify(advisories),
+          );
+        }
+      });
+    return { written: written, httpGet: httpGet, httpPost: httpPost };
+  }
+
+  function versions(list, deprecated) {
+    return _.fromPairs(
+      list.map(function (version) {
+        return [
+          version,
+          (deprecated || []).includes(version) ? { deprecated: "old" } : {},
+        ];
+      }),
+    );
+  }
+
+  // a (direct) > b@1 > v and w, d (direct)
+  const LOCK = {
+    lockfileVersion: 3,
+    packages: {
+      "": { dependencies: { a: "^1.0.0", d: "^1.0.0" } },
+      "node_modules/a": { version: "1.0.0", dependencies: { b: "^1.0.0" } },
+      "node_modules/b": {
+        version: "1.2.0",
+        dependencies: { v: "^1.0.0", w: "^1.0.0" },
+      },
+      "node_modules/v": { version: "1.0.0" },
+      "node_modules/w": { version: "1.0.0" },
+      "node_modules/d": { version: "1.0.0" },
+    },
+  };
+  const METADATA = {
+    v: versions(["1.0.0", "1.1.0", "2.0.0", "2.1.0", "3.0.0-beta.1"]),
+    w: versions(["1.0.0", "1.0.1"]),
+    d: versions(["1.0.0", "1.1.0"]),
+  };
+  const ADVISORIES = {
+    v: [advisory("1111", "<2.0.0")],
+    w: [advisory("2222", "<1.0.1")],
+    d: [advisory("3333", "<1.1.0")],
+  };
+
+  it("should add an override when the declared range has no fixed version", function (done) {
+    const stubs = setup(
+      { name: "x", dependencies: { a: "^1.0.0", d: "^1.0.0" } },
+      LOCK,
+      METADATA,
+      ADVISORIES,
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "d - dependencies - 1.0.0 is vulnerable (GHSA-3333-aaaa-bbbb), upgrade it instead, a direct dependency is never overridden",
+        "v - overrides.b@1 - added ^2.0.0, fixes GHSA-1111-aaaa-bbbb",
+        "w - b@1 - vulnerable (GHSA-2222-aaaa-bbbb), no override needed since the declared ranges have a fixed version, re-resolve w in package-lock.json",
+        "Run npm install to update package-lock.json with the overrides",
+      ]);
+      assert.equals(stubs.written.length, 1);
+      assert.equals(stubs.written[0].overrides, { "b@1": { v: "^2.0.0" } });
+      assert.equals(stubs.written[0].pkjutil, {
+        managedOverrides: { "b@1": ["v"] },
+      });
+      assert.equals(
+        stubs.httpGet.args.map(function (args) {
+          return args[0];
+        }),
+        [
+          "https://registry.npmjs.org/d",
+          "https://registry.npmjs.org/v",
+          "https://registry.npmjs.org/w",
+        ],
+      );
+      assert.equals(stubs.httpGet.firstCall.args[1], {
+        Accept: "application/vnd.npm.install-v1+json",
+      });
+      assert.equals(
+        stubs.httpPost.firstCall.args[0],
+        "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+      );
+      assert.equals(stubs.httpPost.firstCall.args[1], {
+        a: ["1.0.0"],
+        b: ["1.2.0"],
+        v: ["1.0.0"],
+        w: ["1.0.0"],
+        d: ["1.0.0"],
+      });
+      assert.equals(stubs.httpPost.secondCall.args[1].v, [
+        "1.0.0",
+        "1.1.0",
+        "2.0.0",
+        "2.1.0",
+        "3.0.0-beta.1",
+      ]);
+      done();
+    });
+  });
+
+  it("should not write package.json nor ask to run npm install when it is a dry run", function (done) {
+    const stubs = setup({ name: "x" }, LOCK, METADATA, ADVISORIES);
+    new PkjUtil().syncOverrides({ dryRun: true }, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(stubs.written.length, 0);
+      assert.equals(
+        messages[messages.length - 1],
+        "w - b@1 - vulnerable (GHSA-2222-aaaa-bbbb), no override needed since the declared ranges have a fixed version, re-resolve w in package-lock.json",
+      );
+      done();
+    });
+  });
+
+  it("should use the registry option with a trailing slash and encode scoped names", function (done) {
+    const lock = _.cloneDeep(LOCK);
+    lock.packages["node_modules/b"].dependencies = { "@s/v": "^1.0.0" };
+    lock.packages["node_modules/@s/v"] = { version: "1.0.0" };
+    const stubs = setup(
+      { name: "x" },
+      lock,
+      { "@s/v": METADATA.v, d: METADATA.d },
+      { "@s/v": ADVISORIES.v, d: ADVISORIES.d },
+    );
+    new PkjUtil().syncOverrides(
+      { registry: "https://someregistry" },
+      function (err) {
+        assert.isNull(err);
+        assert.equals(
+          stubs.httpGet.firstCall.args[0],
+          "https://someregistry/@s%2Fv",
+        );
+        assert.equals(stubs.written[0].overrides, {
+          "b@1": { "@s/v": "^2.0.0" },
+        });
+        done();
+      },
+    );
+  });
+
+  it("should encode every slash and special character of a name so that it stays one path segment", function (done) {
+    const lock = _.cloneDeep(LOCK);
+    lock.packages["node_modules/b"].dependencies = { "@s/../x?y": "*" };
+    lock.packages["node_modules/@s/../x?y"] = { version: "1.0.0" };
+    const stubs = setup(
+      { name: "x" },
+      lock,
+      { "@s/../x?y": METADATA.v },
+      { "@s/../x?y": ADVISORIES.v },
+    );
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.isNull(err);
+      assert.equals(
+        stubs.httpGet.firstCall.args[0],
+        "https://registry.npmjs.org/@s%2F..%2Fx%3Fy",
+      );
+      done();
+    });
+  });
+
+  it("should key the override by name when the declaring package is a direct dependency", function (done) {
+    const lock = _.cloneDeep(LOCK);
+    lock.packages["node_modules/a"].dependencies = { v: "^1.0.0" };
+    delete lock.packages["node_modules/b"];
+    const stubs = setup({ name: "x" }, lock, METADATA, ADVISORIES);
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(stubs.written[0].overrides, { a: { v: "^2.0.0" } });
+      assert.isTrue(
+        messages.includes(
+          "v - overrides.a - added ^2.0.0, fixes GHSA-1111-aaaa-bbbb",
+        ),
+      );
+      done();
+    });
+  });
+
+  it("should prefer a fixed version in the same major and skip deprecated versions", function (done) {
+    const lock = _.cloneDeep(LOCK);
+    lock.packages["node_modules/b"].dependencies = { v: "~1.0.0" };
+    const stubs = setup(
+      { name: "x" },
+      lock,
+      {
+        v: versions(["1.0.0", "1.0.1", "1.1.0", "1.2.0", "2.0.0"], ["1.1.0"]),
+      },
+      { v: [advisory("1111", "<1.1.0")] },
+    );
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.isNull(err);
+      assert.equals(stubs.written[0].overrides, { "b@1": { v: "^1.2.0" } });
+      done();
+    });
+  });
+
+  it("should list up to three advisory IDs followed by the number of the others", function (done) {
+    setup(
+      { name: "x" },
+      LOCK,
+      { v: METADATA.v },
+      {
+        v: [
+          advisory("1111", "<2.0.0"),
+          advisory("2222", "<2.0.0"),
+          { id: 3333, vulnerable_versions: "<2.0.0" },
+          advisory("4444", "<2.0.0"),
+          advisory("5555", "<2.0.0"),
+          { id: 6666 },
+        ],
+      },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(
+        messages[0],
+        "v - overrides.b@1 - added ^2.0.0, fixes GHSA-1111-aaaa-bbbb, GHSA-2222-aaaa-bbbb, 3333, and 2 more",
+      );
+      done();
+    });
+  });
+
+  it("should fall back to deprecated versions when nothing else satisfies a declared range", function (done) {
+    const stubs = setup(
+      { name: "x" },
+      LOCK,
+      { w: versions(["1.0.0", "1.0.1", "2.0.0"], ["1.0.0", "1.0.1"]) },
+      { w: [advisory("2222", "<1.0.1")] },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "w - b@1 - vulnerable (GHSA-2222-aaaa-bbbb), no override needed since the declared ranges have a fixed version, re-resolve w in package-lock.json",
+      ]);
+      assert.isUndefined(stubs.written[0].overrides);
+      done();
+    });
+  });
+
+  it("should report when there is no fixed version", function (done) {
+    const stubs = setup(
+      { name: "x" },
+      LOCK,
+      { v: METADATA.v },
+      { v: [advisory("1111", "*")] },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "v - b@1 - vulnerable (GHSA-1111-aaaa-bbbb), no fixed version at or above 1.1.0",
+      ]);
+      assert.isUndefined(stubs.written[0].overrides);
+      done();
+    });
+  });
+
+  it("should remove a managed override when the declared ranges resolve to fixed versions", function (done) {
+    const stubs = setup(
+      {
+        name: "x",
+        overrides: { "b@1": { v: "^2.0.0" } },
+        pkjutil: { managedOverrides: { "b@1": ["v"] } },
+      },
+      LOCK,
+      { v: METADATA.v },
+      { v: [advisory("1111", "<1.1.0")] },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "v - overrides.b@1 - removed, the declared ranges resolve to fixed versions",
+        "Run npm install to update package-lock.json with the overrides",
+      ]);
+      assert.equals(stubs.written[0], { name: "x" });
+      done();
+    });
+  });
+
+  it("should remove a managed override when no package declares the dependency anymore", function (done) {
+    const stubs = setup(
+      {
+        name: "x",
+        overrides: { "gone@1": { v: "^2.0.0" }, other: "1.0.0" },
+        pkjutil: { managedOverrides: { "gone@1": ["v"] }, other: true },
+      },
+      LOCK,
+      { v: METADATA.v },
+      {},
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "v - overrides.gone@1 - removed, no package declares it anymore",
+        "Run npm install to update package-lock.json with the overrides",
+      ]);
+      assert.equals(stubs.written[0].overrides, { other: "1.0.0" });
+      assert.equals(stubs.written[0].pkjutil, { other: true });
+      done();
+    });
+  });
+
+  it("should keep a managed override that still fixes the advisories", function (done) {
+    const lock = _.cloneDeep(LOCK);
+    lock.packages["node_modules/v"].version = "2.1.0";
+    const pkg = {
+      name: "x",
+      overrides: { "b@1": { v: "^2.0.0" } },
+      pkjutil: { managedOverrides: { "b@1": ["v"] } },
+    };
+    const stubs = setup(pkg, lock, { v: METADATA.v }, { v: ADVISORIES.v });
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, []);
+      assert.equals(stubs.written[0], pkg);
+      done();
+    });
+  });
+
+  it("should update a managed override that no longer fixes the advisories", function (done) {
+    const stubs = setup(
+      {
+        name: "x",
+        overrides: { "b@1": { v: "^2.0.0" } },
+        pkjutil: { managedOverrides: { "b@1": ["v"] } },
+      },
+      LOCK,
+      { v: versions(["1.0.0", "2.0.0", "2.1.0", "3.0.0", "3.1.0"]) },
+      { v: [advisory("1111", "<3.1.0")] },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(
+        messages[0],
+        "v - overrides.b@1 - updated to ^3.1.0, fixes GHSA-1111-aaaa-bbbb",
+      );
+      assert.equals(stubs.written[0].overrides, { "b@1": { v: "^3.1.0" } });
+      done();
+    });
+  });
+
+  it("should stop tracking a managed override removed by hand", function (done) {
+    const stubs = setup(
+      { name: "x", pkjutil: { managedOverrides: { "b@1": ["v"] } } },
+      LOCK,
+      { v: METADATA.v },
+      { v: [advisory("1111", "<1.1.0")] },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "v - b@1 - vulnerable (GHSA-1111-aaaa-bbbb), no override needed since the declared ranges have a fixed version, re-resolve v in package-lock.json",
+        "Run npm install to update package-lock.json with the overrides",
+      ]);
+      assert.equals(stubs.written[0], { name: "x" });
+      done();
+    });
+  });
+
+  it("should skip a dependency that is overridden by hand", function (done) {
+    const pkg = { name: "x", overrides: { q: { v: "2.0.0" } } };
+    const stubs = setup(pkg, LOCK, { v: METADATA.v }, { v: ADVISORIES.v });
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, ["v - b@1 - skipped, v is overridden by hand"]);
+      assert.equals(stubs.written[0], pkg);
+      done();
+    });
+  });
+
+  it("should treat the dot key of a hand written override as its own package", function (done) {
+    const pkg = {
+      name: "x",
+      overrides: {
+        q: { ".": "1.0.0", r: { ".": "2.0.0" } },
+        v: { ".": "2.0.0" },
+      },
+    };
+    const stubs = setup(pkg, LOCK, { v: METADATA.v }, { v: ADVISORIES.v });
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, ["v - b@1 - skipped, v is overridden by hand"]);
+      assert.equals(stubs.written[0], pkg);
+      done();
+    });
+  });
+
+  it("should skip a dependency whose overrides key is not an object", function (done) {
+    const pkg = { name: "x", overrides: { "b@1": "1.2.0" } };
+    const stubs = setup(pkg, LOCK, { v: METADATA.v }, { v: ADVISORIES.v });
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "v - b@1 - skipped, overrides.b@1 is not an object",
+      ]);
+      assert.equals(stubs.written[0], pkg);
+      done();
+    });
+  });
+
+  it("should not add an override under a package that another override replaces", function (done) {
+    // a > b@1 > c@1 > v, c@1 has no fixed version within b's range, so c is
+    // overridden to ^2.0.0 under b@1, and c@1 together with its v goes away
+    const lock = {
+      lockfileVersion: 3,
+      packages: {
+        "": { dependencies: { a: "^1.0.0" } },
+        "node_modules/a": { version: "1.0.0", dependencies: { b: "^1.0.0" } },
+        "node_modules/b": { version: "1.0.0", dependencies: { c: "^1.0.0" } },
+        "node_modules/c": { version: "1.0.0", dependencies: { v: "^1.0.0" } },
+        "node_modules/v": { version: "1.0.0" },
+      },
+    };
+    const stubs = setup(
+      {
+        name: "x",
+        overrides: { "c@1": { v: "^2.0.0" } },
+        pkjutil: { managedOverrides: { "c@1": ["v"] } },
+      },
+      lock,
+      { c: versions(["1.0.0", "2.0.0"]), v: METADATA.v },
+      { c: [advisory("4444", "<2.0.0")], v: ADVISORIES.v },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "c - overrides.b@1 - added ^2.0.0, fixes GHSA-4444-aaaa-bbbb",
+        "v - overrides.c@1 - removed, c@1 is replaced by another override",
+        "Run npm install to update package-lock.json with the overrides",
+      ]);
+      assert.equals(stubs.written[0].overrides, { "b@1": { c: "^2.0.0" } });
+      done();
+    });
+  });
+
+  it("should resolve nested lockfile locations and links before hoisted ones", function (done) {
+    const lock = {
+      lockfileVersion: 2,
+      packages: {
+        "": { name: "x", dependencies: { a: "^1.0.0", ws: "*" } },
+        "node_modules/a": { version: "1.0.0", dependencies: { v: "^1.0.0" } },
+        "node_modules/a/node_modules/v": { version: "1.0.0" },
+        "node_modules/v": { version: "2.0.0" },
+        "node_modules/ws": { link: true, resolved: "packages/ws" },
+        "packages/ws": {
+          name: "ws",
+          version: "1.0.0",
+          dependencies: { v: "^2.0.0", missing: "^1.0.0" },
+        },
+        "node_modules/broken": "not an object",
+      },
+    };
+    const stubs = setup(
+      { name: "x" },
+      lock,
+      { v: METADATA.v },
+      { v: [advisory("1111", "<1.1.0")] },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(stubs.httpPost.firstCall.args[1], {
+        a: ["1.0.0"],
+        v: ["1.0.0", "2.0.0"],
+        ws: ["1.0.0"],
+      });
+      assert.equals(messages, [
+        "v - a - vulnerable (GHSA-1111-aaaa-bbbb), no override needed since the declared ranges have a fixed version, re-resolve v in package-lock.json",
+      ]);
+      done();
+    });
+  });
+
+  it("should not fetch versions when nothing is vulnerable nor managed", function (done) {
+    const stubs = setup({ name: "x" }, LOCK, {}, {});
+    new PkjUtil().syncOverrides(null, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, []);
+      assert.equals(stubs.httpGet.callCount, 0);
+      assert.equals(stubs.httpPost.callCount, 1);
+      done();
+    });
+  });
+
+  it("should pass error to callback when package-lock.json can't be read", function (done) {
+    setup({ name: "x" }, new Error("ENOENT"), {}, {});
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.equals(err.message, "ENOENT");
+      assert.isUndefined(messages);
+      done();
+    });
+  });
+
+  it("should pass error to callback when package-lock.json is not valid JSON", function (done) {
+    setup({ name: "x" }, "{", {}, {});
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.match(err.message, /^Unable to parse package-lock\.json: /);
+      done();
+    });
+  });
+
+  it("should pass error to callback when package-lock.json has no packages field", function (done) {
+    setup({ name: "x" }, { lockfileVersion: 1, dependencies: {} }, {}, {});
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.equals(
+        err.message,
+        "package-lock.json has no packages field, lockfileVersion 2 or 3 is required",
+      );
+      done();
+    });
+  });
+
+  it("should pass error to callback when overrides is not an object", function (done) {
+    const stubs = setup({ name: "x", overrides: [] }, LOCK, {}, {});
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.equals(err.message, "overrides in package.json is not an object");
+      assert.equals(stubs.written.length, 0);
+      done();
+    });
+  });
+
+  it("should pass error to callback when advisories can't be requested", function (done) {
+    setup({ name: "x" }, LOCK, {}, new Error("some error"));
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.equals(err.message, "some error");
+      done();
+    });
+  });
+
+  it("should pass error to callback when advisories response is not valid JSON", function (done) {
+    setup({ name: "x" }, LOCK, {}, "{");
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.match(
+        err.message,
+        /^Unable to parse registry advisories response: /,
+      );
+      done();
+    });
+  });
+
+  it("should pass error to callback when advisories response is not an object", function (done) {
+    setup({ name: "x" }, LOCK, {}, "[]");
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.equals(
+        err.message,
+        "Registry advisories response must be a JSON object",
+      );
+      done();
+    });
+  });
+
+  it("should pass error to callback when versions can't be requested", function (done) {
+    setup(
+      { name: "x" },
+      LOCK,
+      { v: new Error("some error") },
+      {
+        v: ADVISORIES.v,
+      },
+    );
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.equals(err.message, "some error");
+      done();
+    });
+  });
+
+  it("should pass error to callback when versions response is not valid JSON", function (done) {
+    setup({ name: "x" }, LOCK, { v: "{" }, { v: ADVISORIES.v });
+    new PkjUtil().syncOverrides({}, function (err) {
+      assert.match(err.message, /^Unable to parse registry response for v: /);
+      done();
+    });
+  });
+});
+
+describe("pkjutil - _httpPost", function () {
+  afterEach(function () {
+    sinon.restore();
+  });
+
+  it("should send the JSON body with a POST request", function (done) {
+    const stub = sinon.stub(globalThis, "fetch").resolves({
+      status: 200,
+      text: function () {
+        return Promise.resolve("{}");
+      },
+    });
+    new PkjUtil()._httpPost(
+      "https://user:pass@someregistry/bulk",
+      { v: ["1.0.0"] },
+      function (err, body) {
+        assert.isNull(err);
+        assert.equals(body, "{}");
+        assert.equals(stub.firstCall.args[0], "https://someregistry/bulk");
+        assert.equals(stub.firstCall.args[1].method, "POST");
+        assert.equals(stub.firstCall.args[1].body, '{"v":["1.0.0"]}');
+        assert.equals(stub.firstCall.args[1].headers, {
+          "Content-Type": "application/json",
+          Authorization: "Basic dXNlcjpwYXNz",
+        });
+        done();
+      },
+    );
+  });
+});

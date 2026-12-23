@@ -88,6 +88,17 @@
         { "arg": "-d, --dry-run", "desc": "Display the changes without modifying package.json" }
       ]
     },
+    "sync-overrides": {
+      "desc": "Add overrides for vulnerable sub-dependencies that a package-lock.json update can't fix, and remove them once they are no longer needed, direct dependencies and overrides written by hand are never changed",
+      "options": [
+        { "arg": "-r, --registry <registry>", "desc": "npm registry URL" },
+        { "arg": "-d, --dry-run", "desc": "Display the changes without modifying package.json" }
+      ],
+      "examples": [
+        "pkjutil sync-overrides --dry-run",
+        "pkjutil sync-overrides && npm install"
+      ]
+    },
     "remove-dependency": {
       "desc": "Remove dependencies from every dependencies type without running npm, nothing is removed when any of them is not a dependency",
       "examples": [
