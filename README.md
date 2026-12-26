@@ -136,14 +136,16 @@ pkjutil sync-overrides
 npm install
 ```
 
-An override is added when a vulnerable sub-dependency can't be fixed by a package-lock.json update, i.e. the latest version within its declared range is still vulnerable. It's set to the lowest fixed version at or above that version, preferring the same major version, and it's keyed by the package declaring the dependency along with that package's major version, so that it doesn't apply to a newer major of that package:
+An override is added when a vulnerable sub-dependency can't be fixed by a package-lock.json update, i.e. the latest version within its declared range is still vulnerable. It's pinned to the latest version within the caret range of the lowest fixed version at or above that version, preferring the same major version, and it's keyed by the package declaring the dependency along with that package's major version, so that it doesn't apply to a newer major of that package:
 
 ```json
 "overrides": {
-  "glob@13": { "minimatch": "^11.0.10" },
-  "cheerio": { "parse5": "^8.1.1" }
+  "glob@13": { "minimatch": "11.0.22" },
+  "cheerio": { "parse5": "8.1.1" }
 }
 ```
+
+An override is an exact version rather than a range, since `npm ci` on npm 10 (Node.js 22) re-resolves an override range against the registry, and fails with a lock file that does not satisfy the range once a newer version within it is published. A managed override range written by an earlier version of pkjutil is pinned to the latest version within it on the next run. A pinned override is kept as long as it fixes the advisories, and it's updated when it no longer does.
 
 A declaring package that is also a direct dependency is keyed by its name only, e.g. `cheerio` above, since npm rejects an overrides key with a version range for a direct dependency.
 

@@ -3868,12 +3868,12 @@ describe("pkjutil - syncOverrides", function () {
       assert.isNull(err);
       assert.equals(messages, [
         "d - dependencies - 1.0.0 is vulnerable (GHSA-3333-aaaa-bbbb), upgrade it instead, a direct dependency is never overridden",
-        "v - overrides.b@1 - added ^2.0.0, fixes GHSA-1111-aaaa-bbbb",
+        "v - overrides.b@1 - added 2.1.0, fixes GHSA-1111-aaaa-bbbb",
         "w - b@1 - vulnerable (GHSA-2222-aaaa-bbbb), no override needed since the declared ranges have a fixed version, re-resolve w in package-lock.json",
         "Run npm install to update package-lock.json with the overrides",
       ]);
       assert.equals(stubs.written.length, 1);
-      assert.equals(stubs.written[0].overrides, { "b@1": { v: "^2.0.0" } });
+      assert.equals(stubs.written[0].overrides, { "b@1": { v: "2.1.0" } });
       assert.equals(stubs.written[0].pkjutil, {
         managedOverrides: { "b@1": ["v"] },
       });
@@ -3944,7 +3944,7 @@ describe("pkjutil - syncOverrides", function () {
           "https://someregistry/@s%2Fv",
         );
         assert.equals(stubs.written[0].overrides, {
-          "b@1": { "@s/v": "^2.0.0" },
+          "b@1": { "@s/v": "2.1.0" },
         });
         done();
       },
@@ -3978,10 +3978,10 @@ describe("pkjutil - syncOverrides", function () {
     const stubs = setup({ name: "x" }, lock, METADATA, ADVISORIES);
     new PkjUtil().syncOverrides({}, function (err, messages) {
       assert.isNull(err);
-      assert.equals(stubs.written[0].overrides, { a: { v: "^2.0.0" } });
+      assert.equals(stubs.written[0].overrides, { a: { v: "2.1.0" } });
       assert.isTrue(
         messages.includes(
-          "v - overrides.a - added ^2.0.0, fixes GHSA-1111-aaaa-bbbb",
+          "v - overrides.a - added 2.1.0, fixes GHSA-1111-aaaa-bbbb",
         ),
       );
       done();
@@ -4001,7 +4001,7 @@ describe("pkjutil - syncOverrides", function () {
     );
     new PkjUtil().syncOverrides({}, function (err) {
       assert.isNull(err);
-      assert.equals(stubs.written[0].overrides, { "b@1": { v: "^1.2.0" } });
+      assert.equals(stubs.written[0].overrides, { "b@1": { v: "1.2.0" } });
       done();
     });
   });
@@ -4026,7 +4026,7 @@ describe("pkjutil - syncOverrides", function () {
       assert.isNull(err);
       assert.equals(
         messages[0],
-        "v - overrides.b@1 - added ^2.0.0, fixes GHSA-1111-aaaa-bbbb, GHSA-2222-aaaa-bbbb, 3333, and 2 more",
+        "v - overrides.b@1 - added 2.1.0, fixes GHSA-1111-aaaa-bbbb, GHSA-2222-aaaa-bbbb, 3333, and 2 more",
       );
       done();
     });
@@ -4116,7 +4116,7 @@ describe("pkjutil - syncOverrides", function () {
     lock.packages["node_modules/v"].version = "2.1.0";
     const pkg = {
       name: "x",
-      overrides: { "b@1": { v: "^2.0.0" } },
+      overrides: { "b@1": { v: "2.1.0" } },
       pkjutil: { managedOverrides: { "b@1": ["v"] } },
     };
     const stubs = setup(pkg, lock, { v: METADATA.v }, { v: ADVISORIES.v });
@@ -4128,6 +4128,29 @@ describe("pkjutil - syncOverrides", function () {
     });
   });
 
+  it("should pin a managed override range that still fixes the advisories", function (done) {
+    const lock = _.cloneDeep(LOCK);
+    lock.packages["node_modules/v"].version = "2.1.0";
+    const stubs = setup(
+      {
+        name: "x",
+        overrides: { "b@1": { v: "^2.0.0" } },
+        pkjutil: { managedOverrides: { "b@1": ["v"] } },
+      },
+      lock,
+      { v: METADATA.v },
+      { v: ADVISORIES.v },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, [
+        "v - overrides.b@1 - pinned ^2.0.0 to 2.1.0, an override range breaks npm ci on npm 10 once a newer version within it is published",
+        "Run npm install to update package-lock.json with the overrides",
+      ]);
+      assert.equals(stubs.written[0].overrides, { "b@1": { v: "2.1.0" } });
+      done();
+    });
+  });
   it("should update a managed override that no longer fixes the advisories", function (done) {
     const stubs = setup(
       {
@@ -4143,9 +4166,9 @@ describe("pkjutil - syncOverrides", function () {
       assert.isNull(err);
       assert.equals(
         messages[0],
-        "v - overrides.b@1 - updated to ^3.1.0, fixes GHSA-1111-aaaa-bbbb",
+        "v - overrides.b@1 - updated to 3.1.0, fixes GHSA-1111-aaaa-bbbb",
       );
-      assert.equals(stubs.written[0].overrides, { "b@1": { v: "^3.1.0" } });
+      assert.equals(stubs.written[0].overrides, { "b@1": { v: "3.1.0" } });
       done();
     });
   });
@@ -4235,11 +4258,11 @@ describe("pkjutil - syncOverrides", function () {
     new PkjUtil().syncOverrides({}, function (err, messages) {
       assert.isNull(err);
       assert.equals(messages, [
-        "c - overrides.b@1 - added ^2.0.0, fixes GHSA-4444-aaaa-bbbb",
+        "c - overrides.b@1 - added 2.0.0, fixes GHSA-4444-aaaa-bbbb",
         "v - overrides.c@1 - removed, c@1 is replaced by another override",
         "Run npm install to update package-lock.json with the overrides",
       ]);
-      assert.equals(stubs.written[0].overrides, { "b@1": { c: "^2.0.0" } });
+      assert.equals(stubs.written[0].overrides, { "b@1": { c: "2.0.0" } });
       done();
     });
   });
