@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+- Fix sync-overrides writing override ranges that make npm ci fail on npm 10 (Node.js 22) once a newer version within the range is published, by pinning overrides to exact versions, including managed override ranges written by earlier versions
+
 ## 3.4.0 - 2026-12-23
 ### Added
 - Add sync-overrides command to add overrides for vulnerable sub-dependencies that a package-lock.json update can't fix, and remove them once they are no longer needed
