@@ -133,35 +133,35 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should use the file from global option when file option is specified[0m
 
 [0m  pkjutil - setField[0m
-  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[31m (89ms)[0m
+  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[31m (119ms)[0m
 
 [0m  pkjutil - applyTemplate[0m
-  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (99ms)[0m
+  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (141ms)[0m
 
 [0m  pkjutil - validate[0m
-  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[31m (83ms)[0m
+  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[31m (115ms)[0m
 
 [0m  pkjutil - sortDependencies[0m
-  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (182ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (230ms)[0m
 
 [0m  pkjutil - sortFields[0m
-  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (161ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (217ms)[0m
 
 [0m  pkjutil - normalise[0m
-  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (168ms)[0m
+  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (222ms)[0m
 
 [0m  pkjutil - setRangeStyle[0m
-  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (175ms)[0m
+  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (232ms)[0m
 
 [0m  pkjutil - diff[0m
-  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[31m (96ms)[0m
-  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (118ms)[0m
+  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[31m (120ms)[0m
+  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (145ms)[0m
 
 [0m  pkjutil - upgradeVersion[0m
-  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[31m (76ms)[0m
+  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[31m (101ms)[0m
 
 [0m  pkjutil - syncOverrides[0m
-  [32m  [32m✔[39m[0m[90m should only write overrides that fix every advisory without downgrading, and change nothing when run again[0m[31m (290ms)[0m
+  [32m  [32m✔[39m[0m[90m should only write overrides that fix every advisory without downgrading, and change nothing when run again[0m[31m (383ms)[0m
 
 [0m  pkjutil - listDependencies[0m
   [32m  [32m✔[39m[0m[90m should pass dependency module names when type is dependencies[0m
@@ -433,6 +433,7 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should remove a managed override when no package declares the dependency anymore[0m
   [32m  [32m✔[39m[0m[90m should keep a managed override that still fixes the advisories[0m
   [32m  [32m✔[39m[0m[90m should pin a managed override range that still fixes the advisories[0m
+  [32m  [32m✔[39m[0m[90m should keep a managed override pinned to a deprecated version that still fixes the advisories[0m
   [32m  [32m✔[39m[0m[90m should update a managed override that no longer fixes the advisories[0m
   [32m  [32m✔[39m[0m[90m should stop tracking a managed override removed by hand[0m
   [32m  [32m✔[39m[0m[90m should skip a dependency that is overridden by hand[0m
@@ -455,13 +456,13 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should send the JSON body with a POST request[0m
 
 
-[92m [0m[32m 292 passing[0m[90m (2s)[0m
+[92m [0m[32m 293 passing[0m[90m (2s)[0m
 
 SUCCESS | exit code 0
-------------|---------|----------|---------|---------|-------------------
-File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
-------------|---------|----------|---------|---------|-------------------
-All files   |   99.97 |    98.94 |     100 |   99.97 |                   
- cli.js     |     100 |      100 |     100 |     100 |                   
- pkjutil.js |   99.97 |    98.72 |     100 |   99.97 | 551               
-------------|---------|----------|---------|---------|-------------------
+------------|---------|----------|---------|---------|-------------------------------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                         
+------------|---------|----------|---------|---------|-------------------------------------------
+All files   |     100 |    99.03 |     100 |     100 |                                           
+ cli.js     |     100 |      100 |     100 |     100 |                                           
+ pkjutil.js |     100 |    98.83 |     100 |     100 | 147,163,322,378,395,494,614,623,2362,2373 
+------------|---------|----------|---------|---------|-------------------------------------------
