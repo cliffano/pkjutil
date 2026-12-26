@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 3.4.1 - 2026-12-26
 ### Fixed
 - Fix sync-overrides by pinning overrides to exact versions
 
