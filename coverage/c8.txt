@@ -133,35 +133,35 @@ test | /home/runner/work/pkjutil/pkjutil/node_modules/mocha/bin/mocha.js --color
   [32m  [32m✔[39m[0m[90m should use the file from global option when file option is specified[0m
 
 [0m  pkjutil - setField[0m
-  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[33m (74ms)[0m
+  [32m  [32m✔[39m[0m[90m should set the field or pass an error without polluting prototypes when path and value are any string[0m[31m (88ms)[0m
 
 [0m  pkjutil - applyTemplate[0m
-  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (84ms)[0m
+  [32m  [32m✔[39m[0m[90m should merge the template or pass an error without polluting prototypes when template is any JSON object[0m[31m (103ms)[0m
 
 [0m  pkjutil - validate[0m
-  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[33m (67ms)[0m
+  [32m  [32m✔[39m[0m[90m should list problems or pass an error when package.json is any JSON or text[0m[31m (84ms)[0m
 
 [0m  pkjutil - sortDependencies[0m
-  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (150ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every dependency, sort them by name, and change nothing when sorted again[0m[31m (177ms)[0m
 
 [0m  pkjutil - sortFields[0m
-  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (128ms)[0m
+  [32m  [32m✔[39m[0m[90m should keep every field and change nothing when sorted again[0m[31m (155ms)[0m
 
 [0m  pkjutil - normalise[0m
-  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (133ms)[0m
+  [32m  [32m✔[39m[0m[90m should have nothing to normalise when normalised again[0m[31m (163ms)[0m
 
 [0m  pkjutil - setRangeStyle[0m
-  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (141ms)[0m
+  [32m  [32m✔[39m[0m[90m should change nothing when the same range style is set again[0m[31m (173ms)[0m
 
 [0m  pkjutil - diff[0m
-  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[31m (76ms)[0m
-  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (82ms)[0m
+  [32m  [32m✔[39m[0m[90m should list no changes when a file is compared with itself[0m[31m (90ms)[0m
+  [32m  [32m✔[39m[0m[90m should list the changes that turn one file into the other[0m[31m (100ms)[0m
 
 [0m  pkjutil - upgradeVersion[0m
-  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[33m (62ms)[0m
+  [32m  [32m✔[39m[0m[90m should upgrade to a greater version, or pass an error, when version is any string[0m[31m (92ms)[0m
 
 [0m  pkjutil - syncOverrides[0m
-  [32m  [32m✔[39m[0m[90m should only write overrides that fix every advisory without downgrading, and change nothing when run again[0m[31m (263ms)[0m
+  [32m  [32m✔[39m[0m[90m should only write overrides that fix every advisory without downgrading, and change nothing when run again[0m[31m (276ms)[0m
 
 [0m  pkjutil - listDependencies[0m
   [32m  [32m✔[39m[0m[90m should pass dependency module names when type is dependencies[0m
