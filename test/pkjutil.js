@@ -4151,6 +4151,29 @@ describe("pkjutil - syncOverrides", function () {
       done();
     });
   });
+
+  it("should keep a managed override pinned to a deprecated version that still fixes the advisories", function (done) {
+    const lock = _.cloneDeep(LOCK);
+    lock.packages["node_modules/v"].version = "2.0.0";
+    const pkg = {
+      name: "x",
+      overrides: { "b@1": { v: "2.0.0" } },
+      pkjutil: { managedOverrides: { "b@1": ["v"] } },
+    };
+    const stubs = setup(
+      pkg,
+      lock,
+      { v: versions(["1.0.0", "2.0.0", "2.1.0"], ["2.0.0"]) },
+      { v: ADVISORIES.v },
+    );
+    new PkjUtil().syncOverrides({}, function (err, messages) {
+      assert.isNull(err);
+      assert.equals(messages, []);
+      assert.equals(stubs.written[0], pkg);
+      done();
+    });
+  });
+
   it("should update a managed override that no longer fixes the advisories", function (done) {
     const stubs = setup(
       {
