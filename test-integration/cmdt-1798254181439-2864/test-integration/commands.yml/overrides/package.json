@@ -1,0 +1,19 @@
+{
+  "name": "overrides-fixture",
+  "version": "1.0.0",
+  "dependencies": {
+    "somedep": "^1.0.0"
+  },
+  "overrides": {
+    "otherdep@1": {
+      "minimatch": "3.1.5"
+    }
+  },
+  "pkjutil": {
+    "managedOverrides": {
+      "otherdep@1": [
+        "minimatch"
+      ]
+    }
+  }
+}
