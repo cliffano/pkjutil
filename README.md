@@ -153,6 +153,12 @@ Each run also removes the overrides that are no longer needed, once the declared
 
 A vulnerable sub-dependency whose declared range already has a fixed version is reported but not overridden, since re-resolving it in package-lock.json is enough. `npm audit fix` and `npm update` may keep a locked version that still satisfies its range, in which case remove its entry from package-lock.json and run `npm install` again.
 
+npm install keeps a version locked in package-lock.json before an override was added, so an override can be in package.json without being applied. When package-lock.json has a version that a kept override does not apply to, it's reported along with the package-lock.json entries to remove before running `npm install` again:
+
+```text
+minimatch - overrides.test-exclude@8 - not applied, package-lock.json has 10.2.6 which is vulnerable (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4), remove node_modules/test-exclude/node_modules/minimatch from package-lock.json and run npm install
+```
+
 Use another registry with `--registry`:
 
 ```bash
