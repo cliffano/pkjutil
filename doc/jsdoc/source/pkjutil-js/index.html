@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-scrollbar="styled"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="generator" content="clean-jsdoc-theme 5.5.1" /><title>pkjutil.js</title><script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t==='dark'){d.dataset.theme='dark'}else{d.dataset.theme='light'}var fs=localStorage.getItem('clean-font-size');if(fs==='sm'){d.style.fontSize='15px'}else if(fs==='lg'){d.style.fontSize='18px'}var ls=localStorage.getItem('clean-line-spacing');if(ls==='compact'){d.style.setProperty('--clean-line-height','1.4')}else if(ls==='relaxed'){d.style.setProperty('--clean-line-height','1.8')}}catch(_){}}());</script><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" /><link rel="stylesheet" href="/pkjutil/doc/jsdoc/_assets/styles.my70uv1w-25a11474.css" /></head><body><div class="flex min-h-screen flex-col bg-background text-(--clean-fg)"><header class="sticky top-0 z-30 border-b border-(--clean-border) bg-background"><div class="mx-auto flex h-16 w-full min-w-0 max-w-screen-2xl items-center gap-4 px-4"><a href="/pkjutil/doc/jsdoc" class="flex min-w-0 items-center pl-3 no-underline"><span class="truncate text-lg font-heading font-bold text-(--clean-fg)">Documentation</span></a><div class="ml-auto flex shrink-0 items-center gap-1"><div class="flex items-center gap-1"><div data-island="cmdk" data-island-id="i1"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Search" title="Search (Ctrl K)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button></div></div><div class="hidden items-center gap-1 md:flex"><div data-island="theme-toggle" data-island-id="i2"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-label="Switch to dark theme" title="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div><div data-island="settings" data-island-id="i3"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div><div class="md:hidden"><div data-island="mobile-nav" data-island-id="i4"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open navigation" title="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-right" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg></button></div></div></div></div></header><div class="mx-auto grid w-full max-w-screen-2xl flex-1 grid-cols-1 gap-6 px-4 py-6 md:grid-cols-[16rem_minmax(0,1fr)]"><aside class="hidden md:block"><div class="sticky overflow-y-auto [scrollbar-gutter:stable] pr-2 top-20 max-h-[calc(100vh-6rem)]"><div data-island="sidebar" data-island-id="i5"><nav aria-label="Documentation navigation" class="text-(--clean-fg)"><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Home</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Classes</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/pkjutil/pkjutil" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">PkjUtil</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Modules</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/cli" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">cli</span></a></li><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/pkjutil" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">pkjutil</span></a></li></ul></div><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/source" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Source Files</span></a></li></ul></div></nav></div></div></aside><main class="min-w-0 px-4 md:px-8 lg:px-12"><div data-island="code-viewer" data-island-id="i0"><div class="my-4 overflow-hidden rounded-lg border border-(--clean-border) bg-(--clean-bg)"><div class="flex items-center justify-between border-b border-(--clean-border) bg-(--clean-bg-muted) px-3 py-2 text-sm"><span class="font-mono text-(--clean-fg)">pkjutil.js</span><span class="text-xs text-(--clean-fg-muted)">javascript</span></div><div class="h-[calc(100vh-13rem)] min-h-[24rem]"><pre class="m-0 h-full overflow-auto whitespace-pre p-4 text-sm leading-relaxed text-(--clean-fg)"><code class="language-javascript">/**
+<!doctype html><html lang="en" data-scrollbar="styled"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="generator" content="clean-jsdoc-theme 5.5.1" /><title>pkjutil.js</title><script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t==='dark'){d.dataset.theme='dark'}else{d.dataset.theme='light'}var fs=localStorage.getItem('clean-font-size');if(fs==='sm'){d.style.fontSize='15px'}else if(fs==='lg'){d.style.fontSize='18px'}var ls=localStorage.getItem('clean-line-spacing');if(ls==='compact'){d.style.setProperty('--clean-line-height','1.4')}else if(ls==='relaxed'){d.style.setProperty('--clean-line-height','1.8')}}catch(_){}}());</script><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" /><link rel="stylesheet" href="/pkjutil/doc/jsdoc/_assets/styles.my7e6m65-15e3719d.css" /></head><body><div class="flex min-h-screen flex-col bg-background text-(--clean-fg)"><header class="sticky top-0 z-30 border-b border-(--clean-border) bg-background"><div class="mx-auto flex h-16 w-full min-w-0 max-w-screen-2xl items-center gap-4 px-4"><a href="/pkjutil/doc/jsdoc" class="flex min-w-0 items-center pl-3 no-underline"><span class="truncate text-lg font-heading font-bold text-(--clean-fg)">Documentation</span></a><div class="ml-auto flex shrink-0 items-center gap-1"><div class="flex items-center gap-1"><div data-island="cmdk" data-island-id="i1"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Search" title="Search (Ctrl K)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button></div></div><div class="hidden items-center gap-1 md:flex"><div data-island="theme-toggle" data-island-id="i2"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-label="Switch to dark theme" title="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div><div data-island="settings" data-island-id="i3"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div><div class="md:hidden"><div data-island="mobile-nav" data-island-id="i4"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open navigation" title="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-right" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg></button></div></div></div></div></header><div class="mx-auto grid w-full max-w-screen-2xl flex-1 grid-cols-1 gap-6 px-4 py-6 md:grid-cols-[16rem_minmax(0,1fr)]"><aside class="hidden md:block"><div class="sticky overflow-y-auto [scrollbar-gutter:stable] pr-2 top-20 max-h-[calc(100vh-6rem)]"><div data-island="sidebar" data-island-id="i5"><nav aria-label="Documentation navigation" class="text-(--clean-fg)"><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Home</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Classes</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/pkjutil/pkjutil" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">PkjUtil</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Modules</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/cli" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">cli</span></a></li><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/pkjutil" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">pkjutil</span></a></li></ul></div><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/source" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Source Files</span></a></li></ul></div></nav></div></div></aside><main class="min-w-0 px-4 md:px-8 lg:px-12"><div data-island="code-viewer" data-island-id="i0"><div class="my-4 overflow-hidden rounded-lg border border-(--clean-border) bg-(--clean-bg)"><div class="flex items-center justify-between border-b border-(--clean-border) bg-(--clean-bg-muted) px-3 py-2 text-sm"><span class="font-mono text-(--clean-fg)">pkjutil.js</span><span class="text-xs text-(--clean-fg-muted)">javascript</span></div><div class="h-[calc(100vh-13rem)] min-h-[24rem]"><pre class="m-0 h-full overflow-auto whitespace-pre p-4 text-sm leading-relaxed text-(--clean-fg)"><code class="language-javascript">/**
  * @module pkjutil
  */
 &quot;use strict&quot;;
@@ -323,6 +323,139 @@ function _unmanagedTargets(overrides, managed) {
   return targets;
 }
 
+// checks of the fields that are required unless the package is private,
+// each returns a problem message, or null when the field is valid
+const REQUIRED_FIELD_CHECKS = {
+  name: _nameProblem,
+  version: function (version) {
+    return semver.valid(version)
+      ? null
+      : util.format(&quot;version %s is not a valid semver version&quot;, version);
+  },
+  license: _licenseFieldProblem,
+};
+
+/**
+ * Check the name, version, and license fields, which are required unless
+ * the package is private, and checked whenever they are set.
+ *
+ * @private
+ * @param {Object} pkg - package.json content
+ * @return {Array} problem messages
+ */
+function _requiredFieldProblems(pkg) {
+  const required = pkg.private !== true;
+  return _.compact(
+    _.map(REQUIRED_FIELD_CHECKS, function (check, field) {
+      return pkg[field] !== undefined || required ? check(pkg[field]) : null;
+    }),
+  );
+}
+
+/**
+ * Check that engines.node is a valid semver range when it is set.
+ *
+ * @private
+ * @param {Object} pkg - package.json content
+ * @return {Array} problem messages
+ */
+function _enginesProblems(pkg) {
+  const node = pkg.engines ? pkg.engines.node : undefined;
+  if (node === undefined || semver.validRange(node)) {
+    return [];
+  }
+  return [util.format(&quot;engines.node %s is not a valid semver range&quot;, node)];
+}
+
+/**
+ * Check that each dependencies field maps names to string versions.
+ *
+ * @private
+ * @param {Object} pkg - package.json content
+ * @return {Array} problem messages
+ */
+function _dependencyTypeProblems(pkg) {
+  const problems = [];
+  DEPENDENCY_TYPES.concat([&quot;optionalDependencies&quot;]).forEach(function (type) {
+    if (pkg[type] === undefined) {
+      return;
+    }
+    if (!_.isPlainObject(pkg[type])) {
+      problems.push(util.format(&quot;%s must be an object&quot;, type));
+      return;
+    }
+    _.each(pkg[type], function (version, name) {
+      if (typeof version !== &quot;string&quot;) {
+        problems.push(
+          util.format(&quot;%s.%s version must be a string&quot;, type, name),
+        );
+      }
+    });
+  });
+  return problems;
+}
+
+/**
+ * Check that the files referred to in main, bin, and exports exist.
+ *
+ * @private
+ * @param {Object} pkg - package.json content
+ * @param {String} dir - package.json directory
+ * @return {Array} problem messages
+ */
+function _missingFileProblems(pkg, dir) {
+  return _referencedFiles(pkg)
+    .filter(function (ref) {
+      return !fs.existsSync(p.join(dir, ref[1]));
+    })
+    .map(function (ref) {
+      return util.format(&quot;%s file %s does not exist&quot;, ref[0], ref[1]);
+    });
+}
+
+/**
+ * Get the versions that npm resolves declared ranges to, deprecated
+ * versions only when nothing else satisfies a range.
+ *
+ * @private
+ * @param {Array} edges - edges with the declared range
+ * @param {Object} versions - candidates (versions that are not deprecated)
+ *   and versions (all published versions)
+ * @return {Array} the resolved versions, newest first
+ */
+function _resolvedVersions(edges, versions) {
+  return _.uniq(
+    edges
+      .map(function (edge) {
+        return semver.validRange(edge.range)
+          ? semver.maxSatisfying(versions.candidates, edge.range) ||
+              semver.maxSatisfying(versions.versions, edge.range)
+          : null;
+      })
+      .filter(Boolean),
+  ).sort(semver.rcompare);
+}
+
+/**
+ * Get the version that an override value resolves to.
+ *
+ * @private
+ * @param {*} value - override value
+ * @param {Object} versions - candidates (versions that are not deprecated)
+ *   and versions (all published versions)
+ * @return {String} the resolved version, null when the value is not a
+ *   version range or nothing satisfies it
+ */
+function _overrideVersion(value, versions) {
+  if (typeof value !== &quot;string&quot; || !semver.validRange(value)) {
+    return null;
+  }
+  return (
+    semver.maxSatisfying(versions.candidates, value) ||
+    semver.maxSatisfying(versions.versions, value)
+  );
+}
+
 /**
  * Add, update, and remove the overrides managed by sync-overrides.
  *
@@ -458,182 +591,197 @@ function _applyOverrides(pkg, graph, versionsByName, advisoriesByName) {
     });
   });
 
-  // plan each group, kind is set (add or update), keep, remove, or note
-  const plans = {};
-  Object.keys(groups).forEach(function (id) {
-    const group = groups[id];
-    const key = group.key;
-    const name = group.name;
-    const label = util.format(&quot;%s - overrides.%s&quot;, name, key);
-    // a note isn't about an override, it names the declaring package
-    const noteLabel = util.format(&quot;%s - %s&quot;, name, key);
-    const versions = versionsByName[name];
-    const advisories = advisoriesByName[name] || [];
-    const managedHere = isManaged(key, name);
-    function plan(kind, message, value) {
-      plans[id] = { kind: kind, message: message, value: value };
-    }
-    // npm install keeps a locked version that predates an override, so a
-    // kept override is reported when package-lock.json doesn't follow it
-    function staleMessage(value) {
-      const stale = _.uniqBy(
-        group.edges.filter(function (edge) {
-          return (
-            semver.valid(edge.version) &amp;&amp; !semver.satisfies(edge.version, value)
-          );
-        }),
-        &quot;loc&quot;,
-      );
-      if (stale.length === 0) {
-        return null;
-      }
-      const found = _.uniqBy(
-        _.flatMap(stale, function (edge) {
-          return affecting(name, edge.version);
-        }),
-        &quot;id&quot;,
-      );
-      return util.format(
-        &quot;%s - not applied, package-lock.json has %s%s, remove %s from package-lock.json and run npm install&quot;,
-        label,
-        _.uniq(_.map(stale, &quot;version&quot;)).sort(semver.compare).join(&quot;, &quot;),
-        found.length > 0
-          ? util.format(&quot; which is vulnerable (%s)&quot;, _advisoryIds(found))
-          : &quot;&quot;,
-        _.map(stale, &quot;loc&quot;).sort().join(&quot;, &quot;),
-      );
-    }
-
-    const installed = _.uniqBy(
-      _.flatMap(group.edges, function (edge) {
-        return affecting(name, edge.version);
-      }),
-      &quot;id&quot;,
-    );
-    if (installed.length === 0 &amp;&amp; !managedHere) {
-      return;
-    }
-
-    // the versions that npm resolves the declared ranges to without an
-    // override, deprecated versions only when nothing else satisfies
-    const resolved = _.uniq(
-      group.edges
-        .map(function (edge) {
-          return semver.validRange(edge.range)
-            ? semver.maxSatisfying(versions.candidates, edge.range) ||
-                semver.maxSatisfying(versions.versions, edge.range)
-            : null;
-        })
-        .filter(Boolean),
-    ).sort(semver.rcompare);
-    const stillAffecting = _.uniqBy(
-      _.flatMap(resolved, function (version) {
+  function affectingAll(name, versions) {
+    return _.uniqBy(
+      _.flatMap(versions, function (version) {
         return affecting(name, version);
       }),
       &quot;id&quot;,
     );
+  }
 
-    if (stillAffecting.length === 0) {
-      if (managedHere) {
-        plan(
-          &quot;remove&quot;,
-          util.format(
-            &quot;%s - removed, the declared ranges resolve to fixed versions&quot;,
-            label,
-          ),
+  // npm install keeps a locked version that predates an override, so a
+  // kept override is reported when package-lock.json doesn't follow it
+  function staleMessage(ctx, value) {
+    const stale = _.uniqBy(
+      ctx.group.edges.filter(function (edge) {
+        return (
+          semver.valid(edge.version) &amp;&amp; !semver.satisfies(edge.version, value)
         );
-      } else {
-        plan(
-          &quot;note&quot;,
-          util.format(
-            &quot;%s - vulnerable (%s), no override needed since the declared ranges have a fixed version, re-resolve %s in package-lock.json&quot;,
-            noteLabel,
-            _advisoryIds(installed),
-            name,
-          ),
-        );
-      }
-      return;
+      }),
+      &quot;loc&quot;,
+    );
+    if (stale.length === 0) {
+      return null;
     }
+    const found = affectingAll(ctx.name, _.map(stale, &quot;version&quot;));
+    return util.format(
+      &quot;%s - not applied, package-lock.json has %s%s, remove %s from package-lock.json and run npm install&quot;,
+      ctx.label,
+      _.uniq(_.map(stale, &quot;version&quot;)).sort(semver.compare).join(&quot;, &quot;),
+      found.length > 0
+        ? util.format(&quot; which is vulnerable (%s)&quot;, _advisoryIds(found))
+        : &quot;&quot;,
+      _.map(stale, &quot;loc&quot;).sort().join(&quot;, &quot;),
+    );
+  }
 
-    if (!managedHere &amp;&amp; unmanaged[name]) {
-      plan(
-        &quot;note&quot;,
-        util.format(&quot;%s - skipped, %s is overridden by hand&quot;, noteLabel, name),
-      );
-      return;
+  // when the declared ranges already resolve to fixed versions, a managed
+  // override is removed, otherwise the lock file only needs re-resolving
+  function planResolvedFixed(ctx) {
+    if (ctx.stillAffecting.length > 0) {
+      return null;
     }
-    if (_.has(overrides, key) &amp;&amp; !_.isPlainObject(overrides[key])) {
-      plan(
-        &quot;note&quot;,
-        util.format(
+    if (ctx.managedHere) {
+      return {
+        kind: &quot;remove&quot;,
+        message: util.format(
+          &quot;%s - removed, the declared ranges resolve to fixed versions&quot;,
+          ctx.label,
+        ),
+      };
+    }
+    return {
+      kind: &quot;note&quot;,
+      message: util.format(
+        &quot;%s - vulnerable (%s), no override needed since the declared ranges have a fixed version, re-resolve %s in package-lock.json&quot;,
+        ctx.noteLabel,
+        _advisoryIds(ctx.installed),
+        ctx.name,
+      ),
+    };
+  }
+
+  // an override written by hand, or an overrides key that isn't an object,
+  // is left alone
+  function planSkipped(ctx) {
+    if (!ctx.managedHere &amp;&amp; unmanaged[ctx.name]) {
+      return {
+        kind: &quot;note&quot;,
+        message: util.format(
+          &quot;%s - skipped, %s is overridden by hand&quot;,
+          ctx.noteLabel,
+          ctx.name,
+        ),
+      };
+    }
+    if (_.has(overrides, ctx.key) &amp;&amp; !_.isPlainObject(overrides[ctx.key])) {
+      return {
+        kind: &quot;note&quot;,
+        message: util.format(
           &quot;%s - skipped, overrides.%s is not an object&quot;,
-          noteLabel,
-          key,
+          ctx.noteLabel,
+          ctx.key,
         ),
-      );
-      return;
+      };
     }
+    return null;
+  }
 
-    const current = managedHere ? overrides[key][name] : null;
-    const currentVersion =
-      typeof current === &quot;string&quot; &amp;&amp; semver.validRange(current)
-        ? semver.maxSatisfying(versions.candidates, current) ||
-          semver.maxSatisfying(versions.versions, current)
-        : null;
+  // a managed override that already resolves to a fixed version at or
+  // above the resolved one is kept, or pinned when it is a range
+  function planCurrent(ctx) {
+    const currentVersion = _overrideVersion(ctx.current, ctx.versions);
     if (
-      currentVersion &amp;&amp;
-      affecting(name, currentVersion).length === 0 &amp;&amp;
-      semver.gte(currentVersion, resolved[0])
+      !currentVersion ||
+      affecting(ctx.name, currentVersion).length > 0 ||
+      !semver.gte(currentVersion, ctx.resolved[0])
     ) {
-      if (semver.valid(current)) {
-        plan(&quot;keep&quot;, staleMessage(current), current);
-      } else {
-        // a range written by an earlier version of sync-overrides, npm 10 ci
-        // fails once a newer version within it is published
-        plan(
-          &quot;set&quot;,
-          util.format(
-            &quot;%s - pinned %s to %s, an override range breaks npm ci on npm 10 once a newer version within it is published&quot;,
-            label,
-            current,
-            currentVersion,
-          ),
-          currentVersion,
-        );
-      }
-      return;
+      return null;
     }
+    if (semver.valid(ctx.current)) {
+      return {
+        kind: &quot;keep&quot;,
+        message: staleMessage(ctx, ctx.current),
+        value: ctx.current,
+      };
+    }
+    // a range written by an earlier version of sync-overrides, npm 10 ci
+    // fails once a newer version within it is published
+    return {
+      kind: &quot;set&quot;,
+      message: util.format(
+        &quot;%s - pinned %s to %s, an override range breaks npm ci on npm 10 once a newer version within it is published&quot;,
+        ctx.label,
+        ctx.current,
+        currentVersion,
+      ),
+      value: currentVersion,
+    };
+  }
 
-    const fixed = _fixedVersion(versions.candidates, advisories, resolved[0]);
+  // stillAffecting isn't empty here, so the name has advisories
+  function planFix(ctx) {
+    const fixed = _fixedVersion(
+      ctx.versions.candidates,
+      advisoriesByName[ctx.name],
+      ctx.resolved[0],
+    );
     if (!fixed) {
-      plan(
-        &quot;note&quot;,
-        util.format(
+      return {
+        kind: &quot;note&quot;,
+        message: util.format(
           &quot;%s - vulnerable (%s), no fixed version at or above %s&quot;,
-          noteLabel,
-          _advisoryIds(stillAffecting),
-          resolved[0],
+          ctx.noteLabel,
+          _advisoryIds(ctx.stillAffecting),
+          ctx.resolved[0],
         ),
-      );
-      return;
+      };
     }
     // an exact version, since npm 10 ci re-resolves an override range and
     // fails once a newer version within it is published, pinned to the
     // latest version in the caret range of the fixed version, i.e. what npm
     // would install for that range, which _fixedVersion checks is fixed
-    const pinned = semver.maxSatisfying(versions.candidates, &quot;^&quot; + fixed);
-    plan(
-      &quot;set&quot;,
-      util.format(
+    const pinned = semver.maxSatisfying(ctx.versions.candidates, &quot;^&quot; + fixed);
+    return {
+      kind: &quot;set&quot;,
+      message: util.format(
         &quot;%s - %s %s, fixes %s&quot;,
-        label,
-        current ? &quot;updated to&quot; : &quot;added&quot;,
+        ctx.label,
+        ctx.current ? &quot;updated to&quot; : &quot;added&quot;,
         pinned,
-        _advisoryIds(stillAffecting),
+        _advisoryIds(ctx.stillAffecting),
       ),
-      pinned,
+      value: pinned,
+    };
+  }
+
+  // plan a group, null when it needs no change nor any message
+  function planGroup(group) {
+    const ctx = {
+      group: group,
+      key: group.key,
+      name: group.name,
+      label: util.format(&quot;%s - overrides.%s&quot;, group.name, group.key),
+      // a note isn't about an override, it names the declaring package
+      noteLabel: util.format(&quot;%s - %s&quot;, group.name, group.key),
+      versions: versionsByName[group.name],
+      managedHere: isManaged(group.key, group.name),
+      installed: affectingAll(group.name, _.map(group.edges, &quot;version&quot;)),
+    };
+    if (ctx.installed.length === 0 &amp;&amp; !ctx.managedHere) {
+      return null;
+    }
+    ctx.current = ctx.managedHere ? overrides[ctx.key][ctx.name] : null;
+    // the versions that npm resolves the declared ranges to without an
+    // override
+    ctx.resolved = _resolvedVersions(group.edges, ctx.versions);
+    ctx.stillAffecting = affectingAll(group.name, ctx.resolved);
+    return (
+      planResolvedFixed(ctx) ||
+      planSkipped(ctx) ||
+      planCurrent(ctx) ||
+      planFix(ctx)
     );
+  }
+
+  // plan each group, kind is set (add or update), keep, remove, or note
+  const plans = {};
+  Object.keys(groups).forEach(function (id) {
+    const planned = planGroup(groups[id]);
+    if (planned) {
+      plans[id] = planned;
+    }
   });
 
   // a package location is replaced when the overrides of all its dependents
@@ -1370,69 +1518,14 @@ class PkjUtil {
         cb(err);
         return;
       }
-      const problems = [];
-      const required = pkg.private !== true;
-
-      if (pkg.name !== undefined || required) {
-        const problem = _nameProblem(pkg.name);
-        if (problem) {
-          problems.push(problem);
-        }
-      }
-      if (pkg.version !== undefined || required) {
-        if (!semver.valid(pkg.version)) {
-          problems.push(
-            util.format(
-              &quot;version %s is not a valid semver version&quot;,
-              pkg.version,
-            ),
-          );
-        }
-      }
-      if (pkg.license !== undefined || required) {
-        const problem = _licenseFieldProblem(pkg.license);
-        if (problem) {
-          problems.push(problem);
-        }
-      }
-      if (
-        pkg.engines &amp;&amp;
-        pkg.engines.node !== undefined &amp;&amp;
-        !semver.validRange(pkg.engines.node)
-      ) {
-        problems.push(
-          util.format(
-            &quot;engines.node %s is not a valid semver range&quot;,
-            pkg.engines.node,
-          ),
-        );
-      }
-      DEPENDENCY_TYPES.concat([&quot;optionalDependencies&quot;]).forEach(
-        function (type) {
-          if (pkg[type] === undefined) {
-            return;
-          }
-          if (!_.isPlainObject(pkg[type])) {
-            problems.push(util.format(&quot;%s must be an object&quot;, type));
-            return;
-          }
-          _.each(pkg[type], function (version, name) {
-            if (typeof version !== &quot;string&quot;) {
-              problems.push(
-                util.format(&quot;%s.%s version must be a string&quot;, type, name),
-              );
-            }
-          });
-        },
+      cb(
+        null,
+        _requiredFieldProblems(pkg).concat(
+          _enginesProblems(pkg),
+          _dependencyTypeProblems(pkg),
+          _missingFileProblems(pkg, dir),
+        ),
       );
-      _referencedFiles(pkg).forEach(function (ref) {
-        if (!fs.existsSync(p.join(dir, ref[1]))) {
-          problems.push(
-            util.format(&quot;%s file %s does not exist&quot;, ref[0], ref[1]),
-          );
-        }
-      });
-      cb(null, problems);
     });
   }
 
@@ -3389,4 +3482,4 @@ class PkjUtil {
 }
 
 export { PkjUtil as default };
-</code></pre></div></div></div></main></div><footer class="border-t border-(--clean-border) bg-background py-6 text-sm text-muted-foreground"><div class="mx-auto flex w-full max-w-screen-2xl flex-col items-start justify-between gap-2 px-4 md:flex-row md:items-center"><div class="flex items-center gap-1.5"><span>Documentation</span><span>© 2026</span></div></div></footer></div><script type="application/json" data-island-props>{"i0":{"language":"javascript","filename":"pkjutil.js"},"i1":{"basePath":"/pkjutil/doc/jsdoc","searchIndexUrl":"/pkjutil/doc/jsdoc/_assets/search-index.my70uv1w-25a11474.json"},"i2":{},"i3":{},"i4":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"PkjUtil","slug":"module/pkjutil/pkjutil","group":"Classes","order":0},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"pkjutil","slug":"module/pkjutil","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/pkjutil-js","basePath":"/pkjutil/doc/jsdoc","collapsibleGroups":["Classes","Modules"]},"i5":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"PkjUtil","slug":"module/pkjutil/pkjutil","group":"Classes","order":0},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"pkjutil","slug":"module/pkjutil","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/pkjutil-js","basePath":"/pkjutil/doc/jsdoc","collapsibleGroups":["Classes","Modules"]}}</script><script type="module">(function(){var map={"theme-toggle":"/pkjutil/doc/jsdoc/_islands/theme-toggle-TSWJMPLW.js","settings":"/pkjutil/doc/jsdoc/_islands/settings-36T5K3U2.js","code-viewer":"/pkjutil/doc/jsdoc/_islands/code-viewer-JDKMRZOS.js","embed":"/pkjutil/doc/jsdoc/_islands/embed-FE2IEIA7.js","playground":"/pkjutil/doc/jsdoc/_islands/playground-45464ETZ.js","tabs":"/pkjutil/doc/jsdoc/_islands/tabs-NRSQKCSU.js","sidebar":"/pkjutil/doc/jsdoc/_islands/sidebar-2B3LCYSC.js","mobile-nav":"/pkjutil/doc/jsdoc/_islands/mobile-nav-KT764FZR.js","toc":"/pkjutil/doc/jsdoc/_islands/toc-HD4TA3IG.js","toc-mobile":"/pkjutil/doc/jsdoc/_islands/toc-mobile-BKVU3Z3Z.js","cmdk":"/pkjutil/doc/jsdoc/_islands/cmdk-KJ3H2X27.js","code-tabs":"/pkjutil/doc/jsdoc/_islands/code-tabs-C56QW7VB.js","copy-btn":"/pkjutil/doc/jsdoc/_islands/copy-btn-R3HWD4ZQ.js","copy-page":"/pkjutil/doc/jsdoc/_islands/copy-page-ARRQL5RI.js"};var seen=new Set();document.querySelectorAll('[data-island]').forEach(function(el){seen.add(el.getAttribute('data-island'));});seen.forEach(function(name){var src=map[name];if(src){import(src);}});})();</script><script>(function(){function flash(h){var b=h.querySelector('[data-heading-anchor]');if(!b)return;b.setAttribute('data-copied','');window.setTimeout(function(){b.removeAttribute('data-copied');},3000);}function onClick(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('a'))return;var h=t.closest('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]');if(!h)return;var id=h.id;if(!id)return;var iconOnly=!!t.closest('[data-heading-anchor]');if(!iconOnly){if(location.hash.slice(1)===id){h.scrollIntoView();}else{location.hash=id;}}try{var url=location.origin+location.pathname+location.search+'#'+id;if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){flash(h);}).catch(function(){});}}catch(_){}}document.addEventListener('click',onClick);}());</script><script>(function(){var IDLE=700;var timers=new WeakMap();function onScroll(e){var el=e.target;if(el===document||el===window)el=document.documentElement;if(!el||!el.classList)return;el.classList.add('clean-scrolling');var prev=timers.get(el);if(prev)window.clearTimeout(prev);timers.set(el,window.setTimeout(function(){el.classList.remove('clean-scrolling');},IDLE));}document.addEventListener('scroll',onScroll,true);}());</script></body></html>
+</code></pre></div></div></div></main></div><footer class="border-t border-(--clean-border) bg-background py-6 text-sm text-muted-foreground"><div class="mx-auto flex w-full max-w-screen-2xl flex-col items-start justify-between gap-2 px-4 md:flex-row md:items-center"><div class="flex items-center gap-1.5"><span>Documentation</span><span>© 2026</span></div></div></footer></div><script type="application/json" data-island-props>{"i0":{"language":"javascript","filename":"pkjutil.js"},"i1":{"basePath":"/pkjutil/doc/jsdoc","searchIndexUrl":"/pkjutil/doc/jsdoc/_assets/search-index.my7e6m65-15e3719d.json"},"i2":{},"i3":{},"i4":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"PkjUtil","slug":"module/pkjutil/pkjutil","group":"Classes","order":0},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"pkjutil","slug":"module/pkjutil","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/pkjutil-js","basePath":"/pkjutil/doc/jsdoc","collapsibleGroups":["Classes","Modules"]},"i5":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"PkjUtil","slug":"module/pkjutil/pkjutil","group":"Classes","order":0},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"pkjutil","slug":"module/pkjutil","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/pkjutil-js","basePath":"/pkjutil/doc/jsdoc","collapsibleGroups":["Classes","Modules"]}}</script><script type="module">(function(){var map={"theme-toggle":"/pkjutil/doc/jsdoc/_islands/theme-toggle-TSWJMPLW.js","settings":"/pkjutil/doc/jsdoc/_islands/settings-36T5K3U2.js","code-viewer":"/pkjutil/doc/jsdoc/_islands/code-viewer-JDKMRZOS.js","embed":"/pkjutil/doc/jsdoc/_islands/embed-FE2IEIA7.js","playground":"/pkjutil/doc/jsdoc/_islands/playground-45464ETZ.js","tabs":"/pkjutil/doc/jsdoc/_islands/tabs-NRSQKCSU.js","sidebar":"/pkjutil/doc/jsdoc/_islands/sidebar-2B3LCYSC.js","mobile-nav":"/pkjutil/doc/jsdoc/_islands/mobile-nav-KT764FZR.js","toc":"/pkjutil/doc/jsdoc/_islands/toc-HD4TA3IG.js","toc-mobile":"/pkjutil/doc/jsdoc/_islands/toc-mobile-BKVU3Z3Z.js","cmdk":"/pkjutil/doc/jsdoc/_islands/cmdk-KJ3H2X27.js","code-tabs":"/pkjutil/doc/jsdoc/_islands/code-tabs-C56QW7VB.js","copy-btn":"/pkjutil/doc/jsdoc/_islands/copy-btn-R3HWD4ZQ.js","copy-page":"/pkjutil/doc/jsdoc/_islands/copy-page-ARRQL5RI.js"};var seen=new Set();document.querySelectorAll('[data-island]').forEach(function(el){seen.add(el.getAttribute('data-island'));});seen.forEach(function(name){var src=map[name];if(src){import(src);}});})();</script><script>(function(){function flash(h){var b=h.querySelector('[data-heading-anchor]');if(!b)return;b.setAttribute('data-copied','');window.setTimeout(function(){b.removeAttribute('data-copied');},3000);}function onClick(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('a'))return;var h=t.closest('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]');if(!h)return;var id=h.id;if(!id)return;var iconOnly=!!t.closest('[data-heading-anchor]');if(!iconOnly){if(location.hash.slice(1)===id){h.scrollIntoView();}else{location.hash=id;}}try{var url=location.origin+location.pathname+location.search+'#'+id;if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){flash(h);}).catch(function(){});}}catch(_){}}document.addEventListener('click',onClick);}());</script><script>(function(){var IDLE=700;var timers=new WeakMap();function onScroll(e){var el=e.target;if(el===document||el===window)el=document.documentElement;if(!el||!el.classList)return;el.classList.add('clean-scrolling');var prev=timers.get(el);if(prev)window.clearTimeout(prev);timers.set(el,window.setTimeout(function(){el.classList.remove('clean-scrolling');},IDLE));}document.addEventListener('scroll',onScroll,true);}());</script></body></html>

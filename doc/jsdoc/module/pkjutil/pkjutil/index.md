@@ -7,7 +7,7 @@ description: Utility for reading and modifying a package.json file.
 
 # PkjUtil
 
-<SourceLink href="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1110" label="pkjutil.js:1110" />
+<SourceLink href="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1258" label="pkjutil.js:1258" />
 
 Utility for reading and modifying a package.json file.
 
@@ -29,7 +29,7 @@ Constructor for initialising PkjUtil.
 
 <MemberHeading id="listdependencies" depth="3" name="listDependencies" sig="listDependencies(type?: String, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1128" sourceLabel="pkjutil.js:1128" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1276" sourceLabel="pkjutil.js:1276" />
 
 List dependencies.
 
@@ -40,7 +40,7 @@ List dependencies.
 
 <MemberHeading id="sortdependencies" depth="3" name="sortDependencies" sig="sortDependencies(type?: String, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1154" sourceLabel="pkjutil.js:1154" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1302" sourceLabel="pkjutil.js:1302" />
 
 Sort dependencies in alphabetical order.
 
@@ -51,7 +51,7 @@ Sort dependencies in alphabetical order.
 
 <MemberHeading id="sortfields" depth="3" name="sortFields" sig="sortFields(cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1183" sourceLabel="pkjutil.js:1183" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1331" sourceLabel="pkjutil.js:1331" />
 
 Sort package.json top level fields in a standard order: name, version, private, description, and other metadata first, followed by module entry points, scripts, dependencies, then engines and publish settings. Fields that are not in the standard order keep their relative order, after the known fields.
 
@@ -61,7 +61,7 @@ Sort package.json top level fields in a standard order: name, version, private, 
 
 <MemberHeading id="normalise" depth="3" name="normalise" sig="normalise(opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1216" sourceLabel="pkjutil.js:1216" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1364" sourceLabel="pkjutil.js:1364" />
 
 Normalise package.json: remove empty dependencies fields, expand a repository string, e.g. user/repo or gitlab:user/repo, into the full repository object form, and remove duplicate keywords.
 
@@ -73,7 +73,7 @@ Normalise package.json: remove empty dependencies fields, expand a repository st
 
 <MemberHeading id="checksorted" depth="3" name="checkSorted" sig="checkSorted(type?: String, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1284" sourceLabel="pkjutil.js:1284" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1432" sourceLabel="pkjutil.js:1432" />
 
 Check that dependencies are sorted in alphabetical order, using the same order as sortDependencies, without modifying the package.json file.
 
@@ -84,7 +84,7 @@ Check that dependencies are sorted in alphabetical order, using the same order a
 
 <MemberHeading id="checklicenses" depth="3" name="checkLicenses" sig="checkLicenses(opts: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1329" sourceLabel="pkjutil.js:1329" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1477" sourceLabel="pkjutil.js:1477" />
 
 Check the licenses of the packages installed in the directory of the package.json file, excluding the package itself, against allowed and denied licenses.
 
@@ -97,7 +97,7 @@ Check the licenses of the packages installed in the directory of the package.jso
 
 <MemberHeading id="validate" depth="3" name="validate" sig="validate(cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1366" sourceLabel="pkjutil.js:1366" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1514" sourceLabel="pkjutil.js:1514" />
 
 Validate the package.json file against npm's rules: name, version, and license are required unless the package is private, name must follow npm package naming rules, version must be a valid semver version, engines.node must be a valid semver range, dependencies fields must map names to string versions, and the files referred to in main, bin, and exports fields must exist, relative to the package.json directory.
 
@@ -107,7 +107,7 @@ Validate the package.json file against npm's rules: name, version, and license a
 
 <MemberHeading id="checkengines" depth="3" name="checkEngines" sig="checkEngines(cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1451" sourceLabel="pkjutil.js:1451" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1544" sourceLabel="pkjutil.js:1544" />
 
 Check that the node engine version range of the package.json file is supported by the packages installed in its directory, i.e. each installed package with an engines.node range covers every version in the package's own engines.node range, e.g. a package declaring >= 20 with a dependency requiring >= 22 is a problem. Installed packages with an invalid engines.node range are not checked.
 
@@ -117,7 +117,7 @@ Check that the node engine version range of the package.json file is supported b
 
 <MemberHeading id="checkduplicates" depth="3" name="checkDuplicates" sig="checkDuplicates(cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1519" sourceLabel="pkjutil.js:1519" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1612" sourceLabel="pkjutil.js:1612" />
 
 Check for dependencies declared more than once: in more than one of dependencies, devDependencies, optionalDependencies, and optDependencies, in both peerDependencies and a non-dev dependencies type, or in both peerDependencies and devDependencies where the dev version doesn't satisfy the peer range. Having a peer dependency in devDependencies, to install it during development, is otherwise fine.
 
@@ -127,7 +127,7 @@ Check for dependencies declared more than once: in more than one of dependencies
 
 <MemberHeading id="checkunused" depth="3" name="checkUnused" sig="checkUnused(opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1605" sourceLabel="pkjutil.js:1605" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1698" sourceLabel="pkjutil.js:1698" />
 
 Check for dependencies declared in package.json but not imported by any source file in its directory, using a static scan of import, export from, require(), and import() module specifiers. dependencies and optionalDependencies are checked, and devDependencies too when opts.dev is true, though dev tools that are only run from scripts, e.g. mocha, are then reported as unused. @types packages are not checked since they are never imported.
 
@@ -140,7 +140,7 @@ Check for dependencies declared in package.json but not imported by any source f
 
 <MemberHeading id="checkmissing" depth="3" name="checkMissing" sig="checkMissing(opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1647" sourceLabel="pkjutil.js:1647" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1740" sourceLabel="pkjutil.js:1740" />
 
 Check for packages imported by source files in the package.json directory but not declared in any of its dependencies types, using a static scan of import, export from, require(), and import() module specifiers. Imports of the package's own name are not reported.
 
@@ -152,7 +152,7 @@ Check for packages imported by source files in the package.json directory but no
 
 <MemberHeading id="pindependencies" depth="3" name="pinDependencies" sig="pinDependencies(opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1689" sourceLabel="pkjutil.js:1689" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1782" sourceLabel="pkjutil.js:1782" />
 
 Pin each dependency to the exact version installed in the node_modules directory next to the package.json file, e.g. ^1.2.0 is pinned to 1.4.1 when 1.4.1 is installed. Dependencies that are not installed, whose installed version doesn't satisfy the declared range, or that are not declared with a semver range, e.g. a git URL, are skipped. Exact versions are kept as they are. Peer dependencies are not pinned.
 
@@ -164,7 +164,7 @@ Pin each dependency to the exact version installed in the node_modules directory
 
 <MemberHeading id="unpindependencies" depth="3" name="unpinDependencies" sig="unpinDependencies(opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1736" sourceLabel="pkjutil.js:1736" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1829" sourceLabel="pkjutil.js:1829" />
 
 Unpin each dependency declared with an exact version into a version range, e.g. 1.2.3 is unpinned to ^1.2.3 . Peer dependencies are not unpinned.
 
@@ -177,7 +177,7 @@ Unpin each dependency declared with an exact version into a version range, e.g. 
 
 <MemberHeading id="setrangestyle" depth="3" name="setRangeStyle" sig="setRangeStyle(style: String, opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1766" sourceLabel="pkjutil.js:1766" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1859" sourceLabel="pkjutil.js:1859" />
 
 Set the range style of each dependency declared with a single version, e.g. 1.2.3, ^1.2.3, or \~1.2.3, so that all of them use the same style. Dependencies declared with other ranges, e.g. >= 1.0.0, 1.x, or a git URL, are skipped. Peer dependencies are not changed.
 
@@ -190,7 +190,7 @@ Set the range style of each dependency declared with a single version, e.g. 1.2.
 
 <MemberHeading id="synclockfileversions" depth="3" name="syncLockfileVersions" sig="syncLockfileVersions(opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1816" sourceLabel="pkjutil.js:1816" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1909" sourceLabel="pkjutil.js:1909" />
 
 Sync the version of each dependency declared with a single version, e.g. ^1.2.0, to the version locked in the package-lock.json file next to the package.json file, keeping its range operator, e.g. ^1.2.0 is synced to ^1.4.1 when 1.4.1 is locked. Dependencies declared with other ranges, not in package-lock.json, or whose locked version doesn't satisfy the declared range, are skipped. Peer dependencies are not changed. Supports lockfileVersion 1, 2, and 3.
 
@@ -202,7 +202,7 @@ Sync the version of each dependency declared with a single version, e.g. ^1.2.0,
 
 <MemberHeading id="traversedependencies" depth="3" name="traverseDependencies" sig="traverseDependencies(cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1885" sourceLabel="pkjutil.js:1885" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1978" sourceLabel="pkjutil.js:1978" />
 
 Traverse dependencies and group each package with its dependencies reference, reading the packages installed in the directory of the package.json file.
 
@@ -212,7 +212,7 @@ Traverse dependencies and group each package with its dependencies reference, re
 
 <MemberHeading id="dependencytree" depth="3" name="dependencyTree" sig="dependencyTree(depth: Number, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1940" sourceLabel="pkjutil.js:1940" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2033" sourceLabel="pkjutil.js:2033" />
 
 Read the installed dependencies of package.json as a tree, each dependency is resolved the way Node.js does. A package that is already expanded elsewhere in the tree is marked as deduped and not expanded again, a package that depends on its own ancestor is marked as cycle.
 
@@ -223,7 +223,7 @@ Read the installed dependencies of package.json as a tree, each dependency is re
 
 <MemberHeading id="whydependency" depth="3" name="whyDependency" sig="whyDependency(name: String, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2005" sourceLabel="pkjutil.js:2005" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2098" sourceLabel="pkjutil.js:2098" />
 
 Find why a package is installed, by listing the dependency paths from the root package to each installed copy of the package.
 
@@ -234,7 +234,7 @@ Find why a package is installed, by listing the dependency paths from the root p
 
 <MemberHeading id="installedduplicates" depth="3" name="installedDuplicates" sig="installedDuplicates(cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2087" sourceLabel="pkjutil.js:2087" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2180" sourceLabel="pkjutil.js:2180" />
 
 Find packages installed in more than one version.
 
@@ -244,7 +244,7 @@ Find packages installed in more than one version.
 
 <MemberHeading id="upgradeversion" depth="3" name="upgradeVersion" sig="upgradeVersion(type?: String, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2122" sourceLabel="pkjutil.js:2122" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2215" sourceLabel="pkjutil.js:2215" />
 
 Upgrade version based on type.
 
@@ -255,7 +255,7 @@ Upgrade version based on type.
 
 <MemberHeading id="upgradedependencies" depth="3" name="upgradeDependencies" sig="upgradeDependencies(opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2179" sourceLabel="pkjutil.js:2179" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2272" sourceLabel="pkjutil.js:2272" />
 
 Upgrade the version of each dependency to the latest published in the registry. Version range will be kept, e.g. \~0.0.1 is upgraded to \~0.0.18 . If version does not contain numeric major.minor.patch, then version is upgraded to latest, e.g. 0.0.x is upgraded to 0.0.18 . With minor level, the version is upgraded to the latest with the same major number, e.g. ^1.2.3 is upgraded to ^1.9.0 even when 2.0.0 is published. With patch level, the version is upgraded to the latest with the same major and minor numbers. Pre-release versions and versions newer than the latest dist-tag are not considered. Dependencies without numeric major.minor.patch are skipped on minor and patch levels.
 
@@ -270,7 +270,7 @@ Upgrade the version of each dependency to the latest published in the registry. 
 
 <MemberHeading id="syncoverrides" depth="3" name="syncOverrides" sig="syncOverrides(opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2320" sourceLabel="pkjutil.js:2320" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2413" sourceLabel="pkjutil.js:2413" />
 
 Sync the overrides of vulnerable sub-dependencies with the advisories from the npm registry, reading the dependency graph from the package-lock.json file next to the package.json file, lockfileVersion 2 or 3. Overrides are added when a package-lock.json update can't fix a vulnerable sub-dependency, and removed once they are no longer needed. Direct dependencies and overrides written by hand are never changed, the managed overrides are tracked in the pkjutil.managedOverrides field. Only package.json is modified, npm install has to be run afterwards to update package-lock.json.
 
@@ -283,7 +283,7 @@ Sync the overrides of vulnerable sub-dependencies with the advisories from the n
 
 <MemberHeading id="removedependencies" depth="3" name="removeDependencies" sig="removeDependencies(names: Array, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2562" sourceLabel="pkjutil.js:2562" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2655" sourceLabel="pkjutil.js:2655" />
 
 Remove dependencies from every dependencies type, i.e. dependencies, devDependencies, peerDependencies, optionalDependencies, and optDependencies, along with their peerDependenciesMeta entries. A dependencies type left empty is removed too. Nothing is removed when any of the names is not a dependency.
 
@@ -304,7 +304,7 @@ Remove dependencies from every dependencies type, i.e. dependencies, devDependen
 )"
 />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2622" sourceLabel="pkjutil.js:2622" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2715" sourceLabel="pkjutil.js:2715" />
 
 Set a field value. The field path is dot separated, with square brackets for keys containing dots, e.g. scripts.test or exports\["./feature"]. The value is parsed as JSON when it is valid JSON, e.g. true, 3, or \["a"], otherwise it is used as a string.
 
@@ -319,7 +319,7 @@ Set a field value. The field path is dot separated, with square brackets for key
 
 <MemberHeading id="applytemplate" depth="3" name="applyTemplate" sig="applyTemplate(templateFile: String, opts?: Object, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2673" sourceLabel="pkjutil.js:2673" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2766" sourceLabel="pkjutil.js:2766" />
 
 Apply a template JSON file to package.json. Template fields are deep merged into package.json, objects are merged while any other values, including arrays, replace package.json values.
 
@@ -333,7 +333,7 @@ Apply a template JSON file to package.json. Template fields are deep merged into
 
 <MemberHeading id="setnodeengine" depth="3" name="setNodeEngine" sig="setNodeEngine(version: String, cb: function)" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2736" sourceLabel="pkjutil.js:2736" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2829" sourceLabel="pkjutil.js:2829" />
 
 Set the node engine version.
 
@@ -346,7 +346,7 @@ Set the node engine version.
 
 <MemberHeading id="diff" depth="3" name="diff" sig="diff(a: String, b: String, cb: function)" />
 
-<MemberMeta badges="static" sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2718" sourceLabel="pkjutil.js:2718" />
+<MemberMeta badges="static" sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2811" sourceLabel="pkjutil.js:2811" />
 
 Compare two package.json files field by field. Each source is either a file path, or a git revision and path, e.g. HEAD:package.json, which is read using git show. The git path is relative to the repository root, or to the current directory when it starts with ./
 
@@ -358,7 +358,7 @@ Compare two package.json files field by field. Each source is either a file path
 
 <MemberHeading id="checkconsistency" depth="3" name="checkConsistency" sig="checkConsistency(files: Array, cb: function)" />
 
-<MemberMeta badges="static" sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2757" sourceLabel="pkjutil.js:2757" />
+<MemberMeta badges="static" sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L2850" sourceLabel="pkjutil.js:2850" />
 
 Check that each dependency is declared with the same version across multiple package.json files, in dependencies, devDependencies, optionalDependencies, and optDependencies. Peer dependencies are not checked since their ranges are usually broader by design.
 

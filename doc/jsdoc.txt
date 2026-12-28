@@ -1,20 +1,20 @@
 - Loading renderer
-[32m✔[39m Loading renderer (753ms)
+[32m✔[39m Loading renderer (641ms)
 - Validating options
 [32m✔[39m Validating options (1ms)
 - Reading sources & docs
-[32m✔[39m Reading sources & docs (1ms)
+[32m✔[39m Reading sources & docs (4ms)
 - Resolving prose images
 [32m✔[39m Resolving prose images (5ms)
 - Generating pages
-[32m✔[39m Generating pages (217ms)
+[32m✔[39m Generating pages (190ms)
 - Rendering site
-[32m✔[39m Rendering site (978ms)
+[32m✔[39m Rendering site (905ms)
 - Cleaning output
-[32m✔[39m Cleaning output (37ms)
+[32m✔[39m Cleaning output (36ms)
 - Writing files
-[32m✔[39m Writing files (11ms)
-clean-jsdoc-theme — build complete in 0.98s
+[32m✔[39m Writing files (9ms)
+clean-jsdoc-theme — build complete in 0.90s
 Output: .bob/doc/jsdoc/  (7 pages, 22 assets)
 
   Route                                            Size    (gzip)
@@ -25,11 +25,11 @@ Output: .bob/doc/jsdoc/  (7 pages, 22 assets)
   /module/pkjutil/pkjutil                      134.7 kB   12.4 kB
   /source                                       14.7 kB    3.7 kB
   /source/cli-js                                38.6 kB    8.9 kB
-  /source/pkjutil-js                           123.4 kB   28.1 kB
+  /source/pkjutil-js                           126.0 kB   28.9 kB
 ─────────────────────────────────────────────────────────────────
   Assets
-  _assets/styles.my70uv1w-25a11474.css          45.0 kB    8.5 kB
-  _assets/search-index.my70uv1w-25a11474.json   35.1 kB    7.9 kB
+  _assets/styles.my7e6m65-15e3719d.css          45.0 kB    8.5 kB
+  _assets/search-index.my7e6m65-15e3719d.json   35.1 kB    7.9 kB
   _islands/theme-toggle-TSWJMPLW.js               818 B     450 B
   _islands/settings-36T5K3U2.js                   814 B     446 B
   _islands/code-viewer-JDKMRZOS.js                880 B     467 B
@@ -47,4 +47,4 @@ Output: .bob/doc/jsdoc/  (7 pages, 22 assets)
   _islands/chunk-PCUCGOFS.js                   593.4 kB  138.6 kB
   _assets/avatar.82b0451b.jpg                    4.3 kB    4.0 kB
 ─────────────────────────────────────────────────────────────────
-  HTML 508.3 kB · Markdown 44.1 kB · Assets 690.2 kB · Total 1.2 MB
+  HTML 510.9 kB · Markdown 44.1 kB · Assets 690.2 kB · Total 1.2 MB

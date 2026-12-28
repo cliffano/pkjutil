@@ -14,7 +14,7 @@ longname: module:pkjutil
 
 <MemberHeading id="pkjutil" depth="3" name="PkjUtil" sig="PkjUtil" />
 
-<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1110" sourceLabel="pkjutil.js:1110" />
+<MemberMeta sourceHref="/pkjutil/doc/jsdoc/source/pkjutil-js/#L1258" sourceLabel="pkjutil.js:1258" />
 
 Utility for reading and modifying a package.json file.
 
