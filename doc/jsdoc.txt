@@ -1,20 +1,20 @@
 - Loading renderer
-[32m✔[39m Loading renderer (490ms)
+[32m✔[39m Loading renderer (352ms)
 - Validating options
-[32m✔[39m Validating options (2ms)
+[32m✔[39m Validating options (1ms)
 - Reading sources & docs
-[32m✔[39m Reading sources & docs (2ms)
+[32m✔[39m Reading sources & docs (1ms)
 - Resolving prose images
-[32m✔[39m Resolving prose images (6ms)
+[32m✔[39m Resolving prose images (3ms)
 - Generating pages
-[32m✔[39m Generating pages (179ms)
+[32m✔[39m Generating pages (111ms)
 - Rendering site
-[32m✔[39m Rendering site (869ms)
+[32m✔[39m Rendering site (562ms)
 - Cleaning output
-[32m✔[39m Cleaning output (36ms)
+[32m✔[39m Cleaning output (26ms)
 - Writing files
-[32m✔[39m Writing files (8ms)
-clean-jsdoc-theme — build complete in 0.87s
+[32m✔[39m Writing files (6ms)
+clean-jsdoc-theme — build complete in 0.56s
 Output: .bob/doc/jsdoc/  (7 pages, 22 assets)
 
   Route                                            Size    (gzip)
@@ -28,8 +28,8 @@ Output: .bob/doc/jsdoc/  (7 pages, 22 assets)
   /source/pkjutil-js                           123.4 kB   28.1 kB
 ─────────────────────────────────────────────────────────────────
   Assets
-  _assets/styles.my6j7li4-d472e37b.css          45.0 kB    8.5 kB
-  _assets/search-index.my6j7li4-d472e37b.json   35.1 kB    7.9 kB
+  _assets/styles.my6yy9jw-25a11474.css          45.0 kB    8.5 kB
+  _assets/search-index.my6yy9jw-25a11474.json   35.1 kB    7.9 kB
   _islands/theme-toggle-TSWJMPLW.js               818 B     450 B
   _islands/settings-36T5K3U2.js                   814 B     446 B
   _islands/code-viewer-JDKMRZOS.js                880 B     467 B

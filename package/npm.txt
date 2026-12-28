@@ -1,7 +1,7 @@
 npm notice
 npm notice 📦  pkjutil@3.4.2-pre.0
 npm notice Tarball Contents
-npm notice 34.1kB AGENTS.md
+npm notice 36.3kB AGENTS.md
 npm notice 7.8kB CHANGELOG.md
 npm notice 1.1kB LICENSE
 npm notice 8.7kB Makefile
@@ -19,10 +19,10 @@ npm notice Tarball Details
 npm notice name: pkjutil
 npm notice version: 3.4.2-pre.0
 npm notice filename: pkjutil-3.4.2-pre.0.tgz
-npm notice package size: 55.2 kB
-npm notice unpacked size: 221.6 kB
-npm notice shasum: 5914ad114677a529829fcee1f3183b486e5ab6f7
-npm notice integrity: sha512-KoFBK3yzlgNXo[...]SInSIelWb9nQw==
+npm notice package size: 55.9 kB
+npm notice unpacked size: 223.8 kB
+npm notice shasum: 7e96ec20c22670cf956b20e5e69b34950e27b36b
+npm notice integrity: sha512-K6eYkShzfr/sw[...]gG8/hqmgPuDhg==
 npm notice total files: 14
 npm notice
 pkjutil-3.4.2-pre.0.tgz
