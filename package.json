@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@sinonjs/referee": "^11.0.2",
-    "bob": "5.5.1",
+    "bob": "6.1.0",
     "fast-check": "^4.11.0",
     "sinon": "^22.1.0"
   },

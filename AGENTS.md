@@ -85,13 +85,14 @@ make clean             # Remove temporary files using bob clean
 make stage             # Create stage directory using mkdir
 make deps              # Install dependencies, including bob, using npm ci
 make deps-upgrade      # Upgrade dependencies and refresh package-lock.json using bob updep
+make deps-override     # Sync overrides of vulnerable sub-dependencies using pkjutil sync-overrides, then npm install
 make rmdeps            # Remove node_modules using bob rmdep
 make style             # Check/format code using Prettier (bob style)
 make lint              # Run static analysis using ESLint (bob lint)
 make test              # Run unit tests using Mocha (bob test)
 make test-examples     # Run example shell scripts using bash
 make coverage          # Generate coverage reports using c8 (bob coverage)
-make complexity        # Run complexity analysis (bob complexity)
+make complexity        # Run complexity analysis using ESLint (bob complexity)
 make doc               # Generate documentation using JSDoc (bob doc)
 make package           # Build package (bob package)
 make install           # Link package locally using npm link
@@ -868,7 +869,7 @@ The Makefile (Suntory) orchestrates standard build targets, with `make ci` runni
 - lint              # 4. Static analysis (eslint)
 - test              # 5. Unit tests (mocha)
 - coverage          # 6. Coverage reports (c8)
-- complexity        # 7. Complexity analysis
+- complexity        # 7. Complexity analysis (eslint)
 - doc               # 8. Generate documentation (jsdoc)
 - package           # 9. Build distribution
 - reinstall         # 10. Clean install from package
@@ -903,7 +904,7 @@ This repository defines the following workflows under `.github/workflows/`:
 
 - **Release Patch** (`release-patch-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Creates a patch release via `cliffano/release-action` (`release_type: patch`).
 
-- **Upgrade Deps** (`upgrade-deps-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Upgrades dependencies and refreshes `package-lock.json` using `bob updep build`, commits dependency updates, and pushes changes back to the current branch.
+- **Upgrade Deps** (`upgrade-deps-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Upgrades dependencies and refreshes `package-lock.json` using `bob updep`, installs them using `make deps`, then builds using `bob build` in a separate run so that the build uses the upgraded Bob, commits dependency updates, and pushes changes back to the current branch.
 
 ### Required Status Check
 
@@ -949,3 +950,45 @@ This project follows practices measured by the [OpenSSF Scorecard](https://githu
 | fast-check property-based tests                      | Fuzzing                        |
 | `CODEOWNERS` and the required `CI` status check      | Code-Review, Branch-Protection |
 | Publish workflow `run` step mentioning `npm publish` | Packaging                      |
+
+## Code Review Rules
+
+Review proposed changes independently of the implementation agent's conclusions.
+
+### Correctness
+
+- Flag violations of the requirements and acceptance criteria in the linked issue or pull request description.
+- Identify regressions, unhandled edge cases and incorrect error handling.
+- Flag new or changed behaviour that has no tests.
+- Verify that tests validate intended behaviour rather than simply reproduce implementation logic.
+
+### Architecture
+
+- Flag violations of the conventions and architectural decisions documented in this file.
+- Identify unnecessary abstractions and complexity.
+- Flag unapproved breaking changes to public interfaces.
+- Flag local changes to generator-managed files (`.github/`, `AGENTS.md`, `Makefile` and README partials), which are overwritten by `make update-to-latest`, `make update-dotfiles` and `make update-partials`; such changes belong in the generator.
+
+### Security
+
+- Identify authentication and authorisation weaknesses.
+- Flag secrets or sensitive information exposed in code, configuration, workflows or logs.
+- Identify unsafe handling of untrusted input.
+- Flag weakened security controls or expanded permissions without justification, including any practice listed under Supply Chain Security.
+
+### Maintainability
+
+- Identify changes that introduce unnecessary dependencies.
+- Flag significant code duplication.
+- Identify undocumented changes to configuration or public APIs.
+- Flag user-facing changes without a `CHANGELOG.md` entry under `Unreleased`.
+
+### Review principles
+
+- Focus on actionable findings introduced by the change.
+- Provide file references, evidence and potential impact.
+- Distinguish confirmed defects from suspected issues.
+- Order findings by severity.
+- Do not report formatting issues already enforced by CI.
+- Do not assume passing tests demonstrate correctness.
+- Do not modify code during review.
