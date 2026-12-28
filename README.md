@@ -378,7 +378,7 @@ pkjutil --help
 <!-- BEGIN:BUILD_REPORTS -->
 Build reports:
 
-* [Code complexity report](https://cliffano.github.io/pkjutil/complexity/plato/index.html)
+* [Code complexity report](https://cliffano.github.io/pkjutil/complexity/eslint.txt)
 * [Unit tests report](https://cliffano.github.io/pkjutil/test/mocha.txt)
 * [Test coverage report](https://cliffano.github.io/pkjutil/coverage/c8/index.html)
 * [Integration tests report](https://cliffano.github.io/pkjutil/test-integration/cmdt.txt)
