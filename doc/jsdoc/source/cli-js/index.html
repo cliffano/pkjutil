@@ -1,0 +1,889 @@
+<!doctype html><html lang="en" data-scrollbar="styled"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="generator" content="clean-jsdoc-theme 5.5.1" /><title>cli.js</title><script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t==='dark'){d.dataset.theme='dark'}else{d.dataset.theme='light'}var fs=localStorage.getItem('clean-font-size');if(fs==='sm'){d.style.fontSize='15px'}else if(fs==='lg'){d.style.fontSize='18px'}var ls=localStorage.getItem('clean-line-spacing');if(ls==='compact'){d.style.setProperty('--clean-line-height','1.4')}else if(ls==='relaxed'){d.style.setProperty('--clean-line-height','1.8')}}catch(_){}}());</script><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" /><link rel="stylesheet" href="/pkjutil/doc/jsdoc/_assets/styles.my6j7li4-d472e37b.css" /></head><body><div class="flex min-h-screen flex-col bg-background text-(--clean-fg)"><header class="sticky top-0 z-30 border-b border-(--clean-border) bg-background"><div class="mx-auto flex h-16 w-full min-w-0 max-w-screen-2xl items-center gap-4 px-4"><a href="/pkjutil/doc/jsdoc" class="flex min-w-0 items-center pl-3 no-underline"><span class="truncate text-lg font-heading font-bold text-(--clean-fg)">Documentation</span></a><div class="ml-auto flex shrink-0 items-center gap-1"><div class="flex items-center gap-1"><div data-island="cmdk" data-island-id="i1"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Search" title="Search (Ctrl K)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button></div></div><div class="hidden items-center gap-1 md:flex"><div data-island="theme-toggle" data-island-id="i2"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-label="Switch to dark theme" title="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div><div data-island="settings" data-island-id="i3"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div><div class="md:hidden"><div data-island="mobile-nav" data-island-id="i4"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open navigation" title="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-right" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg></button></div></div></div></div></header><div class="mx-auto grid w-full max-w-screen-2xl flex-1 grid-cols-1 gap-6 px-4 py-6 md:grid-cols-[16rem_minmax(0,1fr)]"><aside class="hidden md:block"><div class="sticky overflow-y-auto [scrollbar-gutter:stable] pr-2 top-20 max-h-[calc(100vh-6rem)]"><div data-island="sidebar" data-island-id="i5"><nav aria-label="Documentation navigation" class="text-(--clean-fg)"><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Home</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Classes</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/pkjutil/pkjutil" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">PkjUtil</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Modules</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/cli" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">cli</span></a></li><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/pkjutil" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">pkjutil</span></a></li></ul></div><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/source" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Source Files</span></a></li></ul></div></nav></div></div></aside><main class="min-w-0 px-4 md:px-8 lg:px-12"><div data-island="code-viewer" data-island-id="i0"><div class="my-4 overflow-hidden rounded-lg border border-(--clean-border) bg-(--clean-bg)"><div class="flex items-center justify-between border-b border-(--clean-border) bg-(--clean-bg-muted) px-3 py-2 text-sm"><span class="font-mono text-(--clean-fg)">cli.js</span><span class="text-xs text-(--clean-fg-muted)">javascript</span></div><div class="h-[calc(100vh-13rem)] min-h-[24rem]"><pre class="m-0 h-full overflow-auto whitespace-pre p-4 text-sm leading-relaxed text-(--clean-fg)"><code class="language-javascript">/**
+ * @module cli
+ */
+&quot;use strict&quot;;
+import async from &quot;async&quot;;
+import bag from &quot;bagofcli&quot;;
+import &quot;colors&quot;;
+import { program as commander } from &quot;commander&quot;;
+import fs from &quot;fs&quot;;
+import p from &quot;path&quot;;
+import { fileURLToPath } from &quot;url&quot;;
+import util from &quot;util&quot;;
+import PkjUtil from &quot;./pkjutil.js&quot;;
+
+const DIRNAME = p.dirname(fileURLToPath(import.meta.url));
+
+// characters that make the --file option value a glob pattern
+const GLOB_CHARS = /[*?[\]{}]/;
+// notes for dependencies that are not regular dependencies in a tree
+const TREE_TYPE_NOTES = {
+  devDependencies: &quot;dev&quot;,
+  optionalDependencies: &quot;optional&quot;,
+  peerDependencies: &quot;peer&quot;,
+};
+
+/**
+ * Create a callback that prints the result or the error, then sets the
+ * process exit code, status code 1 on error and 0 on success.
+ * The process exits by itself once everything written to stdout and stderr
+ * has been flushed. Calling process.exit() instead would drop output that
+ * hasn't been written to a pipe yet, e.g. when a long output is piped to a
+ * busy reader.
+ *
+ * @private
+ * @param {Function} [successCb] - function to print the result with
+ * @return {Function} standard cb(err, result) callback
+ */
+function _exitCb(successCb) {
+  return function (err, result) {
+    if (err) {
+      console.error(err.message.red);
+      process.exitCode = 1;
+    } else {
+      if (successCb) {
+        successCb(result);
+      }
+      process.exitCode = 0;
+    }
+  };
+}
+
+/**
+ * Split a comma separated list option value into its trimmed, non-empty
+ * items.
+ *
+ * @private
+ * @param {String} [value] - comma separated list, e.g. &quot;dep1, dep2&quot;
+ * @return {Array} list items, empty when value is not provided
+ */
+function _splitList(value) {
+  return (value || &quot;&quot;)
+    .split(&quot;,&quot;)
+    .map(function (item) {
+      return item.trim();
+    })
+    .filter(function (item) {
+      return item !== &quot;&quot;;
+    });
+}
+
+/**
+ * Resolve the --file option value into package.json file paths.
+ * A glob pattern, e.g. &quot;apps/{web,api}/package.json&quot;, is expanded to the
+ * matching files in alphabetical order, skipping node_modules directories.
+ *
+ * @private
+ * @param {String} [file] - package.json file path or glob pattern
+ * @return {Array} package.json file paths, a single undefined item when file
+ *   is not provided so that the default package.json is used
+ */
+function _files(file) {
+  if (!file || !GLOB_CHARS.test(file)) {
+    return [file];
+  }
+  return fs
+    .globSync(file, {
+      exclude: function (name) {
+        return p.basename(name) === &quot;node_modules&quot;;
+      },
+    })
+    .sort();
+}
+
+/**
+ * Print a result as indented JSON.
+ *
+ * @private
+ * @param {Object} result - result to print
+ */
+function _printJson(result) {
+  console.log(JSON.stringify(result, null, 2));
+}
+
+/**
+ * Convert the problems found by a check into an error, so that a check with
+ * problems fails. Each problem is printed to stderr.
+ *
+ * @private
+ * @param {Function} cb - standard cb(err, result) callback
+ * @return {Function} standard cb(err, result) callback, result is an array of
+ *   problem messages
+ */
+function _problemsCb(cb) {
+  return function (err, problems) {
+    if (!err &amp;&amp; problems.length > 0) {
+      problems.forEach(function (problem) {
+        console.error(problem);
+      });
+      err = new Error(
+        util.format(
+          &quot;%d problem%s found&quot;,
+          problems.length,
+          problems.length === 1 ? &quot;&quot; : &quot;s&quot;,
+        ),
+      );
+    }
+    cb(err, problems);
+  };
+}
+
+/**
+ * Run a task against each package.json file from the --file option, then
+ * set the process exit code.
+ * With a single file, the result or the error is printed as is. With
+ * multiple files from a glob pattern, each file is processed in turn under a
+ * header line with its path, and the process exits with status code 1 when
+ * any of them fails.
+ *
+ * With JSON output, the result is printed as JSON instead, and with multiple
+ * files, as a single JSON object keyed by file path without header lines.
+ *
+ * @private
+ * @param {Function} task - task function in the form task(pkjUtil, cb)
+ * @param {Function} [print] - function in the form print(result, pkjUtil) to
+ *   print the task result with
+ * @param {Boolean} [json] - print the task result as JSON
+ */
+function _run(task, print, json) {
+  const pattern = commander.opts().file;
+  const files = _files(pattern);
+  const results = {};
+  if (json) {
+    print = _printJson;
+  }
+  print = print || function () {};
+
+  if (files.length === 0) {
+    _exitCb()(new Error(util.format(&quot;No file matches %s&quot;, pattern)));
+  } else if (files.length === 1) {
+    const pkjUtil = new PkjUtil(files[0]);
+    task(
+      pkjUtil,
+      _exitCb(function (result) {
+        print(result, pkjUtil);
+      }),
+    );
+  } else {
+    let failures = 0;
+    async.eachSeries(
+      files,
+      function (file, next) {
+        const pkjUtil = new PkjUtil(file);
+        if (!json) {
+          console.log(&quot;== %s&quot;, file);
+        }
+        task(pkjUtil, function (err, result) {
+          if (err) {
+            console.error(err.message.red);
+            failures += 1;
+          } else if (json) {
+            results[file] = result;
+          } else {
+            print(result, pkjUtil);
+          }
+          next();
+        });
+      },
+      function () {
+        if (json) {
+          _printJson(results);
+        }
+        _exitCb()(
+          failures > 0
+            ? new Error(
+                util.format(&quot;%d of %d files failed&quot;, failures, files.length),
+              )
+            : null,
+        );
+      },
+    );
+  }
+}
+
+/**
+ * Create an action handler that lists dependencies of a given type and
+ * prints each one.
+ *
+ * @private
+ * @param {String} [type] - dependencies type, all types when not provided
+ * @return {Function} action handler, called with command options, prints
+ *   the dependencies as a JSON array when args.json is true
+ */
+function _listAction(type) {
+  return function (args) {
+    _run(
+      function (pkjUtil, cb) {
+        pkjUtil.listDependencies(type, cb);
+      },
+      function (result) {
+        result.forEach(function (module) {
+          console.log(module);
+        });
+      },
+      args.json,
+    );
+  };
+}
+
+/**
+ * Create an action handler that sorts dependencies of a given type in
+ * alphabetical order.
+ *
+ * @private
+ * @param {String} [type] - dependencies type, all types when not provided
+ * @return {Function} action handler
+ */
+function _sortAction(type) {
+  return function () {
+    _run(
+      function (pkjUtil, cb) {
+        pkjUtil.sortDependencies(type, cb);
+      },
+      function () {
+        console.log(&quot;Dependencies sorted&quot;);
+      },
+    );
+  };
+}
+
+/**
+ * Create an action handler that upgrades the package version and prints the
+ * new version.
+ *
+ * @private
+ * @param {String} type - version type (major, minor, patch)
+ * @return {Function} action handler, called with command options, prints
+ *   only the version number when args.parsable is true
+ */
+function _upgradeVersionAction(type) {
+  return function (args) {
+    _run(
+      function (pkjUtil, cb) {
+        pkjUtil.upgradeVersion(type, cb);
+      },
+      function (pkg) {
+        if (args.parsable) {
+          console.log(pkg.version);
+        } else {
+          console.log(&quot;Upgraded version to %s&quot;, pkg.version);
+        }
+      },
+    );
+  };
+}
+
+/**
+ * Action handler for set-node-engine command.
+ *
+ * @private
+ * @param {Object} args - command arguments, node engine version in args.args[0]
+ */
+function _setNodeEngine(args) {
+  _run(function (pkjUtil, cb) {
+    pkjUtil.setNodeEngine(args.args[0], cb);
+  });
+}
+
+/**
+ * Action handler for sort-fields command.
+ *
+ * @private
+ */
+function _sortFields() {
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.sortFields(cb);
+    },
+    function () {
+      console.log(&quot;Fields sorted&quot;);
+    },
+  );
+}
+
+/**
+ * Action handler for normalise command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {Boolean} [args.dryRun] - don't write the package.json file
+ */
+function _normalise(args) {
+  const printRewrite = _printRewrite(args);
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.normalise({ dryRun: args.dryRun }, cb);
+    },
+    function (messages, pkjUtil) {
+      if (messages.length === 0) {
+        console.log(&quot;Nothing to normalise&quot;);
+      }
+      printRewrite(messages, pkjUtil);
+    },
+  );
+}
+
+/**
+ * Action handler for check-sorted command.
+ *
+ * @private
+ */
+function _checkSorted() {
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.checkSorted(null, _problemsCb(cb));
+    },
+    function () {
+      console.log(&quot;Dependencies are sorted&quot;);
+    },
+  );
+}
+
+/**
+ * Action handler for check-licenses command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {String} [args.allow] - comma separated allowed license IDs
+ * @param {String} [args.deny] - comma separated denied license IDs
+ */
+function _checkLicenses(args) {
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.checkLicenses(
+        { allow: _splitList(args.allow), deny: _splitList(args.deny) },
+        _problemsCb(cb),
+      );
+    },
+    function () {
+      console.log(&quot;All licenses are allowed&quot;);
+    },
+  );
+}
+
+/**
+ * Action handler for check-consistency command, checks all package.json
+ * files from the --file option together instead of one by one.
+ *
+ * @private
+ */
+function _checkConsistency() {
+  const pattern = commander.opts().file;
+  const files = _files(pattern);
+  const exitCb = _exitCb(function () {
+    console.log(&quot;Dependency versions are consistent&quot;);
+  });
+  if (files.length === 0) {
+    exitCb(new Error(util.format(&quot;No file matches %s&quot;, pattern)));
+  } else {
+    PkjUtil.checkConsistency(
+      files.map(function (file) {
+        return file || &quot;package.json&quot;;
+      }),
+      _problemsCb(exitCb),
+    );
+  }
+}
+
+/**
+ * Action handler for validate command.
+ *
+ * @private
+ */
+function _validate() {
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.validate(_problemsCb(cb));
+    },
+    function (result, pkjUtil) {
+      console.log(&quot;%s is valid&quot;, pkjUtil.file);
+    },
+  );
+}
+
+/**
+ * Action handler for check-engines command.
+ *
+ * @private
+ */
+function _checkEngines() {
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.checkEngines(_problemsCb(cb));
+    },
+    function () {
+      console.log(&quot;Node engine version range is supported by all packages&quot;);
+    },
+  );
+}
+
+/**
+ * Action handler for check-duplicates command.
+ *
+ * @private
+ */
+function _checkDuplicates() {
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.checkDuplicates(_problemsCb(cb));
+    },
+    function () {
+      console.log(&quot;No duplicate dependencies&quot;);
+    },
+  );
+}
+
+/**
+ * Action handler for check-unused command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {Boolean} [args.dev] - also check devDependencies
+ * @param {String} [args.ignore] - comma separated names of directories to
+ *   skip
+ */
+function _checkUnused(args) {
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.checkUnused(
+        { dev: args.dev, ignore: _splitList(args.ignore) },
+        _problemsCb(cb),
+      );
+    },
+    function () {
+      console.log(&quot;All dependencies are imported&quot;);
+    },
+  );
+}
+
+/**
+ * Action handler for check-missing command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {String} [args.ignore] - comma separated names of directories to
+ *   skip
+ */
+function _checkMissing(args) {
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.checkMissing(
+        { ignore: _splitList(args.ignore) },
+        _problemsCb(cb),
+      );
+    },
+    function () {
+      console.log(&quot;All imported packages are declared&quot;);
+    },
+  );
+}
+
+/**
+ * Print each message of a dependencies rewrite, followed by a notice when
+ * it's a dry run.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {Boolean} [args.dryRun] - whether package.json is not written
+ * @return {Function} print function in the form print(messages, pkjUtil)
+ */
+function _printRewrite(args) {
+  return function (messages, pkjUtil) {
+    messages.forEach(function (message) {
+      console.log(message);
+    });
+    if (args.dryRun) {
+      console.log(&quot;Dry run, %s is not modified&quot;, pkjUtil.file);
+    }
+  };
+}
+
+/**
+ * Action handler for pin-dependencies command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {Boolean} [args.dryRun] - don't write the package.json file
+ */
+function _pinDependencies(args) {
+  _run(function (pkjUtil, cb) {
+    pkjUtil.pinDependencies({ dryRun: args.dryRun }, cb);
+  }, _printRewrite(args));
+}
+
+/**
+ * Action handler for unpin-dependencies command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {String} [args.range] - range operator to unpin with, ^ or ~
+ * @param {Boolean} [args.dryRun] - don't write the package.json file
+ */
+function _unpinDependencies(args) {
+  _run(function (pkjUtil, cb) {
+    pkjUtil.unpinDependencies({ range: args.range, dryRun: args.dryRun }, cb);
+  }, _printRewrite(args));
+}
+
+/**
+ * Action handler for set-range-style command.
+ *
+ * @private
+ * @param {Object} args - command arguments and options, range style in
+ *   args.args[0]
+ * @param {Boolean} [args.dryRun] - don't write the package.json file
+ */
+function _setRangeStyle(args) {
+  _run(function (pkjUtil, cb) {
+    pkjUtil.setRangeStyle(args.args[0], { dryRun: args.dryRun }, cb);
+  }, _printRewrite(args));
+}
+
+/**
+ * Action handler for sync-lockfile-versions command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {Boolean} [args.dryRun] - don't write the package.json file
+ */
+function _syncLockfileVersions(args) {
+  _run(function (pkjUtil, cb) {
+    pkjUtil.syncLockfileVersions({ dryRun: args.dryRun }, cb);
+  }, _printRewrite(args));
+}
+
+/**
+ * Action handler for sync-overrides command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {String} [args.registry] - npm registry URL
+ * @param {Boolean} [args.dryRun] - don't write the package.json file
+ */
+function _syncOverrides(args) {
+  const printRewrite = _printRewrite(args);
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.syncOverrides(
+        { registry: args.registry, dryRun: args.dryRun },
+        cb,
+      );
+    },
+    function (messages, pkjUtil) {
+      if (messages.length === 0) {
+        console.log(&quot;No vulnerable sub-dependencies, overrides are in sync&quot;);
+      }
+      printRewrite(messages, pkjUtil);
+    },
+  );
+}
+
+/**
+ * Action handler for remove-dependency command.
+ *
+ * @private
+ * @param {Object} args - command arguments, dependency names in args.args
+ */
+function _removeDependency(args) {
+  _run(function (pkjUtil, cb) {
+    pkjUtil.removeDependencies(args.args, cb);
+  }, _printRewrite(args));
+}
+
+/**
+ * Action handler for set-field command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {Array} args.args - field path and value
+ * @param {Boolean} [args.string] - use the value as a string
+ * @param {Boolean} [args.dryRun] - don't write package.json
+ */
+function _setField(args) {
+  _run(function (pkjUtil, cb) {
+    pkjUtil.setField(
+      args.args[0],
+      args.args[1],
+      { string: args.string, dryRun: args.dryRun },
+      cb,
+    );
+  }, _printRewrite(args));
+}
+
+/**
+ * Action handler for apply-template command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {Array} args.args - template file path
+ * @param {Boolean} [args.keepExisting] - only add missing fields
+ * @param {Boolean} [args.dryRun] - don't write package.json
+ */
+function _applyTemplate(args) {
+  _run(function (pkjUtil, cb) {
+    pkjUtil.applyTemplate(
+      args.args[0],
+      { keepExisting: args.keepExisting, dryRun: args.dryRun },
+      cb,
+    );
+  }, _printRewrite(args));
+}
+
+/**
+ * Action handler for diff command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {Array} args.args - sources before and after, after defaults to
+ *   the --file package.json
+ * @param {Boolean} [args.json] - print the result as JSON
+ */
+function _diff(args) {
+  const exitCb = _exitCb(function (changes) {
+    if (args.json) {
+      _printJson(changes);
+    } else if (changes.length === 0) {
+      console.log(&quot;No differences&quot;);
+    } else {
+      changes.forEach(function (change) {
+        if (change.change === &quot;added&quot;) {
+          console.log(&quot;+ %s: %s&quot;, change.path, JSON.stringify(change.to));
+        } else if (change.change === &quot;removed&quot;) {
+          console.log(&quot;- %s: %s&quot;, change.path, JSON.stringify(change.from));
+        } else {
+          console.log(
+            &quot;~ %s: %s -> %s&quot;,
+            change.path,
+            JSON.stringify(change.from),
+            JSON.stringify(change.to),
+          );
+        }
+      });
+    }
+  });
+  const sources = args.args;
+  if (sources.length &lt; 1 || sources.length > 2) {
+    exitCb(new Error(&quot;Usage: pkjutil diff &lt;a> [b]&quot;));
+  } else {
+    PkjUtil.diff(
+      sources[0],
+      sources[1] || commander.opts().file || &quot;package.json&quot;,
+      exitCb,
+    );
+  }
+}
+
+/**
+ * Print a dependency tree node and its dependencies.
+ *
+ * @private
+ * @param {Object} node - dependency tree node
+ * @param {String} prefix - prefix of the dependencies lines
+ */
+function _printTree(node, prefix) {
+  (node.dependencies || []).forEach(function (dep, i, deps) {
+    const last = i === deps.length - 1;
+    const label = dep.missing
+      ? util.format(&quot;%s@%s missing&quot;, dep.name, dep.range)
+      : util.format(&quot;%s@%s&quot;, dep.name, dep.version);
+    const notes = []
+      .concat(TREE_TYPE_NOTES[dep.type] ? [TREE_TYPE_NOTES[dep.type]] : [])
+      .concat(dep.deduped ? [&quot;deduped&quot;] : [])
+      .concat(dep.cycle ? [&quot;cycle&quot;] : []);
+    console.log(
+      &quot;%s%s %s%s&quot;,
+      prefix,
+      last ? &quot;└──&quot; : &quot;├──&quot;,
+      label,
+      notes.length > 0 ? &quot; (&quot; + notes.join(&quot;, &quot;) + &quot;)&quot; : &quot;&quot;,
+    );
+    _printTree(dep, prefix + (last ? &quot;    &quot; : &quot;│   &quot;));
+  });
+}
+
+/**
+ * Action handler for traverse-dependencies command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {String} [args.depth] - list the installed dependencies tree up to
+ *   this depth
+ * @param {String} [args.why] - list the dependency paths to this package
+ * @param {Boolean} [args.duplicates] - list packages installed in more than
+ *   one version
+ * @param {Boolean} [args.json] - print the result as JSON
+ */
+function _traverseDependencies(args) {
+  const modes = [&quot;depth&quot;, &quot;why&quot;, &quot;duplicates&quot;].filter(function (mode) {
+    return args[mode] !== undefined;
+  });
+  if (modes.length > 1) {
+    _exitCb()(
+      new Error(&quot;Only one of --depth, --why, and --duplicates can be used&quot;),
+    );
+  } else if (args.depth !== undefined) {
+    _run(
+      function (pkjUtil, cb) {
+        pkjUtil.dependencyTree(Number(args.depth), cb);
+      },
+      function (tree) {
+        console.log(&quot;%s@%s&quot;, tree.name, tree.version);
+        _printTree(tree, &quot;&quot;);
+      },
+      args.json,
+    );
+  } else if (args.why !== undefined) {
+    _run(
+      function (pkjUtil, cb) {
+        pkjUtil.whyDependency(args.why, cb);
+      },
+      function (result) {
+        result.paths.forEach(function (path) {
+          console.log(
+            path
+              .map(function (node) {
+                const note = TREE_TYPE_NOTES[node.type];
+                return util.format(
+                  &quot;%s@%s%s&quot;,
+                  node.name,
+                  node.version,
+                  note ? &quot; (&quot; + note + &quot;)&quot; : &quot;&quot;,
+                );
+              })
+              .join(&quot; > &quot;),
+          );
+        });
+        if (result.truncated) {
+          console.log(&quot;More paths are not listed&quot;);
+        }
+      },
+      args.json,
+    );
+  } else if (args.duplicates) {
+    _run(
+      function (pkjUtil, cb) {
+        pkjUtil.installedDuplicates(cb);
+      },
+      function (result) {
+        const names = Object.keys(result);
+        if (names.length === 0) {
+          console.log(&quot;No package is installed in more than one version&quot;);
+        }
+        names.forEach(function (name) {
+          console.log(&quot;%s: %s&quot;, name, result[name].join(&quot;, &quot;));
+        });
+      },
+      args.json,
+    );
+  } else {
+    _run(
+      function (pkjUtil, cb) {
+        pkjUtil.traverseDependencies(cb);
+      },
+      function (result) {
+        Object.keys(result).forEach(function (name) {
+          console.log(&quot;* %s&quot;, name);
+          Object.keys(result[name]).forEach(function (type) {
+            console.log(&quot;  - %s:&quot;, type);
+            Object.keys(result[name][type]).forEach(function (dependency) {
+              console.log(
+                &quot;    - %s: %s&quot;,
+                dependency,
+                result[name][type][dependency],
+              );
+            });
+          });
+        });
+      },
+      args.json,
+    );
+  }
+}
+
+/**
+ * Action handler for upgrade-dependencies command.
+ *
+ * @private
+ * @param {Object} args - command options
+ * @param {String} [args.registry] - npm registry URL
+ * @param {String} [args.level] - how far to upgrade (major, minor, patch)
+ * @param {String} [args.exclude] - comma separated names of dependencies to
+ *   keep as they are
+ * @param {Boolean} [args.dryRun] - log the upgrades without writing the
+ *   package.json file
+ */
+function _upgradeDependencies(args) {
+  _run(
+    function (pkjUtil, cb) {
+      pkjUtil.upgradeDependencies(
+        {
+          registry: args.registry,
+          level: args.level,
+          exclude: _splitList(args.exclude),
+          dryRun: args.dryRun,
+        },
+        cb,
+      );
+    },
+    function (result, pkjUtil) {
+      if (args.dryRun) {
+        console.log(&quot;Dry run, %s is not modified&quot;, pkjUtil.file);
+      }
+    },
+  );
+}
+
+/**
+ * Execute PkjUtil CLI.
+ */
+function exec() {
+  const actions = {
+    commands: {
+      &quot;list-dependencies&quot;: { action: _listAction(&quot;dependencies&quot;) },
+      &quot;list-devdependencies&quot;: { action: _listAction(&quot;devDependencies&quot;) },
+      &quot;list-peerdependencies&quot;: { action: _listAction(&quot;peerDependencies&quot;) },
+      &quot;list-optdependencies&quot;: { action: _listAction(&quot;optDependencies&quot;) },
+      &quot;list-alldependencies&quot;: { action: _listAction(null) },
+      &quot;set-node-engine&quot;: { action: _setNodeEngine },
+      &quot;sort-dependencies&quot;: { action: _sortAction(&quot;dependencies&quot;) },
+      &quot;sort-devdependencies&quot;: { action: _sortAction(&quot;devDependencies&quot;) },
+      &quot;sort-peerdependencies&quot;: { action: _sortAction(&quot;peerDependencies&quot;) },
+      &quot;sort-optdependencies&quot;: { action: _sortAction(&quot;optDependencies&quot;) },
+      &quot;sort-alldependencies&quot;: { action: _sortAction(null) },
+      &quot;sort-fields&quot;: { action: _sortFields },
+      normalise: { action: _normalise },
+      validate: { action: _validate },
+      &quot;check-sorted&quot;: { action: _checkSorted },
+      &quot;check-licenses&quot;: { action: _checkLicenses },
+      &quot;check-engines&quot;: { action: _checkEngines },
+      &quot;check-duplicates&quot;: { action: _checkDuplicates },
+      &quot;check-unused&quot;: { action: _checkUnused },
+      &quot;check-missing&quot;: { action: _checkMissing },
+      &quot;check-consistency&quot;: { action: _checkConsistency },
+      &quot;traverse-dependencies&quot;: { action: _traverseDependencies },
+      &quot;upgrade-version-patch&quot;: { action: _upgradeVersionAction(&quot;patch&quot;) },
+      &quot;upgrade-version-minor&quot;: { action: _upgradeVersionAction(&quot;minor&quot;) },
+      &quot;upgrade-version-major&quot;: { action: _upgradeVersionAction(&quot;major&quot;) },
+      &quot;upgrade-version&quot;: { action: _upgradeVersionAction(&quot;patch&quot;) },
+      &quot;upgrade-dependencies&quot;: { action: _upgradeDependencies },
+      &quot;pin-dependencies&quot;: { action: _pinDependencies },
+      &quot;unpin-dependencies&quot;: { action: _unpinDependencies },
+      &quot;set-range-style&quot;: { action: _setRangeStyle },
+      &quot;sync-lockfile-versions&quot;: { action: _syncLockfileVersions },
+      &quot;sync-overrides&quot;: { action: _syncOverrides },
+      &quot;remove-dependency&quot;: { action: _removeDependency },
+      &quot;set-field&quot;: { action: _setField },
+      &quot;apply-template&quot;: { action: _applyTemplate },
+      diff: { action: _diff },
+    },
+  };
+
+  bag.command(DIRNAME, actions);
+}
+
+const exports = {
+  exec: exec,
+};
+
+export { exports as default };
+</code></pre></div></div></div></main></div><footer class="border-t border-(--clean-border) bg-background py-6 text-sm text-muted-foreground"><div class="mx-auto flex w-full max-w-screen-2xl flex-col items-start justify-between gap-2 px-4 md:flex-row md:items-center"><div class="flex items-center gap-1.5"><span>Documentation</span><span>© 2026</span></div></div></footer></div><script type="application/json" data-island-props>{"i0":{"language":"javascript","filename":"cli.js"},"i1":{"basePath":"/pkjutil/doc/jsdoc","searchIndexUrl":"/pkjutil/doc/jsdoc/_assets/search-index.my6j7li4-d472e37b.json"},"i2":{},"i3":{},"i4":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"PkjUtil","slug":"module/pkjutil/pkjutil","group":"Classes","order":0},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"pkjutil","slug":"module/pkjutil","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/cli-js","basePath":"/pkjutil/doc/jsdoc","collapsibleGroups":["Classes","Modules"]},"i5":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"PkjUtil","slug":"module/pkjutil/pkjutil","group":"Classes","order":0},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"pkjutil","slug":"module/pkjutil","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/cli-js","basePath":"/pkjutil/doc/jsdoc","collapsibleGroups":["Classes","Modules"]}}</script><script type="module">(function(){var map={"theme-toggle":"/pkjutil/doc/jsdoc/_islands/theme-toggle-TSWJMPLW.js","settings":"/pkjutil/doc/jsdoc/_islands/settings-36T5K3U2.js","code-viewer":"/pkjutil/doc/jsdoc/_islands/code-viewer-JDKMRZOS.js","embed":"/pkjutil/doc/jsdoc/_islands/embed-FE2IEIA7.js","playground":"/pkjutil/doc/jsdoc/_islands/playground-45464ETZ.js","tabs":"/pkjutil/doc/jsdoc/_islands/tabs-NRSQKCSU.js","sidebar":"/pkjutil/doc/jsdoc/_islands/sidebar-2B3LCYSC.js","mobile-nav":"/pkjutil/doc/jsdoc/_islands/mobile-nav-KT764FZR.js","toc":"/pkjutil/doc/jsdoc/_islands/toc-HD4TA3IG.js","toc-mobile":"/pkjutil/doc/jsdoc/_islands/toc-mobile-BKVU3Z3Z.js","cmdk":"/pkjutil/doc/jsdoc/_islands/cmdk-KJ3H2X27.js","code-tabs":"/pkjutil/doc/jsdoc/_islands/code-tabs-C56QW7VB.js","copy-btn":"/pkjutil/doc/jsdoc/_islands/copy-btn-R3HWD4ZQ.js","copy-page":"/pkjutil/doc/jsdoc/_islands/copy-page-ARRQL5RI.js"};var seen=new Set();document.querySelectorAll('[data-island]').forEach(function(el){seen.add(el.getAttribute('data-island'));});seen.forEach(function(name){var src=map[name];if(src){import(src);}});})();</script><script>(function(){function flash(h){var b=h.querySelector('[data-heading-anchor]');if(!b)return;b.setAttribute('data-copied','');window.setTimeout(function(){b.removeAttribute('data-copied');},3000);}function onClick(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('a'))return;var h=t.closest('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]');if(!h)return;var id=h.id;if(!id)return;var iconOnly=!!t.closest('[data-heading-anchor]');if(!iconOnly){if(location.hash.slice(1)===id){h.scrollIntoView();}else{location.hash=id;}}try{var url=location.origin+location.pathname+location.search+'#'+id;if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){flash(h);}).catch(function(){});}}catch(_){}}document.addEventListener('click',onClick);}());</script><script>(function(){var IDLE=700;var timers=new WeakMap();function onScroll(e){var el=e.target;if(el===document||el===window)el=document.documentElement;if(!el||!el.classList)return;el.classList.add('clean-scrolling');var prev=timers.get(el);if(prev)window.clearTimeout(prev);timers.set(el,window.setTimeout(function(){el.classList.remove('clean-scrolling');},IDLE));}document.addEventListener('scroll',onScroll,true);}());</script></body></html>

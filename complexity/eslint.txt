@@ -1,0 +1,6 @@
+Checked 2 files, found 0 errors and 2 warnings.
+
+lib/pkjutil.js
+  463:31  warning  Function has a complexity of 20. Maximum allowed is 10.  complexity
+  1368:23  warning  Function has a complexity of 14. Maximum allowed is 10.  complexity
+

@@ -1,0 +1,8 @@
+import pug from './pug.mjs'
+
+const lang = Object.freeze(JSON.parse("{\"fileTypes\":[],\"injectTo\":[\"text.html.vue\",\"text.pug\"],\"injectionSelector\":\"L:text.pug -comment -string -source -meta.tag -meta.raw-text.pug.vue\",\"name\":\"vue-pug-raw-text\",\"patterns\":[{\"begin\":\"^(?=(\\\\s*)s(?:cript(?:|[#(.].*(?:(?:text|application)/javascript|module).*)|tyle(?:|[#(.].*))\\\\.$)\",\"end\":\"^(?!\\\\G)(?!\\\\1\\\\s|\\\\s*$)\",\"name\":\"meta.raw-text.pug.vue\",\"patterns\":[{\"include\":\"text.pug\"}]}],\"scopeName\":\"vue.pug.raw-text\",\"embeddedLangs\":[\"pug\"]}"))
+
+export default [
+...pug,
+lang
+]

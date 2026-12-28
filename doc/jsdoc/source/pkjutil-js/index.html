@@ -1,0 +1,3392 @@
+<!doctype html><html lang="en" data-scrollbar="styled"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="generator" content="clean-jsdoc-theme 5.5.1" /><title>pkjutil.js</title><script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t==='dark'){d.dataset.theme='dark'}else{d.dataset.theme='light'}var fs=localStorage.getItem('clean-font-size');if(fs==='sm'){d.style.fontSize='15px'}else if(fs==='lg'){d.style.fontSize='18px'}var ls=localStorage.getItem('clean-line-spacing');if(ls==='compact'){d.style.setProperty('--clean-line-height','1.4')}else if(ls==='relaxed'){d.style.setProperty('--clean-line-height','1.8')}}catch(_){}}());</script><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&amp;family=Roboto:wght@400;500;600;700&amp;display=swap" /><link rel="stylesheet" href="/pkjutil/doc/jsdoc/_assets/styles.my6j7li4-d472e37b.css" /></head><body><div class="flex min-h-screen flex-col bg-background text-(--clean-fg)"><header class="sticky top-0 z-30 border-b border-(--clean-border) bg-background"><div class="mx-auto flex h-16 w-full min-w-0 max-w-screen-2xl items-center gap-4 px-4"><a href="/pkjutil/doc/jsdoc" class="flex min-w-0 items-center pl-3 no-underline"><span class="truncate text-lg font-heading font-bold text-(--clean-fg)">Documentation</span></a><div class="ml-auto flex shrink-0 items-center gap-1"><div class="flex items-center gap-1"><div data-island="cmdk" data-island-id="i1"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Search" title="Search (Ctrl K)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button></div></div><div class="hidden items-center gap-1 md:flex"><div data-island="theme-toggle" data-island-id="i2"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-label="Switch to dark theme" title="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div><div data-island="settings" data-island-id="i3"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Settings" title="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div><div class="md:hidden"><div data-island="mobile-nav" data-island-id="i4"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 text-muted-foreground hover:bg-accent hover:text-accent-foreground h-9 w-9" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open navigation" title="Menu"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-right" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg></button></div></div></div></div></header><div class="mx-auto grid w-full max-w-screen-2xl flex-1 grid-cols-1 gap-6 px-4 py-6 md:grid-cols-[16rem_minmax(0,1fr)]"><aside class="hidden md:block"><div class="sticky overflow-y-auto [scrollbar-gutter:stable] pr-2 top-20 max-h-[calc(100vh-6rem)]"><div data-island="sidebar" data-island-id="i5"><nav aria-label="Documentation navigation" class="text-(--clean-fg)"><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Home</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Classes</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/pkjutil/pkjutil" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">PkjUtil</span></a></li></ul></div><div class="mt-4 first:mt-0"><button type="button" aria-expanded="true" class="mb-1 flex w-full items-center rounded-xl py-1.5 px-3 text-left text-sm font-bold text-(--clean-fg) cursor-pointer hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Modules</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ml-auto shrink-0 transition-transform rotate-90" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/cli" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">cli</span></a></li><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/module/pkjutil" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">pkjutil</span></a></li></ul></div><div class="mt-4 first:mt-0"><ul class="m-0 list-none p-0"><li class="my-0.5"><a href="/pkjutil/doc/jsdoc/source" class="group flex items-start gap-x-3 w-full px-3 py-1.5 text-left text-sm no-underline break-words hyphens-auto overflow-hidden rounded-xl outline-offset-[-1px] cursor-pointer text-[var(--clean-fg)] hover:bg-[var(--clean-bg-muted)]"><span class="min-w-0 wrap-break-words">Source Files</span></a></li></ul></div></nav></div></div></aside><main class="min-w-0 px-4 md:px-8 lg:px-12"><div data-island="code-viewer" data-island-id="i0"><div class="my-4 overflow-hidden rounded-lg border border-(--clean-border) bg-(--clean-bg)"><div class="flex items-center justify-between border-b border-(--clean-border) bg-(--clean-bg-muted) px-3 py-2 text-sm"><span class="font-mono text-(--clean-fg)">pkjutil.js</span><span class="text-xs text-(--clean-fg-muted)">javascript</span></div><div class="h-[calc(100vh-13rem)] min-h-[24rem]"><pre class="m-0 h-full overflow-auto whitespace-pre p-4 text-sm leading-relaxed text-(--clean-fg)"><code class="language-javascript">/**
+ * @module pkjutil
+ */
+&quot;use strict&quot;;
+import _ from &quot;lodash&quot;;
+import async from &quot;async&quot;;
+import child_process from &quot;child_process&quot;;
+import &quot;colors&quot;;
+import fs from &quot;fs&quot;;
+import { builtinModules } from &quot;module&quot;;
+import p from &quot;path&quot;;
+import semver from &quot;semver&quot;;
+import util from &quot;util&quot;;
+
+const HTTP_TIMEOUT = 30000;
+
+// npm registry abbreviated package metadata, carries all published versions
+// without the full manifest of each version
+const ABBREVIATED_METADATA_TYPE = &quot;application/vnd.npm.install-v1+json&quot;;
+
+// source files scanned for imports by check-unused and check-missing
+const SOURCE_FILE_PATTERN = /\.(?:js|mjs|cjs|jsx|ts|mts|cts|tsx)$/;
+
+// module specifiers in import, export from, require(), and import() forms
+const IMPORT_PATTERNS = [
+  /\bimport\s+(?:[\w$*{}\s,]+?\s+from\s+)?[&quot;']([^&quot;'\n]+)[&quot;']/g,
+  /\bexport\s+[\w$*{}\s,]+?\s+from\s+[&quot;']([^&quot;'\n]+)[&quot;']/g,
+  /\b(?:require(?:\.resolve)?|import)\s*\(\s*[&quot;']([^&quot;'\n]+)[&quot;']\s*\)/g,
+];
+
+// dependencies types whose versions are rewritten by pin-dependencies,
+// unpin-dependencies, set-range-style, and sync-lockfile-versions, peer
+// dependencies are left out since their ranges are for the package users
+const REWRITE_TYPES = [
+  &quot;dependencies&quot;,
+  &quot;devDependencies&quot;,
+  &quot;optionalDependencies&quot;,
+  &quot;optDependencies&quot;,
+];
+
+// a single version with an optional ^ or ~ range operator, e.g. ^1.2.3
+const PLAIN_VERSION_PATTERN =
+  /^([\^~]?)v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)$/;
+
+const RANGE_STYLES = [&quot;^&quot;, &quot;~&quot;, &quot;exact&quot;];
+
+// standard order of package.json top level fields, used by sort-fields
+const FIELD_ORDER = [
+  &quot;name&quot;,
+  &quot;version&quot;,
+  &quot;private&quot;,
+  &quot;description&quot;,
+  &quot;keywords&quot;,
+  &quot;homepage&quot;,
+  &quot;bugs&quot;,
+  &quot;repository&quot;,
+  &quot;funding&quot;,
+  &quot;license&quot;,
+  &quot;author&quot;,
+  &quot;contributors&quot;,
+  &quot;maintainers&quot;,
+  &quot;type&quot;,
+  &quot;exports&quot;,
+  &quot;main&quot;,
+  &quot;module&quot;,
+  &quot;browser&quot;,
+  &quot;types&quot;,
+  &quot;typings&quot;,
+  &quot;bin&quot;,
+  &quot;man&quot;,
+  &quot;directories&quot;,
+  &quot;files&quot;,
+  &quot;workspaces&quot;,
+  &quot;scripts&quot;,
+  &quot;config&quot;,
+  &quot;dependencies&quot;,
+  &quot;devDependencies&quot;,
+  &quot;peerDependencies&quot;,
+  &quot;peerDependenciesMeta&quot;,
+  &quot;optionalDependencies&quot;,
+  &quot;optDependencies&quot;,
+  &quot;bundleDependencies&quot;,
+  &quot;bundledDependencies&quot;,
+  &quot;overrides&quot;,
+  &quot;engines&quot;,
+  &quot;os&quot;,
+  &quot;cpu&quot;,
+  &quot;preferGlobal&quot;,
+  &quot;publishConfig&quot;,
+];
+
+// repository shorthand, e.g. user/repo or gitlab:user/repo
+const REPOSITORY_SHORTHAND_PATTERN =
+  /^(?:(github|gitlab|bitbucket):)?([\w.-]+)\/([\w.-]+?)(?:\.git)?$/;
+
+const REPOSITORY_HOSTS = {
+  github: &quot;github.com&quot;,
+  gitlab: &quot;gitlab.com&quot;,
+  bitbucket: &quot;bitbucket.org&quot;,
+};
+
+// git revision and path, e.g. HEAD:package.json or v1.0.0:./package.json
+const GIT_SOURCE_PATTERN = /^[^-:][^:]*:.+$/;
+// dependencies types followed when reading the installed packages graph,
+// a dependency declared in more than one type takes the first one
+const ROOT_GRAPH_TYPES = [
+  &quot;dependencies&quot;,
+  &quot;devDependencies&quot;,
+  &quot;optionalDependencies&quot;,
+  &quot;peerDependencies&quot;,
+];
+const GRAPH_TYPES = [
+  &quot;dependencies&quot;,
+  &quot;optionalDependencies&quot;,
+  &quot;peerDependencies&quot;,
+];
+// optional and peer dependencies are fine to be missing
+const REQUIRED_GRAPH_TYPES = [&quot;dependencies&quot;, &quot;devDependencies&quot;];
+const MAX_WHY_PATHS = 100;
+const UNSAFE_KEYS = [&quot;__proto__&quot;, &quot;constructor&quot;, &quot;prototype&quot;];
+const DEPENDENCY_TYPES = [
+  &quot;dependencies&quot;,
+  &quot;devDependencies&quot;,
+  &quot;peerDependencies&quot;,
+  &quot;optDependencies&quot;,
+];
+// npm registry endpoint returning the advisories affecting the given package
+// versions, the same endpoint used by npm audit
+const BULK_ADVISORIES_PATH = &quot;-/npm/v1/security/advisories/bulk&quot;;
+// package.json field where sync-overrides tracks the overrides it manages,
+// so that overrides written by hand are never changed or removed
+const MANAGED_FIELD = &quot;pkjutil&quot;;
+const MANAGED_OVERRIDES_KEY = &quot;managedOverrides&quot;;
+const LOCK_PREFIX = &quot;node_modules/&quot;;
+const MAX_ADVISORY_IDS = 3;
+
+/**
+ * Get the location of the package that a package-lock.json location is
+ * nested in, e.g. node_modules/a for node_modules/a/node_modules/@s/b.
+ *
+ * @private
+ * @param {String} loc - package location in package-lock.json packages
+ * @return {String} parent package location, an empty string for the root
+ */
+function _lockParent(loc) {
+  const i = loc.lastIndexOf(LOCK_PREFIX);
+  return i &lt;= 0 ? &quot;&quot; : loc.slice(0, i - 1);
+}
+
+/**
+ * Read the dependency graph from the packages of a package-lock.json file,
+ * lockfileVersion 2 or 3. Each dependency is resolved the way Node.js does,
+ * from the nearest node_modules directory up to the root.
+ *
+ * @private
+ * @param {Object} lock - parsed package-lock.json object
+ * @return {Object} graph, mapping each package location to its name,
+ *   version, and edges, each edge has the dependency name, type, range, and
+ *   loc, the location of the resolved package, the root package location is
+ *   an empty string, dependencies that are not in the lockfile are left out
+ */
+function _lockGraph(lock) {
+  const packages = lock.packages || {};
+
+  function resolve(name, fromLoc) {
+    let loc = fromLoc;
+    for (;;) {
+      const candidate = (loc ? loc + &quot;/&quot; : &quot;&quot;) + LOCK_PREFIX + name;
+      const entry = packages[candidate];
+      if (_.isPlainObject(entry)) {
+        return entry.link ? entry.resolved : candidate;
+      }
+      if (!loc) {
+        return null;
+      }
+      loc = _lockParent(loc);
+    }
+  }
+
+  const graph = {};
+  Object.keys(packages).forEach(function (loc) {
+    const entry = packages[loc];
+    if (!_.isPlainObject(entry) || entry.link) {
+      return;
+    }
+    const types = loc === &quot;&quot; ? ROOT_GRAPH_TYPES : GRAPH_TYPES;
+    const names = {};
+    const edges = [];
+    types.forEach(function (type) {
+      _.each(entry[type], function (range, name) {
+        const depLoc = resolve(name, loc);
+        if (!names[name] &amp;&amp; depLoc &amp;&amp; _.isPlainObject(packages[depLoc])) {
+          names[name] = true;
+          edges.push({ name: name, type: type, range: range, loc: depLoc });
+        }
+      });
+    });
+    graph[loc] = {
+      name:
+        entry.name ||
+        (loc === &quot;&quot;
+          ? &quot;&quot;
+          : loc.slice(loc.lastIndexOf(LOCK_PREFIX) + LOCK_PREFIX.length)),
+      version: entry.version,
+      edges: edges,
+    };
+  });
+  return graph;
+}
+
+/**
+ * Get the package name from an overrides key, i.e. without the version
+ * range, e.g. glob for glob@7 and @s/b for @s/b@^2.
+ *
+ * @private
+ * @param {String} key - overrides key
+ * @return {String} package name
+ */
+function _overrideName(key) {
+  const i = key.indexOf(&quot;@&quot;, 1);
+  return i === -1 ? key : key.slice(0, i);
+}
+
+/**
+ * Get the advisories affecting a version.
+ *
+ * @private
+ * @param {String} version - package version
+ * @param {Array} advisories - advisories of the package, each one has a
+ *   vulnerable_versions range
+ * @return {Array} advisories whose vulnerable versions range has the version
+ */
+function _affecting(version, advisories) {
+  return advisories.filter(function (advisory) {
+    return (
+      typeof advisory.vulnerable_versions === &quot;string&quot; &amp;&amp;
+      semver.satisfies(version, advisory.vulnerable_versions)
+    );
+  });
+}
+
+/**
+ * Get the IDs of advisories, the GHSA ID when the advisory URL has one, up
+ * to MAX_ADVISORY_IDS of them followed by the number of the others.
+ *
+ * @private
+ * @param {Array} advisories - advisories from the npm registry
+ * @return {String} comma separated advisory IDs
+ */
+function _advisoryIds(advisories) {
+  const ids = _.uniq(
+    advisories.map(function (advisory) {
+      const match = String(advisory.url || &quot;&quot;).match(/GHSA(?:-\w{4}){3}$/);
+      return match ? match[0] : String(advisory.id);
+    }),
+  );
+  return ids.length > MAX_ADVISORY_IDS
+    ? util.format(
+        &quot;%s, and %d more&quot;,
+        ids.slice(0, MAX_ADVISORY_IDS).join(&quot;, &quot;),
+        ids.length - MAX_ADVISORY_IDS,
+      )
+    : ids.join(&quot;, &quot;);
+}
+
+/**
+ * Find the lowest version that fixes the advisories of a package, at or
+ * above a minimum version, so that an override never downgrades a
+ * dependency. A version in the same major as the minimum version is
+ * preferred over a version in a newer major. The latest version in the
+ * caret range of the fixed version has to be fixed too, since npm resolves
+ * the override range to it.
+ *
+ * @private
+ * @param {Array} versions - published versions of the package, in any order
+ * @param {Array} advisories - advisories of the package
+ * @param {String} minVersion - minimum version
+ * @return {String} the fixed version, null when there is none
+ */
+function _fixedVersion(versions, advisories, minVersion) {
+  const fixed = versions
+    .filter(function (version) {
+      return (
+        semver.gte(version, minVersion) &amp;&amp;
+        _affecting(version, advisories).length === 0 &amp;&amp;
+        _affecting(semver.maxSatisfying(versions, &quot;^&quot; + version), advisories)
+          .length === 0
+      );
+    })
+    .sort(semver.compare);
+  const sameMajor = fixed.find(function (version) {
+    return semver.major(version) === semver.major(minVersion);
+  });
+  return sameMajor || fixed[0] || null;
+}
+
+/**
+ * Get the names of packages targeted by overrides that are not managed by
+ * sync-overrides, i.e. written by hand, at any depth.
+ *
+ * @private
+ * @param {Object} overrides - overrides field of package.json
+ * @param {Object} managed - managed overrides, mapping each overrides key to
+ *   an array of the dependency names under it
+ * @return {Object} set of package names, as object keys
+ */
+function _unmanagedTargets(overrides, managed) {
+  const targets = {};
+  function walk(obj, managedNames) {
+    _.each(_.omit(obj, managedNames), function (value, key) {
+      if (key === &quot;.&quot;) {
+        return;
+      }
+      if (!_.isPlainObject(value) || typeof value[&quot;.&quot;] === &quot;string&quot;) {
+        targets[_overrideName(key)] = true;
+      }
+      if (_.isPlainObject(value)) {
+        walk(value, obj === overrides ? managed[key] || [] : []);
+      }
+    });
+  }
+  walk(overrides || {}, []);
+  return targets;
+}
+
+/**
+ * Add, update, and remove the overrides managed by sync-overrides.
+ *
+ * A vulnerable dependency is grouped by the package declaring it and that
+ * package's major version, and overridden under an overrides key such as
+ * glob@7, so that the override never applies to a newer major of the
+ * declaring package, nor to the dependency where another package declares
+ * it. An override is added when an installed version is vulnerable and the
+ * latest version within a declared range is still vulnerable, i.e. a
+ * package-lock.json update can't fix it. A managed override is removed once
+ * the latest versions within the declared ranges are no longer vulnerable,
+ * or when no package declares the dependency anymore. Direct dependencies
+ * and overrides written by hand are never changed.
+ *
+ * @private
+ * @param {Object} pkg - parsed package.json object, modified in place
+ * @param {Object} graph - dependency graph from _lockGraph
+ * @param {Object} versionsByName - maps each dependency name to an object
+ *   with versions, all published versions, and candidates, the published
+ *   versions that are neither pre-release nor deprecated
+ * @param {Object} advisoriesByName - maps each dependency name to its
+ *   advisories
+ * @return {Object} result, with messages, an array of messages describing
+ *   each change or finding, and changed, true when package.json is modified
+ */
+function _applyOverrides(pkg, graph, versionsByName, advisoriesByName) {
+  const messages = [];
+  const overrides = _.isPlainObject(pkg.overrides) ? pkg.overrides : {};
+  const tracker = _.isPlainObject(pkg[MANAGED_FIELD]) ? pkg[MANAGED_FIELD] : {};
+  let changed = false;
+
+  // managed overrides that still exist, an override removed by hand is no
+  // longer tracked
+  const managed = {};
+  _.each(tracker[MANAGED_OVERRIDES_KEY], function (names, key) {
+    const kept = _.isPlainObject(overrides[key])
+      ? _.filter(names, function (name) {
+          return typeof name === &quot;string&quot; &amp;&amp; _.has(overrides[key], name);
+        })
+      : [];
+    if (kept.length > 0) {
+      managed[key] = _.uniq(kept);
+    }
+  });
+  if (!_.isEqual(managed, tracker[MANAGED_OVERRIDES_KEY] || {})) {
+    changed = true;
+  }
+  const unmanaged = _unmanagedTargets(overrides, managed);
+
+  function affecting(name, version) {
+    return semver.valid(version)
+      ? _affecting(version, advisoriesByName[name] || [])
+      : [];
+  }
+  function isManaged(key, name) {
+    return (managed[key] || []).includes(name);
+  }
+  function remove(key, name) {
+    delete overrides[key][name];
+    if (_.isEmpty(overrides[key])) {
+      delete overrides[key];
+    }
+    managed[key] = _.without(managed[key], name);
+    if (managed[key].length === 0) {
+      delete managed[key];
+    }
+    changed = true;
+  }
+
+  const root = graph[&quot;&quot;] || { edges: [] };
+  root.edges.forEach(function (edge) {
+    const version = graph[edge.loc].version;
+    const found = affecting(edge.name, version);
+    if (found.length > 0) {
+      messages.push(
+        util.format(
+          &quot;%s - %s - %s is vulnerable (%s), upgrade it instead, a direct dependency is never overridden&quot;,
+          edge.name,
+          edge.type,
+          version,
+          _advisoryIds(found),
+        ),
+      );
+    }
+  });
+
+  // npm rejects an overrides key with a version range for a direct
+  // dependency (EOVERRIDE), so a direct dependency is keyed by its name
+  const directNames = _.map(root.edges, &quot;name&quot;);
+  function keyOf(node) {
+    return directNames.includes(node.name)
+      ? node.name
+      : node.name + &quot;@&quot; + semver.major(node.version);
+  }
+  function isKeyed(node, loc) {
+    return (
+      loc !== &quot;&quot; &amp;&amp;
+      semver.valid(node.version) &amp;&amp;
+      !UNSAFE_KEYS.includes(node.name)
+    );
+  }
+
+  // group the edges to each vulnerable or overridden dependency by the
+  // overrides key of the declaring package, along with the dependents of
+  // each package location
+  const groups = {};
+  const dependents = {};
+  _.each(graph, function (node, loc) {
+    node.edges.forEach(function (edge) {
+      dependents[edge.loc] = (dependents[edge.loc] || []).concat([loc]);
+    });
+    if (!isKeyed(node, loc)) {
+      return;
+    }
+    const key = keyOf(node);
+    node.edges.forEach(function (edge) {
+      if (!_.has(versionsByName, edge.name)) {
+        return;
+      }
+      const id = key + &quot; &quot; + edge.name;
+      groups[id] = groups[id] || {
+        key: key,
+        name: edge.name,
+        edges: [],
+        locs: [],
+      };
+      groups[id].edges.push({
+        range: edge.range,
+        version: graph[edge.loc].version,
+        loc: edge.loc,
+      });
+      groups[id].locs = _.union(groups[id].locs, [loc]);
+    });
+  });
+
+  // plan each group, kind is set (add or update), keep, remove, or note
+  const plans = {};
+  Object.keys(groups).forEach(function (id) {
+    const group = groups[id];
+    const key = group.key;
+    const name = group.name;
+    const label = util.format(&quot;%s - overrides.%s&quot;, name, key);
+    // a note isn't about an override, it names the declaring package
+    const noteLabel = util.format(&quot;%s - %s&quot;, name, key);
+    const versions = versionsByName[name];
+    const advisories = advisoriesByName[name] || [];
+    const managedHere = isManaged(key, name);
+    function plan(kind, message, value) {
+      plans[id] = { kind: kind, message: message, value: value };
+    }
+    // npm install keeps a locked version that predates an override, so a
+    // kept override is reported when package-lock.json doesn't follow it
+    function staleMessage(value) {
+      const stale = _.uniqBy(
+        group.edges.filter(function (edge) {
+          return (
+            semver.valid(edge.version) &amp;&amp; !semver.satisfies(edge.version, value)
+          );
+        }),
+        &quot;loc&quot;,
+      );
+      if (stale.length === 0) {
+        return null;
+      }
+      const found = _.uniqBy(
+        _.flatMap(stale, function (edge) {
+          return affecting(name, edge.version);
+        }),
+        &quot;id&quot;,
+      );
+      return util.format(
+        &quot;%s - not applied, package-lock.json has %s%s, remove %s from package-lock.json and run npm install&quot;,
+        label,
+        _.uniq(_.map(stale, &quot;version&quot;)).sort(semver.compare).join(&quot;, &quot;),
+        found.length > 0
+          ? util.format(&quot; which is vulnerable (%s)&quot;, _advisoryIds(found))
+          : &quot;&quot;,
+        _.map(stale, &quot;loc&quot;).sort().join(&quot;, &quot;),
+      );
+    }
+
+    const installed = _.uniqBy(
+      _.flatMap(group.edges, function (edge) {
+        return affecting(name, edge.version);
+      }),
+      &quot;id&quot;,
+    );
+    if (installed.length === 0 &amp;&amp; !managedHere) {
+      return;
+    }
+
+    // the versions that npm resolves the declared ranges to without an
+    // override, deprecated versions only when nothing else satisfies
+    const resolved = _.uniq(
+      group.edges
+        .map(function (edge) {
+          return semver.validRange(edge.range)
+            ? semver.maxSatisfying(versions.candidates, edge.range) ||
+                semver.maxSatisfying(versions.versions, edge.range)
+            : null;
+        })
+        .filter(Boolean),
+    ).sort(semver.rcompare);
+    const stillAffecting = _.uniqBy(
+      _.flatMap(resolved, function (version) {
+        return affecting(name, version);
+      }),
+      &quot;id&quot;,
+    );
+
+    if (stillAffecting.length === 0) {
+      if (managedHere) {
+        plan(
+          &quot;remove&quot;,
+          util.format(
+            &quot;%s - removed, the declared ranges resolve to fixed versions&quot;,
+            label,
+          ),
+        );
+      } else {
+        plan(
+          &quot;note&quot;,
+          util.format(
+            &quot;%s - vulnerable (%s), no override needed since the declared ranges have a fixed version, re-resolve %s in package-lock.json&quot;,
+            noteLabel,
+            _advisoryIds(installed),
+            name,
+          ),
+        );
+      }
+      return;
+    }
+
+    if (!managedHere &amp;&amp; unmanaged[name]) {
+      plan(
+        &quot;note&quot;,
+        util.format(&quot;%s - skipped, %s is overridden by hand&quot;, noteLabel, name),
+      );
+      return;
+    }
+    if (_.has(overrides, key) &amp;&amp; !_.isPlainObject(overrides[key])) {
+      plan(
+        &quot;note&quot;,
+        util.format(
+          &quot;%s - skipped, overrides.%s is not an object&quot;,
+          noteLabel,
+          key,
+        ),
+      );
+      return;
+    }
+
+    const current = managedHere ? overrides[key][name] : null;
+    const currentVersion =
+      typeof current === &quot;string&quot; &amp;&amp; semver.validRange(current)
+        ? semver.maxSatisfying(versions.candidates, current) ||
+          semver.maxSatisfying(versions.versions, current)
+        : null;
+    if (
+      currentVersion &amp;&amp;
+      affecting(name, currentVersion).length === 0 &amp;&amp;
+      semver.gte(currentVersion, resolved[0])
+    ) {
+      if (semver.valid(current)) {
+        plan(&quot;keep&quot;, staleMessage(current), current);
+      } else {
+        // a range written by an earlier version of sync-overrides, npm 10 ci
+        // fails once a newer version within it is published
+        plan(
+          &quot;set&quot;,
+          util.format(
+            &quot;%s - pinned %s to %s, an override range breaks npm ci on npm 10 once a newer version within it is published&quot;,
+            label,
+            current,
+            currentVersion,
+          ),
+          currentVersion,
+        );
+      }
+      return;
+    }
+
+    const fixed = _fixedVersion(versions.candidates, advisories, resolved[0]);
+    if (!fixed) {
+      plan(
+        &quot;note&quot;,
+        util.format(
+          &quot;%s - vulnerable (%s), no fixed version at or above %s&quot;,
+          noteLabel,
+          _advisoryIds(stillAffecting),
+          resolved[0],
+        ),
+      );
+      return;
+    }
+    // an exact version, since npm 10 ci re-resolves an override range and
+    // fails once a newer version within it is published, pinned to the
+    // latest version in the caret range of the fixed version, i.e. what npm
+    // would install for that range, which _fixedVersion checks is fixed
+    const pinned = semver.maxSatisfying(versions.candidates, &quot;^&quot; + fixed);
+    plan(
+      &quot;set&quot;,
+      util.format(
+        &quot;%s - %s %s, fixes %s&quot;,
+        label,
+        current ? &quot;updated to&quot; : &quot;added&quot;,
+        pinned,
+        _advisoryIds(stillAffecting),
+      ),
+      pinned,
+    );
+  });
+
+  // a package location is replaced when the overrides of all its dependents
+  // move it to a version outside its own, e.g. glob@13 under mocha once
+  // mocha's glob is overridden to ^14, then the overrides planned for the
+  // dependencies it declares are not needed
+  function isReplaced(loc) {
+    const node = graph[loc];
+    const parents = dependents[loc] || [];
+    return (
+      parents.length > 0 &amp;&amp;
+      parents.every(function (parentLoc) {
+        const parent = graph[parentLoc];
+        const planned =
+          isKeyed(parent, parentLoc) &amp;&amp; plans[keyOf(parent) + &quot; &quot; + node.name];
+        return (
+          planned &amp;&amp;
+          (planned.kind === &quot;set&quot; || planned.kind === &quot;keep&quot;) &amp;&amp;
+          !semver.satisfies(node.version, planned.value)
+        );
+      })
+    );
+  }
+  const visited = {};
+  Object.keys(groups)
+    .sort()
+    .forEach(function (id) {
+      const group = groups[id];
+      const planned = plans[id];
+      visited[id] = true;
+      if (!planned) {
+        return;
+      }
+      if (group.locs.every(isReplaced)) {
+        if (isManaged(group.key, group.name)) {
+          remove(group.key, group.name);
+          messages.push(
+            util.format(
+              &quot;%s - overrides.%s - removed, %s is replaced by another override&quot;,
+              group.name,
+              group.key,
+              group.key,
+            ),
+          );
+        }
+        return;
+      }
+      if (planned.kind === &quot;remove&quot;) {
+        remove(group.key, group.name);
+      } else if (planned.kind === &quot;set&quot;) {
+        overrides[group.key] = overrides[group.key] || {};
+        overrides[group.key][group.name] = planned.value;
+        managed[group.key] = _.union(managed[group.key] || [], [
+          group.name,
+        ]).sort();
+        changed = true;
+      }
+      if (planned.message) {
+        messages.push(planned.message);
+      }
+    });
+
+  // managed overrides of dependencies that no package declares anymore
+  _.each(_.cloneDeep(managed), function (names, key) {
+    names.forEach(function (name) {
+      if (!visited[key + &quot; &quot; + name]) {
+        remove(key, name);
+        messages.push(
+          util.format(
+            &quot;%s - overrides.%s - removed, no package declares it anymore&quot;,
+            name,
+            key,
+          ),
+        );
+      }
+    });
+  });
+
+  if (_.isEmpty(overrides)) {
+    delete pkg.overrides;
+  } else {
+    pkg.overrides = overrides;
+  }
+  if (_.isEmpty(managed)) {
+    delete tracker[MANAGED_OVERRIDES_KEY];
+  } else {
+    tracker[MANAGED_OVERRIDES_KEY] = managed;
+  }
+  if (_.isEmpty(tracker)) {
+    delete pkg[MANAGED_FIELD];
+  } else {
+    pkg[MANAGED_FIELD] = tracker;
+  }
+  return { messages: messages, changed: changed };
+}
+
+/**
+ * Find the latest published version within an upgrade level of the current
+ * version, ignoring pre-release versions and versions newer than the latest
+ * dist-tag.
+ *
+ * @private
+ * @param {Object} metadata - package metadata from the registry, with
+ *   versions and dist-tags properties
+ * @param {String} [currVersion] - current major.minor.patch version
+ * @param {String} level - upgrade level, minor keeps the major number, patch
+ *   keeps the major and minor numbers
+ * @return {String} the latest version within the level, the current version
+ *   when there is no newer one, or null when there is no current version
+ */
+function _latestVersionWithin(metadata, currVersion, level) {
+  if (!currVersion) {
+    return null;
+  }
+  const latestTag = (metadata[&quot;dist-tags&quot;] || {}).latest;
+  const candidates = _.keys(metadata.versions).filter(function (version) {
+    return (
+      semver.valid(version) &amp;&amp;
+      !semver.prerelease(version) &amp;&amp;
+      (!latestTag || semver.lte(version, latestTag)) &amp;&amp;
+      semver.major(version) === semver.major(currVersion) &amp;&amp;
+      (level === &quot;minor&quot; || semver.minor(version) === semver.minor(currVersion))
+    );
+  });
+  const latest = semver.maxSatisfying(candidates, &quot;*&quot;);
+  return latest &amp;&amp; semver.gt(latest, currVersion) ? latest : currVersion;
+}
+
+/**
+ * Get the license of a package, from the license field, or the legacy
+ * license object and licenses array forms.
+ *
+ * @private
+ * @param {Object} pkg - parsed package.json object
+ * @return {String} SPDX license expression, UNKNOWN when there is none
+ */
+function _licenseOf(pkg) {
+  let license = pkg.license;
+  if (license &amp;&amp; license.type) {
+    license = license.type;
+  } else if (!license &amp;&amp; Array.isArray(pkg.licenses)) {
+    license = pkg.licenses
+      .map(function (item) {
+        return item.type || item;
+      })
+      .join(&quot; OR &quot;);
+  }
+  return typeof license === &quot;string&quot; &amp;&amp; license.trim() !== &quot;&quot;
+    ? license.trim()
+    : &quot;UNKNOWN&quot;;
+}
+
+/**
+ * Check a license expression against allowed and denied licenses.
+ * License IDs are compared case-insensitively, WITH exceptions are ignored.
+ * An expression with OR is allowed when any of its licenses is allowed,
+ * otherwise all of its licenses must be allowed. An expression is denied
+ * when any of its licenses is denied.
+ *
+ * @private
+ * @param {String} license - SPDX license expression
+ * @param {Array} allow - allowed license IDs, any license is allowed when
+ *   empty
+ * @param {Array} deny - denied license IDs
+ * @return {String} reason why the license is not accepted, null when it is
+ */
+function _licenseProblem(license, allow, deny) {
+  function lower(ids) {
+    return ids.map(function (id) {
+      return id.toLowerCase();
+    });
+  }
+  const ids = lower(
+    license
+      .replace(/\s+WITH\s+\S+/gi, &quot;&quot;)
+      .split(/\s+(?:OR|AND)\s+|[()]/i)
+      .map(function (id) {
+        return id.trim();
+      })
+      .filter(function (id) {
+        return id !== &quot;&quot;;
+      }),
+  );
+  const allowed = lower(allow);
+  const denied = lower(deny);
+  if (
+    ids.some(function (id) {
+      return denied.includes(id);
+    })
+  ) {
+    return util.format(&quot;has denied license %s&quot;, license);
+  }
+  const isAllowed = function (id) {
+    return allowed.includes(id);
+  };
+  const accepted = / OR /i.test(license)
+    ? ids.some(isAllowed)
+    : ids.every(isAllowed);
+  if (allowed.length > 0 &amp;&amp; !accepted) {
+    return util.format(&quot;has license %s, which is not allowed&quot;, license);
+  }
+  return null;
+}
+
+/**
+ * Check a package name against npm's package naming rules.
+ *
+ * @private
+ * @param {*} name - package name
+ * @return {String} reason why the name is invalid, null when it is valid
+ */
+function _nameProblem(name) {
+  if (typeof name !== &quot;string&quot; || name === &quot;&quot;) {
+    return &quot;name must be a non-empty string&quot;;
+  }
+  const scoped = name.match(/^@([^/]+)\/(.+)$/);
+  const parts = scoped ? [scoped[1], scoped[2]] : [name];
+  let problem = null;
+  if (name.length > 214) {
+    problem = &quot;name must not be longer than 214 characters&quot;;
+  } else if (name !== name.toLowerCase()) {
+    problem = &quot;name must be lowercase&quot;;
+  } else if (/^[._]/.test(name)) {
+    problem = &quot;name must not start with . or _&quot;;
+  } else if (
+    parts.some(function (part) {
+      return encodeURIComponent(part) !== part;
+    })
+  ) {
+    problem = &quot;name must only contain URL-safe characters&quot;;
+  }
+  return problem;
+}
+
+/**
+ * Check a license field value, which must be an SPDX license expression,
+ * UNLICENSED, or SEE LICENSE IN &lt;file>.
+ *
+ * @private
+ * @param {*} license - license field value
+ * @return {String} reason why the license is invalid, null when it is valid
+ */
+function _licenseFieldProblem(license) {
+  if (typeof license !== &quot;string&quot; || license.trim() === &quot;&quot;) {
+    return &quot;license must be a non-empty string, e.g. MIT&quot;;
+  }
+  if (
+    license === &quot;UNLICENSED&quot; ||
+    /^SEE LICENSE IN \S+/.test(license) ||
+    /^[A-Za-z0-9.+\-() :]+$/.test(license)
+  ) {
+    return null;
+  }
+  return util.format(
+    &quot;license %s is not a valid SPDX license expression&quot;,
+    license,
+  );
+}
+
+/**
+ * List the file paths a package.json refers to in its main, bin, and
+ * exports fields. Export paths with * patterns are not included.
+ *
+ * @private
+ * @param {Object} pkg - parsed package.json object
+ * @return {Array} pairs of field name and file path, e.g.
+ *   [&quot;bin.cli&quot;, &quot;./cli.js&quot;] or ['exports[&quot;.&quot;]', &quot;./main.js&quot;]
+ */
+function _referencedFiles(pkg) {
+  const refs = [];
+  function add(field, value) {
+    if (typeof value === &quot;string&quot;) {
+      if (!value.includes(&quot;*&quot;)) {
+        refs.push([field, value]);
+      }
+    } else if (_.isPlainObject(value) || Array.isArray(value)) {
+      _.each(value, function (item, key) {
+        let name;
+        if (Array.isArray(value)) {
+          name = util.format(&quot;%s[%d]&quot;, field, key);
+        } else if (/^[A-Za-z_$][\w$]*$/.test(key)) {
+          name = util.format(&quot;%s.%s&quot;, field, key);
+        } else {
+          name = util.format('%s[&quot;%s&quot;]', field, key);
+        }
+        add(name, item);
+      });
+    }
+  }
+  add(&quot;main&quot;, pkg.main);
+  add(&quot;bin&quot;, pkg.bin);
+  add(&quot;exports&quot;, pkg.exports);
+  return refs;
+}
+
+/**
+ * Get the package name a module specifier refers to, e.g. lodash for
+ * lodash/fp, @scope/name for @scope/name/sub.
+ *
+ * @private
+ * @param {String} specifier - module specifier from an import or require
+ * @return {String} package name, null for relative and absolute paths,
+ *   subpath imports, and Node.js built-in modules
+ */
+function _packageName(specifier) {
+  if (/^(?:[./#]|node:)/.test(specifier)) {
+    return null;
+  }
+  const parts = specifier.split(&quot;/&quot;);
+  const name = specifier.startsWith(&quot;@&quot;)
+    ? parts.slice(0, 2).join(&quot;/&quot;)
+    : parts[0];
+  return builtinModules.includes(name) ? null : name;
+}
+
+/**
+ * Check a field path for keys that would reach the object prototype.
+ *
+ * @private
+ * @param {Array} keys - field path keys
+ * @return {Boolean} true when none of the keys is __proto__, constructor,
+ *   or prototype
+ */
+function _safeKeys(keys) {
+  return !keys.some(function (key) {
+    return UNSAFE_KEYS.includes(key);
+  });
+}
+
+/**
+ * Format field path keys into a field path, using square brackets for keys
+ * that can't be dot separated, e.g. exports[&quot;./feature&quot;].
+ *
+ * @private
+ * @param {Array} keys - field path keys
+ * @return {String} field path
+ */
+function _fieldPath(keys) {
+  return keys
+    .map(function (key, i) {
+      if (/^[^.[\]&quot;'\s]+$/.test(key)) {
+        return i === 0 ? key : &quot;.&quot; + key;
+      }
+      return &quot;[&quot; + JSON.stringify(key) + &quot;]&quot;;
+    })
+    .join(&quot;&quot;);
+}
+
+/**
+ * Set a field value, and add a message describing the change.
+ *
+ * @private
+ * @param {Object} pkg - package.json content
+ * @param {Array} keys - field path keys
+ * @param {*} value - new field value
+ * @param {Array} messages - messages to add to
+ */
+function _setFieldValue(pkg, keys, value, messages) {
+  const path = _fieldPath(keys);
+  const newValue = JSON.stringify(value);
+  if (!_.has(pkg, keys)) {
+    messages.push(util.format(&quot;%s - set to %s&quot;, path, newValue));
+    _.set(pkg, keys, value);
+  } else if (_.isEqual(_.get(pkg, keys), value)) {
+    messages.push(util.format(&quot;%s - unchanged %s&quot;, path, newValue));
+  } else {
+    messages.push(
+      util.format(
+        &quot;%s - changed %s to %s&quot;,
+        path,
+        JSON.stringify(_.get(pkg, keys)),
+        newValue,
+      ),
+    );
+    _.set(pkg, keys, value);
+  }
+}
+
+/**
+ * Deep merge template fields into package.json content, objects are merged
+ * while any other values, including arrays, are replaced.
+ *
+ * @private
+ * @param {Object} pkg - package.json content
+ * @param {Object} template - template fields
+ * @param {Array} parentKeys - field path keys of the template fields
+ * @param {Boolean} keepExisting - keep fields already in package.json
+ * @param {Array} messages - messages to add to
+ */
+function _mergeTemplate(pkg, template, parentKeys, keepExisting, messages) {
+  Object.keys(template).forEach(function (key) {
+    const keys = parentKeys.concat([key]);
+    const value = template[key];
+    if (_.isPlainObject(value) &amp;&amp; _.isPlainObject(_.get(pkg, keys))) {
+      _mergeTemplate(pkg, value, keys, keepExisting, messages);
+    } else if (keepExisting &amp;&amp; _.has(pkg, keys)) {
+      messages.push(
+        util.format(
+          &quot;%s - kept %s&quot;,
+          _fieldPath(keys),
+          JSON.stringify(_.get(pkg, keys)),
+        ),
+      );
+    } else {
+      _setFieldValue(pkg, keys, value, messages);
+    }
+  });
+}
+
+/**
+ * Compare two values, and add a change for each field that is added,
+ * removed, or changed. Objects are compared field by field, while any other
+ * values, including arrays, are compared as a whole.
+ *
+ * @private
+ * @param {*} a - value before
+ * @param {*} b - value after
+ * @param {Array} keys - field path keys of the values
+ * @param {Array} changes - changes to add to
+ */
+function _diffValues(a, b, keys, changes) {
+  if (_.isPlainObject(a) &amp;&amp; _.isPlainObject(b)) {
+    _.union(Object.keys(a), Object.keys(b)).forEach(function (key) {
+      const path = _fieldPath(keys.concat([key]));
+      if (!Object.hasOwn(a, key)) {
+        changes.push({ change: &quot;added&quot;, path: path, to: b[key] });
+      } else if (!Object.hasOwn(b, key)) {
+        changes.push({ change: &quot;removed&quot;, path: path, from: a[key] });
+      } else {
+        _diffValues(a[key], b[key], keys.concat([key]), changes);
+      }
+    });
+  } else if (!_.isEqual(a, b)) {
+    changes.push({ change: &quot;changed&quot;, path: _fieldPath(keys), from: a, to: b });
+  }
+}
+
+/**
+ * Label an installed package with its name and version.
+ *
+ * @private
+ * @param {Object} pkg - parsed package.json object
+ * @return {Object} object with the package name and version
+ */
+function _label(pkg) {
+  return { name: pkg.name, version: pkg.version };
+}
+
+/**
+ * Find a template field path with keys that would reach the object prototype.
+ *
+ * @private
+ * @param {Object} template - template fields
+ * @param {Array} parentKeys - field path keys of the template fields
+ * @return {String} the unsafe field path, undefined when there is none
+ */
+function _unsafeTemplatePath(template, parentKeys) {
+  let unsafe;
+  Object.keys(template).some(function (key) {
+    const keys = parentKeys.concat([key]);
+    if (!_safeKeys([key])) {
+      unsafe = _fieldPath(keys);
+    } else if (_.isPlainObject(template[key])) {
+      unsafe = _unsafeTemplatePath(template[key], keys);
+    }
+    return unsafe !== undefined;
+  });
+  return unsafe;
+}
+
+/**
+ * Utility for reading and modifying a package.json file.
+ */
+class PkjUtil {
+  /**
+   * Constructor for initialising PkjUtil.
+   *
+   * @param {String} [file=package.json] - path to package.json file
+   */
+  constructor(file) {
+    this.file = file || &quot;package.json&quot;;
+  }
+
+  /**
+   * List dependencies.
+   *
+   * @param {String} [type] - dependencies type (dependencies,
+   *   devDependencies, peerDependencies, optDependencies), all types when
+   *   not provided
+   * @param {Function} cb - standard cb(err, result) callback
+   */
+  listDependencies(type, cb) {
+    this._readPackage(function (err, pkg) {
+      if (err) {
+        cb(err);
+      } else {
+        const types = type ? [type] : DEPENDENCY_TYPES;
+        let modules = [];
+        _.filter(types, function (type) {
+          return pkg[type];
+        }).forEach(function (type) {
+          modules = modules.concat(_.keys(pkg[type]));
+        });
+        modules = _.uniq(modules);
+        cb(null, modules);
+      }
+    });
+  }
+
+  /**
+   * Sort dependencies in alphabetical order.
+   *
+   * @param {String} [type] - dependencies type (dependencies,
+   *   devDependencies, peerDependencies, optDependencies), all types when
+   *   not provided
+   * @param {Function} cb - standard cb(err, result) callback
+   */
+  sortDependencies(type, cb) {
+    function process(pkg, cb) {
+      const types = type ? [type] : DEPENDENCY_TYPES;
+      _.filter(types, function (type) {
+        return pkg[type];
+      }).forEach(function (type) {
+        pkg[type] = Object.fromEntries(
+          _.keys(pkg[type])
+            .sort()
+            .map(function (module) {
+              return [module, pkg[type][module]];
+            }),
+        );
+      });
+      cb(null, pkg);
+    }
+
+    this._updatePackage(process, cb);
+  }
+
+  /**
+   * Sort package.json top level fields in a standard order: name, version,
+   * private, description, and other metadata first, followed by module
+   * entry points, scripts, dependencies, then engines and publish settings.
+   * Fields that are not in the standard order keep their relative order,
+   * after the known fields.
+   *
+   * @param {Function} cb - standard cb(err, result) callback
+   */
+  sortFields(cb) {
+    function process(pkg, cb) {
+      const known = FIELD_ORDER.filter(function (field) {
+        return Object.hasOwn(pkg, field);
+      });
+      const unknown = _.keys(pkg).filter(function (field) {
+        return !FIELD_ORDER.includes(field);
+      });
+      // Object.fromEntries keeps a field named __proto__ as a field, which an
+      // assignment would turn into the object prototype
+      cb(
+        null,
+        Object.fromEntries(
+          known.concat(unknown).map(function (field) {
+            return [field, pkg[field]];
+          }),
+        ),
+      );
+    }
+
+    this._updatePackage(process, cb);
+  }
+
+  /**
+   * Normalise package.json: remove empty dependencies fields, expand a
+   * repository string, e.g. user/repo or gitlab:user/repo, into the full
+   * repository object form, and remove duplicate keywords.
+   *
+   * @param {Object} [opts] - optional settings
+   * @param {Boolean} [opts.dryRun] - don't write the package.json file
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of messages describing each change, empty when there is none
+   */
+  normalise(opts, cb) {
+    opts = opts || {};
+    const messages = [];
+    function process(pkg, cb) {
+      DEPENDENCY_TYPES.concat([
+        &quot;optionalDependencies&quot;,
+        &quot;peerDependenciesMeta&quot;,
+      ]).forEach(function (type) {
+        if (_.isPlainObject(pkg[type]) &amp;&amp; _.isEmpty(pkg[type])) {
+          delete pkg[type];
+          messages.push(util.format(&quot;Removed empty %s&quot;, type));
+        }
+      });
+      if (typeof pkg.repository === &quot;string&quot;) {
+        const match = pkg.repository.match(REPOSITORY_SHORTHAND_PATTERN);
+        const url = match
+          ? util.format(
+              &quot;git+https://%s/%s/%s.git&quot;,
+              REPOSITORY_HOSTS[match[1] || &quot;github&quot;],
+              match[2],
+              match[3],
+            )
+          : pkg.repository;
+        messages.push(
+          util.format(&quot;Expanded repository %s to %s&quot;, pkg.repository, url),
+        );
+        pkg.repository = { type: &quot;git&quot;, url: url };
+      }
+      if (Array.isArray(pkg.keywords)) {
+        const keywords = _.uniq(pkg.keywords);
+        if (keywords.length &lt; pkg.keywords.length) {
+          messages.push(
+            util.format(
+              &quot;Removed %d duplicate keyword%s&quot;,
+              pkg.keywords.length - keywords.length,
+              pkg.keywords.length - keywords.length === 1 ? &quot;&quot; : &quot;s&quot;,
+            ),
+          );
+          pkg.keywords = keywords;
+        }
+      }
+      cb(null, pkg);
+    }
+
+    this._updatePackage(
+      process,
+      function (err) {
+        if (err) {
+          cb(err);
+        } else {
+          cb(null, messages);
+        }
+      },
+      opts.dryRun,
+    );
+  }
+
+  /**
+   * Check that dependencies are sorted in alphabetical order, using the same
+   * order as sortDependencies, without modifying the package.json file.
+   *
+   * @param {String} [type] - dependencies type (dependencies,
+   *   devDependencies, peerDependencies, optDependencies), all types when
+   *   not provided
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of problem messages, one for each unsorted dependencies type,
+   *   empty when all are sorted
+   */
+  checkSorted(type, cb) {
+    this._readPackage(function (err, pkg) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const types = type ? [type] : DEPENDENCY_TYPES;
+      const problems = [];
+      _.filter(types, function (type) {
+        return pkg[type];
+      }).forEach(function (type) {
+        const names = _.keys(pkg[type]);
+        const sorted = names.slice().sort();
+        const index = _.findIndex(names, function (name, i) {
+          return name !== sorted[i];
+        });
+        if (index !== -1) {
+          problems.push(
+            util.format(
+              &quot;%s are not sorted, %s should come before %s&quot;,
+              type,
+              sorted[index],
+              names[index],
+            ),
+          );
+        }
+      });
+      cb(null, problems);
+    });
+  }
+
+  /**
+   * Check the licenses of the packages installed in the directory of the
+   * package.json file, excluding the package itself, against allowed and
+   * denied licenses.
+   *
+   * @param {Object} opts - license settings, at least one of allow or deny
+   *   must be specified
+   * @param {Array} [opts.allow] - allowed license IDs, e.g. MIT, a package
+   *   without a license or with any other license is a problem
+   * @param {Array} [opts.deny] - denied license IDs, e.g. GPL-3.0
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of problem messages, one for each package with a license that
+   *   is not accepted, empty when all are accepted
+   */
+  checkLicenses(opts, cb) {
+    const allow = opts.allow || [];
+    const deny = opts.deny || [];
+    if (allow.length === 0 &amp;&amp; deny.length === 0) {
+      cb(new Error(&quot;Allowed or denied licenses must be specified&quot;));
+      return;
+    }
+    this._readInstalled(p.resolve(p.dirname(this.file)), function (err, pkgs) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const problems = [];
+      pkgs.slice(1).forEach(function (pkg) {
+        const license = _licenseOf(pkg);
+        const problem = _licenseProblem(license, allow, deny);
+        const message =
+          problem &amp;&amp; util.format(&quot;%s@%s %s&quot;, pkg.name, pkg.version, problem);
+        if (message &amp;&amp; !problems.includes(message)) {
+          problems.push(message);
+        }
+      });
+      cb(null, problems);
+    });
+  }
+
+  /**
+   * Validate the package.json file against npm's rules: name, version, and
+   * license are required unless the package is private, name must follow
+   * npm package naming rules, version must be a valid semver version,
+   * engines.node must be a valid semver range, dependencies fields must map
+   * names to string versions, and the files referred to in main, bin, and
+   * exports fields must exist, relative to the package.json directory.
+   *
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of problem messages, empty when package.json is valid
+   */
+  validate(cb) {
+    const dir = p.dirname(this.file);
+    this._readPackage(function (err, pkg) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const problems = [];
+      const required = pkg.private !== true;
+
+      if (pkg.name !== undefined || required) {
+        const problem = _nameProblem(pkg.name);
+        if (problem) {
+          problems.push(problem);
+        }
+      }
+      if (pkg.version !== undefined || required) {
+        if (!semver.valid(pkg.version)) {
+          problems.push(
+            util.format(
+              &quot;version %s is not a valid semver version&quot;,
+              pkg.version,
+            ),
+          );
+        }
+      }
+      if (pkg.license !== undefined || required) {
+        const problem = _licenseFieldProblem(pkg.license);
+        if (problem) {
+          problems.push(problem);
+        }
+      }
+      if (
+        pkg.engines &amp;&amp;
+        pkg.engines.node !== undefined &amp;&amp;
+        !semver.validRange(pkg.engines.node)
+      ) {
+        problems.push(
+          util.format(
+            &quot;engines.node %s is not a valid semver range&quot;,
+            pkg.engines.node,
+          ),
+        );
+      }
+      DEPENDENCY_TYPES.concat([&quot;optionalDependencies&quot;]).forEach(
+        function (type) {
+          if (pkg[type] === undefined) {
+            return;
+          }
+          if (!_.isPlainObject(pkg[type])) {
+            problems.push(util.format(&quot;%s must be an object&quot;, type));
+            return;
+          }
+          _.each(pkg[type], function (version, name) {
+            if (typeof version !== &quot;string&quot;) {
+              problems.push(
+                util.format(&quot;%s.%s version must be a string&quot;, type, name),
+              );
+            }
+          });
+        },
+      );
+      _referencedFiles(pkg).forEach(function (ref) {
+        if (!fs.existsSync(p.join(dir, ref[1]))) {
+          problems.push(
+            util.format(&quot;%s file %s does not exist&quot;, ref[0], ref[1]),
+          );
+        }
+      });
+      cb(null, problems);
+    });
+  }
+
+  /**
+   * Check that the node engine version range of the package.json file is
+   * supported by the packages installed in its directory, i.e. each
+   * installed package with an engines.node range covers every version in
+   * the package's own engines.node range, e.g. a package declaring >= 20
+   * with a dependency requiring >= 22 is a problem. Installed packages
+   * with an invalid engines.node range are not checked.
+   *
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of problem messages, one for each installed package that
+   *   doesn't support the whole range, empty when all of them support it
+   */
+  checkEngines(cb) {
+    const self = this;
+    this._readPackage(function (err, pkg) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const range = (pkg.engines || {}).node;
+      if (!range) {
+        cb(new Error(util.format(&quot;engines.node is not set in %s&quot;, self.file)));
+        return;
+      }
+      if (!semver.validRange(range)) {
+        cb(
+          new Error(
+            util.format(
+              &quot;engines.node %s in %s is not a valid semver range&quot;,
+              range,
+              self.file,
+            ),
+          ),
+        );
+        return;
+      }
+      self._readInstalled(
+        p.resolve(p.dirname(self.file)),
+        function (err, pkgs) {
+          if (err) {
+            cb(err);
+            return;
+          }
+          const problems = [];
+          pkgs.slice(1).forEach(function (installed) {
+            const required = (installed.engines || {}).node;
+            if (
+              typeof required === &quot;string&quot; &amp;&amp;
+              semver.validRange(required) &amp;&amp;
+              !semver.subset(range, required)
+            ) {
+              const problem = util.format(
+                &quot;%s@%s requires node %s, which does not cover %s&quot;,
+                installed.name,
+                installed.version,
+                required,
+                range,
+              );
+              if (!problems.includes(problem)) {
+                problems.push(problem);
+              }
+            }
+          });
+          cb(null, problems);
+        },
+      );
+    });
+  }
+
+  /**
+   * Check for dependencies declared more than once: in more than one of
+   * dependencies, devDependencies, optionalDependencies, and
+   * optDependencies, in both peerDependencies and a non-dev dependencies
+   * type, or in both peerDependencies and devDependencies where the dev
+   * version doesn't satisfy the peer range. Having a peer dependency in
+   * devDependencies, to install it during development, is otherwise fine.
+   *
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of problem messages, empty when there is no duplicate
+   */
+  checkDuplicates(cb) {
+    const TYPES = [
+      &quot;dependencies&quot;,
+      &quot;devDependencies&quot;,
+      &quot;optionalDependencies&quot;,
+      &quot;optDependencies&quot;,
+    ];
+    this._readPackage(function (err, pkg) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const problems = [];
+      const peers = pkg.peerDependencies || {};
+      let names = _.keys(peers);
+      TYPES.forEach(function (type) {
+        names = _.union(names, _.keys(pkg[type]));
+      });
+      names.sort().forEach(function (name) {
+        const types = TYPES.filter(function (type) {
+          return _.has(pkg[type], name);
+        });
+        if (types.length > 1) {
+          problems.push(
+            util.format(
+              &quot;%s is in %s&quot;,
+              name,
+              types.length === 2
+                ? util.format(&quot;both %s and %s&quot;, types[0], types[1])
+                : util.format(
+                    &quot;%s, and %s&quot;,
+                    types.slice(0, -1).join(&quot;, &quot;),
+                    types[types.length - 1],
+                  ),
+            ),
+          );
+        }
+        if (!_.has(peers, name)) {
+          return;
+        }
+        types.forEach(function (type) {
+          if (type !== &quot;devDependencies&quot;) {
+            problems.push(
+              util.format(&quot;%s is in both peerDependencies and %s&quot;, name, type),
+            );
+          }
+        });
+        const dev = types.includes(&quot;devDependencies&quot;)
+          ? pkg.devDependencies[name]
+          : null;
+        if (
+          dev &amp;&amp;
+          semver.validRange(dev) &amp;&amp;
+          semver.validRange(peers[name]) &amp;&amp;
+          !semver.satisfies(semver.minVersion(dev), peers[name])
+        ) {
+          problems.push(
+            util.format(
+              &quot;%s devDependencies version %s does not satisfy peerDependencies range %s&quot;,
+              name,
+              dev,
+              peers[name],
+            ),
+          );
+        }
+      });
+      cb(null, problems);
+    });
+  }
+
+  /**
+   * Check for dependencies declared in package.json but not imported by any
+   * source file in its directory, using a static scan of import, export
+   * from, require(), and import() module specifiers.
+   * dependencies and optionalDependencies are checked, and devDependencies
+   * too when opts.dev is true, though dev tools that are only run from
+   * scripts, e.g. mocha, are then reported as unused. @types packages are
+   * not checked since they are never imported.
+   *
+   * @param {Object} [opts] - optional settings
+   * @param {Boolean} [opts.dev] - also check devDependencies
+   * @param {Array} [opts.ignore] - names of directories to skip, in
+   *   addition to node_modules and directories starting with a dot
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of problem messages, empty when every dependency is imported
+   */
+  checkUnused(opts, cb) {
+    opts = opts || {};
+    const types = [&quot;dependencies&quot;, &quot;optionalDependencies&quot;].concat(
+      opts.dev ? [&quot;devDependencies&quot;] : [],
+    );
+    this._readPackageAndImports(opts.ignore, function (err, pkg, imports) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const problems = [];
+      types.forEach(function (type) {
+        _.keys(pkg[type])
+          .sort()
+          .forEach(function (name) {
+            if (!name.startsWith(&quot;@types/&quot;) &amp;&amp; !imports[name]) {
+              problems.push(
+                util.format(
+                  &quot;%s is declared in %s but not imported&quot;,
+                  name,
+                  type,
+                ),
+              );
+            }
+          });
+      });
+      cb(null, problems);
+    });
+  }
+
+  /**
+   * Check for packages imported by source files in the package.json
+   * directory but not declared in any of its dependencies types, using a
+   * static scan of import, export from, require(), and import() module
+   * specifiers. Imports of the package's own name are not reported.
+   *
+   * @param {Object} [opts] - optional settings
+   * @param {Array} [opts.ignore] - names of directories to skip, in
+   *   addition to node_modules and directories starting with a dot
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of problem messages, empty when every import is declared
+   */
+  checkMissing(opts, cb) {
+    opts = opts || {};
+    this._readPackageAndImports(opts.ignore, function (err, pkg, imports) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const types = DEPENDENCY_TYPES.concat([&quot;optionalDependencies&quot;]);
+      const problems = [];
+      _.keys(imports)
+        .sort()
+        .forEach(function (name) {
+          const isDeclared = types.some(function (type) {
+            return _.has(pkg[type], name);
+          });
+          if (!isDeclared &amp;&amp; name !== pkg.name) {
+            problems.push(
+              util.format(
+                &quot;%s is imported but not declared, in %s&quot;,
+                name,
+                imports[name].join(&quot;, &quot;),
+              ),
+            );
+          }
+        });
+      cb(null, problems);
+    });
+  }
+
+  /**
+   * Pin each dependency to the exact version installed in the node_modules
+   * directory next to the package.json file, e.g. ^1.2.0 is pinned to 1.4.1
+   * when 1.4.1 is installed. Dependencies that are not installed, whose
+   * installed version doesn't satisfy the declared range, or that are not
+   * declared with a semver range, e.g. a git URL, are skipped. Exact
+   * versions are kept as they are. Peer dependencies are not pinned.
+   *
+   * @param {Object} [opts] - optional settings
+   * @param {Boolean} [opts.dryRun] - don't write the package.json file
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of messages describing each pinned or skipped dependency
+   */
+  pinDependencies(opts, cb) {
+    opts = opts || {};
+    const self = this;
+    this._rewriteDependencies(
+      function (name, value, cb) {
+        if (semver.valid(value)) {
+          cb(null);
+        } else if (!semver.validRange(value)) {
+          cb(null, null, util.format(&quot;skipped %s, not a version range&quot;, value));
+        } else {
+          self._readInstalledVersion(name, function (err, version) {
+            if (err) {
+              cb(err);
+            } else if (!version) {
+              cb(null, null, util.format(&quot;skipped %s, not installed&quot;, value));
+            } else if (!semver.satisfies(version, value)) {
+              cb(
+                null,
+                null,
+                util.format(
+                  &quot;skipped %s, installed %s does not satisfy it&quot;,
+                  value,
+                  version,
+                ),
+              );
+            } else {
+              cb(null, version, util.format(&quot;pinned to %s&quot;, version));
+            }
+          });
+        }
+      },
+      opts.dryRun,
+      cb,
+    );
+  }
+
+  /**
+   * Unpin each dependency declared with an exact version into a version
+   * range, e.g. 1.2.3 is unpinned to ^1.2.3 . Peer dependencies are not
+   * unpinned.
+   *
+   * @param {Object} [opts] - optional settings
+   * @param {String} [opts.range=^] - range operator to unpin with, ^ or ~
+   * @param {Boolean} [opts.dryRun] - don't write the package.json file
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of messages describing each unpinned dependency
+   */
+  unpinDependencies(opts, cb) {
+    opts = opts || {};
+    const range = opts.range || &quot;^&quot;;
+    this._rewriteDependencies(
+      function (name, value, cb) {
+        const version = semver.valid(value);
+        if (version) {
+          const unpinned = range + version;
+          cb(null, unpinned, util.format(&quot;unpinned to %s&quot;, unpinned));
+        } else {
+          cb(null);
+        }
+      },
+      opts.dryRun,
+      cb,
+    );
+  }
+
+  /**
+   * Set the range style of each dependency declared with a single version,
+   * e.g. 1.2.3, ^1.2.3, or ~1.2.3, so that all of them use the same style.
+   * Dependencies declared with other ranges, e.g. >= 1.0.0, 1.x, or a git
+   * URL, are skipped. Peer dependencies are not changed.
+   *
+   * @param {String} style - range style, ^, ~, or exact for no range operator
+   * @param {Object} [opts] - optional settings
+   * @param {Boolean} [opts.dryRun] - don't write the package.json file
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of messages describing each changed or skipped dependency
+   */
+  setRangeStyle(style, opts, cb) {
+    opts = opts || {};
+    if (!RANGE_STYLES.includes(style)) {
+      cb(
+        new Error(
+          util.format(
+            &quot;Range style %s is invalid, it must be one of %s&quot;,
+            style,
+            RANGE_STYLES.join(&quot;, &quot;),
+          ),
+        ),
+      );
+      return;
+    }
+    const operator = style === &quot;exact&quot; ? &quot;&quot; : style;
+    this._rewriteDependencies(
+      function (name, value, cb) {
+        const match = value.match(PLAIN_VERSION_PATTERN);
+        const newValue = match &amp;&amp; operator + match[2];
+        if (!match) {
+          cb(
+            null,
+            null,
+            util.format(&quot;skipped %s, not a single version&quot;, value),
+          );
+        } else if (newValue === value) {
+          cb(null);
+        } else {
+          cb(null, newValue, util.format(&quot;changed %s to %s&quot;, value, newValue));
+        }
+      },
+      opts.dryRun,
+      cb,
+    );
+  }
+
+  /**
+   * Sync the version of each dependency declared with a single version,
+   * e.g. ^1.2.0, to the version locked in the package-lock.json file next
+   * to the package.json file, keeping its range operator, e.g. ^1.2.0 is
+   * synced to ^1.4.1 when 1.4.1 is locked. Dependencies declared with other
+   * ranges, not in package-lock.json, or whose locked version doesn't
+   * satisfy the declared range, are skipped. Peer dependencies are not
+   * changed. Supports lockfileVersion 1, 2, and 3.
+   *
+   * @param {Object} [opts] - optional settings
+   * @param {Boolean} [opts.dryRun] - don't write the package.json file
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of messages describing each synced or skipped dependency
+   */
+  syncLockfileVersions(opts, cb) {
+    opts = opts || {};
+    const self = this;
+    const file = p.join(p.dirname(this.file), &quot;package-lock.json&quot;);
+    fs.readFile(file, &quot;utf8&quot;, function (err, data) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      let lock;
+      try {
+        lock = JSON.parse(data);
+      } catch (parseErr) {
+        cb(
+          new Error(
+            util.format(&quot;Unable to parse %s: %s&quot;, file, parseErr.message),
+          ),
+        );
+        return;
+      }
+      function lockedVersion(name) {
+        const entry =
+          (lock.packages || {})[&quot;node_modules/&quot; + name] ||
+          (lock.dependencies || {})[name] ||
+          {};
+        return entry.version;
+      }
+      self._rewriteDependencies(
+        function (name, value, cb) {
+          const match = value.match(PLAIN_VERSION_PATTERN);
+          const locked = lockedVersion(name);
+          if (!match) {
+            cb(
+              null,
+              null,
+              util.format(&quot;skipped %s, not a single version&quot;, value),
+            );
+          } else if (!locked) {
+            cb(null, null, util.format(&quot;skipped %s, not in %s&quot;, value, file));
+          } else if (!semver.satisfies(locked, value)) {
+            cb(
+              null,
+              null,
+              util.format(
+                &quot;skipped %s, locked %s does not satisfy it&quot;,
+                value,
+                locked,
+              ),
+            );
+          } else if (match[1] + locked === value) {
+            cb(null);
+          } else {
+            const newValue = match[1] + locked;
+            cb(null, newValue, util.format(&quot;synced to %s&quot;, newValue));
+          }
+        },
+        opts.dryRun,
+        cb,
+      );
+    });
+  }
+
+  /**
+   * Traverse dependencies and group each package with its dependencies
+   * reference, reading the packages installed in the directory of the
+   * package.json file.
+   *
+   * @param {Function} cb - standard cb(err, result) callback
+   */
+  traverseDependencies(cb) {
+    const dir = p.dirname(this.file);
+    if (
+      fs.existsSync(this.file) ||
+      fs.existsSync(p.join(dir, &quot;node_modules&quot;))
+    ) {
+      this._readInstalled(p.resolve(dir), function (err, pkgs) {
+        let result;
+        if (!err) {
+          result = {};
+          pkgs.forEach(function (pkg) {
+            // optional dependencies are also dependencies, as per npm
+            const types = {
+              dependencies: _.assign(
+                {},
+                pkg.dependencies,
+                pkg.optionalDependencies,
+              ),
+              devDependencies: pkg.devDependencies,
+              peerDependencies: pkg.peerDependencies,
+              optDependencies: pkg.optDependencies,
+            };
+            const name = util.format(&quot;%s@%s&quot;, pkg.name, pkg.version);
+            result[name] = {};
+            _.filter(DEPENDENCY_TYPES, function (type) {
+              return !_.isEmpty(types[type]);
+            }).forEach(function (type) {
+              result[name][type] = types[type];
+            });
+          });
+        }
+        cb(err, result);
+      });
+    } else {
+      cb(
+        new Error(
+          &quot;Either package.json file or node_modules directory must exist&quot;,
+        ),
+      );
+    }
+  }
+
+  /**
+   * Read the installed dependencies of package.json as a tree, each
+   * dependency is resolved the way Node.js does. A package that is already
+   * expanded elsewhere in the tree is marked as deduped and not expanded
+   * again, a package that depends on its own ancestor is marked as cycle.
+   *
+   * @param {Number} depth - how deep to list dependencies, 0 lists the
+   *   direct dependencies only
+   * @param {Function} cb - standard cb(err, result) callback, result is the
+   *   root package node, each node has name, version, and dependencies,
+   *   the nodes in dependencies have type, along with deduped, cycle, or
+   *   missing (with range) when applicable
+   */
+  dependencyTree(depth, cb) {
+    this._readGraph(function (err, graph) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const expanded = {};
+      function build(dir, level, ancestors) {
+        const node = graph.nodes[dir];
+        const result = _label(node.pkg);
+        if (level > depth) {
+          return result;
+        }
+        expanded[dir] = true;
+        result.dependencies = [];
+        node.edges.forEach(function (edge) {
+          if (!edge.dir) {
+            if (REQUIRED_GRAPH_TYPES.includes(edge.type)) {
+              result.dependencies.push({
+                name: edge.name,
+                type: edge.type,
+                range: edge.range,
+                missing: true,
+              });
+            }
+          } else if (ancestors.includes(edge.dir)) {
+            result.dependencies.push(
+              _.assign(_label(graph.nodes[edge.dir].pkg), {
+                type: edge.type,
+                cycle: true,
+              }),
+            );
+          } else if (expanded[edge.dir]) {
+            result.dependencies.push(
+              _.assign(_label(graph.nodes[edge.dir].pkg), {
+                type: edge.type,
+                deduped: true,
+              }),
+            );
+          } else {
+            result.dependencies.push(
+              _.assign(
+                { type: edge.type },
+                build(edge.dir, level + 1, ancestors.concat([edge.dir])),
+              ),
+            );
+          }
+        });
+        return result;
+      }
+      cb(null, build(graph.root, 0, [graph.root]));
+    });
+  }
+
+  /**
+   * Find why a package is installed, by listing the dependency paths from
+   * the root package to each installed copy of the package.
+   *
+   * @param {String} name - package name
+   * @param {Function} cb - standard cb(err, result) callback, result has
+   *   paths, an array of paths, each path is an array of nodes from the root
+   *   package to the package, each node has name, version, and type (except
+   *   the root package), and truncated, true when there are more than 100
+   *   paths and only the first 100 are listed
+   */
+  whyDependency(name, cb) {
+    this._readGraph(function (err, graph) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      // reverse edges of the packages reachable from the root package
+      const parents = {};
+      const queue = [graph.root];
+      const reached = { [graph.root]: true };
+      while (queue.length > 0) {
+        const dir = queue.shift();
+        graph.nodes[dir].edges.forEach(function (edge) {
+          if (edge.dir) {
+            parents[edge.dir] = (parents[edge.dir] || []).concat([
+              { dir: dir, type: edge.type },
+            ]);
+            if (!reached[edge.dir]) {
+              reached[edge.dir] = true;
+              queue.push(edge.dir);
+            }
+          }
+        });
+      }
+      const targets = Object.keys(reached).filter(function (dir) {
+        return dir !== graph.root &amp;&amp; graph.nodes[dir].pkg.name === name;
+      });
+      if (targets.length === 0) {
+        cb(new Error(util.format(&quot;%s is not installed&quot;, name)));
+        return;
+      }
+      const paths = [];
+      let truncated = false;
+      // walk up from dir to the root package, path is the list of nodes
+      // below dir down to the package
+      function walk(dir, path) {
+        if (dir === graph.root) {
+          if (paths.length === MAX_WHY_PATHS) {
+            truncated = true;
+          } else {
+            paths.push([_label(graph.nodes[dir].pkg)].concat(path));
+          }
+          return;
+        }
+        parents[dir].forEach(function (parent) {
+          const onPath = path.some(function (node) {
+            return node.dir === parent.dir;
+          });
+          if (!truncated &amp;&amp; parent.dir !== dir &amp;&amp; !onPath) {
+            walk(
+              parent.dir,
+              [
+                _.assign(_label(graph.nodes[dir].pkg), {
+                  type: parent.type,
+                  dir: dir,
+                }),
+              ].concat(path),
+            );
+          }
+        });
+      }
+      targets.forEach(function (dir) {
+        walk(dir, []);
+      });
+      cb(null, {
+        paths: paths.map(function (path) {
+          return path.map(function (node) {
+            return _.omit(node, &quot;dir&quot;);
+          });
+        }),
+        truncated: truncated,
+      });
+    });
+  }
+
+  /**
+   * Find packages installed in more than one version.
+   *
+   * @param {Function} cb - standard cb(err, result) callback, result maps
+   *   the name of each package installed in more than one version to its
+   *   versions, sorted by name and version, empty when there is none
+   */
+  installedDuplicates(cb) {
+    this._readGraph(function (err, graph) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const versions = {};
+      Object.keys(graph.nodes).forEach(function (dir) {
+        const pkg = graph.nodes[dir].pkg;
+        if (dir !== graph.root) {
+          versions[pkg.name] = _.union(versions[pkg.name] || [], [pkg.version]);
+        }
+      });
+      const result = {};
+      Object.keys(versions)
+        .sort()
+        .forEach(function (name) {
+          if (versions[name].length > 1) {
+            result[name] = versions[name].sort(function (a, b) {
+              return semver.valid(a) &amp;&amp; semver.valid(b)
+                ? semver.compare(a, b)
+                : String(a).localeCompare(String(b));
+            });
+          }
+        });
+      cb(null, result);
+    });
+  }
+
+  /**
+   * Upgrade version based on type.
+   *
+   * @param {String} [type=patch] - version type (major, minor, patch)
+   * @param {Function} cb - standard cb(err, result) callback
+   */
+  upgradeVersion(type, cb) {
+    const self = this;
+    function process(pkg, cb) {
+      const version = semver.parse(pkg.version);
+      if (!version) {
+        cb(
+          new Error(
+            util.format(
+              &quot;Invalid version %s in %s&quot;,
+              JSON.stringify(pkg.version),
+              self.file,
+            ),
+          ),
+        );
+        return;
+      }
+      if (type === &quot;major&quot;) {
+        version.major += 1;
+        version.minor = 0;
+        version.patch = 0;
+      } else if (type === &quot;minor&quot;) {
+        version.minor += 1;
+        version.patch = 0;
+      } else {
+        version.patch += 1;
+      }
+      pkg.version = version.format();
+      cb(null, pkg);
+    }
+
+    this._updatePackage(process, cb);
+  }
+
+  /**
+   * Upgrade the version of each dependency to the latest published
+   * in the registry.
+   * Version range will be kept, e.g. ~0.0.1 is upgraded to ~0.0.18 .
+   * If version does not contain numeric major.minor.patch, then
+   * version is upgraded to latest, e.g. 0.0.x is upgraded to 0.0.18 .
+   * With minor level, the version is upgraded to the latest with the same
+   * major number, e.g. ^1.2.3 is upgraded to ^1.9.0 even when 2.0.0 is
+   * published. With patch level, the version is upgraded to the latest with
+   * the same major and minor numbers. Pre-release versions and versions
+   * newer than the latest dist-tag are not considered. Dependencies without
+   * numeric major.minor.patch are skipped on minor and patch levels.
+   *
+   * @param {Object} [opts] - optional settings
+   * @param {String} [opts.registry=https://registry.npmjs.org/] - npm
+   *   registry URL
+   * @param {String} [opts.level=major] - how far to upgrade (major, minor,
+   *   patch)
+   * @param {Array} [opts.exclude] - names of dependencies to keep as they
+   *   are, the registry is not requested for them
+   * @param {Boolean} [opts.dryRun] - log the upgrades without writing the
+   *   package.json file
+   * @param {Function} cb - standard cb(err, result) callback
+   */
+  upgradeDependencies(opts, cb) {
+    const LIMIT = 5;
+    const self = this;
+
+    opts = opts || {};
+    opts.registry = opts.registry || &quot;https://registry.npmjs.org/&quot;;
+    if (!opts.registry.match(/\/$/)) {
+      opts.registry += &quot;/&quot;;
+    }
+    const level = opts.level || &quot;major&quot;;
+    const exclude = opts.exclude || [];
+
+    function process(pkg, cb) {
+      function typesOf(dependency) {
+        return _.filter(DEPENDENCY_TYPES, function (type) {
+          return pkg[type] &amp;&amp; pkg[type][dependency];
+        });
+      }
+
+      function iterator(dependency, cb) {
+        if (exclude.includes(dependency)) {
+          typesOf(dependency).forEach(function (type) {
+            console.log(
+              &quot;%s - %s - excluded, kept %s&quot;,
+              dependency.grey,
+              type,
+              pkg[type][dependency],
+            );
+          });
+          cb();
+          return;
+        }
+        // the latest version is enough for major level, other levels need
+        // all published versions, from the abbreviated package metadata
+        const url =
+          level === &quot;major&quot;
+            ? opts.registry + dependency + &quot;/latest&quot;
+            : opts.registry + dependency;
+        const headers =
+          level === &quot;major&quot; ? {} : { Accept: ABBREVIATED_METADATA_TYPE };
+        self._httpGet(url, headers, function (err, body) {
+          if (err) {
+            cb(err);
+            return;
+          }
+          let metadata;
+          try {
+            metadata = JSON.parse(body);
+          } catch (parseErr) {
+            cb(
+              new Error(
+                util.format(
+                  &quot;Unable to parse registry response for %s: %s&quot;,
+                  dependency,
+                  parseErr.message,
+                ),
+              ),
+            );
+            return;
+          }
+
+          function update(type) {
+            const dependencies = pkg[type];
+            const currVersionMatch = dependencies[dependency].match(
+              /[0-9]+\.[0-9]+\.[0-9]+/,
+            );
+            const currVersion = currVersionMatch
+              ? currVersionMatch.toString()
+              : null;
+            const range = currVersionMatch
+              ? dependencies[dependency].replace(
+                  /[0-9]+\.[0-9]+\.[0-9]+.*$/,
+                  &quot;&quot;,
+                )
+              : null;
+            const latestVersion =
+              level === &quot;major&quot;
+                ? metadata.version
+                : _latestVersionWithin(metadata, currVersion, level);
+
+            if (!latestVersion) {
+              console.log(
+                &quot;%s - %s - skipped %s, not a version number&quot;,
+                dependency.grey,
+                type,
+                dependencies[dependency],
+              );
+            } else if (currVersion != latestVersion) {
+              dependencies[dependency] = (range || &quot;&quot;) + latestVersion;
+              console.log(
+                &quot;%s - %s - upgraded to %s&quot;,
+                dependency.green,
+                type,
+                dependencies[dependency],
+              );
+            } else {
+              console.log(
+                &quot;%s - %s - already latest %s&quot;,
+                dependency.grey,
+                type,
+                dependencies[dependency],
+              );
+            }
+          }
+
+          typesOf(dependency).forEach(update);
+          cb();
+        });
+      }
+
+      let dependencies = [];
+      DEPENDENCY_TYPES.forEach(function (type) {
+        dependencies = _.union(dependencies, _.keys(pkg[type]));
+      });
+
+      async.eachLimit(dependencies, LIMIT, iterator, function (err) {
+        cb(err, pkg);
+      });
+    }
+
+    this._updatePackage(process, cb, opts.dryRun);
+  }
+
+  /**
+   * Sync the overrides of vulnerable sub-dependencies with the advisories
+   * from the npm registry, reading the dependency graph from the
+   * package-lock.json file next to the package.json file, lockfileVersion 2
+   * or 3. Overrides are added when a package-lock.json update can't fix a
+   * vulnerable sub-dependency, and removed once they are no longer needed.
+   * Direct dependencies and overrides written by hand are never changed, the
+   * managed overrides are tracked in the pkjutil.managedOverrides field.
+   * Only package.json is modified, npm install has to be run afterwards to
+   * update package-lock.json.
+   *
+   * @param {Object} [opts] - optional settings
+   * @param {String} [opts.registry=https://registry.npmjs.org/] - npm
+   *   registry URL
+   * @param {Boolean} [opts.dryRun] - don't write the package.json file
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of messages describing each change or finding
+   */
+  syncOverrides(opts, cb) {
+    const LIMIT = 5;
+    const self = this;
+    opts = opts || {};
+    let registry = opts.registry || &quot;https://registry.npmjs.org/&quot;;
+    if (!registry.match(/\/$/)) {
+      registry += &quot;/&quot;;
+    }
+    const lockFile = p.join(p.dirname(this.file), &quot;package-lock.json&quot;);
+    let messages = [];
+
+    function readLock(cb) {
+      fs.readFile(lockFile, &quot;utf8&quot;, function (err, data) {
+        if (err) {
+          cb(err);
+          return;
+        }
+        let lock;
+        try {
+          lock = JSON.parse(data);
+        } catch (parseErr) {
+          cb(
+            new Error(
+              util.format(&quot;Unable to parse %s: %s&quot;, lockFile, parseErr.message),
+            ),
+          );
+          return;
+        }
+        if (!_.isPlainObject(lock) || !_.isPlainObject(lock.packages)) {
+          cb(
+            new Error(
+              util.format(
+                &quot;%s has no packages field, lockfileVersion 2 or 3 is required&quot;,
+                lockFile,
+              ),
+            ),
+          );
+          return;
+        }
+        cb(null, lock);
+      });
+    }
+
+    function readVersions(name, cb) {
+      // encode the whole name, so that a name read from package-lock.json
+      // can't add path segments to the URL, keeping the scope's @ as is,
+      // e.g. @s/v is requested as @s%2Fv
+      const path = name.startsWith(&quot;@&quot;)
+        ? &quot;@&quot; + encodeURIComponent(name.slice(1))
+        : encodeURIComponent(name);
+      self._httpGet(
+        registry + path,
+        { Accept: ABBREVIATED_METADATA_TYPE },
+        function (err, body) {
+          if (err) {
+            cb(err);
+            return;
+          }
+          let metadata;
+          try {
+            metadata = JSON.parse(body);
+          } catch (parseErr) {
+            cb(
+              new Error(
+                util.format(
+                  &quot;Unable to parse registry response for %s: %s&quot;,
+                  name,
+                  parseErr.message,
+                ),
+              ),
+            );
+            return;
+          }
+          const published = (metadata &amp;&amp; metadata.versions) || {};
+          const versions = Object.keys(published)
+            .filter(function (version) {
+              return semver.valid(version);
+            })
+            .sort(semver.compare);
+          cb(null, {
+            versions: versions,
+            candidates: versions.filter(function (version) {
+              return (
+                !semver.prerelease(version) &amp;&amp;
+                !(published[version] || {}).deprecated
+              );
+            }),
+          });
+        },
+      );
+    }
+
+    function process(pkg, cb) {
+      if (_.has(pkg, &quot;overrides&quot;) &amp;&amp; !_.isPlainObject(pkg.overrides)) {
+        cb(
+          new Error(util.format(&quot;overrides in %s is not an object&quot;, self.file)),
+        );
+        return;
+      }
+      let graph;
+      let versionsByName;
+      async.waterfall(
+        [
+          readLock,
+          function (lock, cb) {
+            graph = _lockGraph(lock);
+            const installed = {};
+            _.each(graph, function (node, loc) {
+              if (
+                loc !== &quot;&quot; &amp;&amp;
+                node.name &amp;&amp;
+                !UNSAFE_KEYS.includes(node.name) &amp;&amp;
+                semver.valid(node.version)
+              ) {
+                installed[node.name] = _.union(installed[node.name] || [], [
+                  node.version,
+                ]);
+              }
+            });
+            self._advisories(registry, installed, cb);
+          },
+          function (advisories, cb) {
+            const tracked = _.get(pkg, [MANAGED_FIELD, MANAGED_OVERRIDES_KEY]);
+            const names = _.union(
+              Object.keys(advisories).filter(function (name) {
+                return advisories[name].length > 0;
+              }),
+              _.flatten(_.values(_.isPlainObject(tracked) ? tracked : {})),
+            )
+              .filter(function (name) {
+                return typeof name === &quot;string&quot; &amp;&amp; !UNSAFE_KEYS.includes(name);
+              })
+              .sort();
+            async.mapLimit(names, LIMIT, readVersions, function (err, list) {
+              if (err) {
+                cb(err);
+                return;
+              }
+              versionsByName = _.zipObject(names, list);
+              self._advisories(
+                registry,
+                _.mapValues(versionsByName, &quot;versions&quot;),
+                cb,
+              );
+            });
+          },
+        ],
+        function (err, advisoriesByName) {
+          if (err) {
+            cb(err);
+            return;
+          }
+          const result = _applyOverrides(
+            pkg,
+            graph,
+            versionsByName,
+            advisoriesByName,
+          );
+          messages = result.messages;
+          if (result.changed &amp;&amp; !opts.dryRun) {
+            messages.push(
+              &quot;Run npm install to update package-lock.json with the overrides&quot;,
+            );
+          }
+          cb(null, pkg);
+        },
+      );
+    }
+
+    this._updatePackage(
+      process,
+      function (err) {
+        cb(err, err ? undefined : messages);
+      },
+      opts.dryRun,
+    );
+  }
+
+  /**
+   * Get the advisories affecting package versions from the npm registry
+   * bulk advisories endpoint.
+   *
+   * @private
+   * @param {String} registry - npm registry URL, with a trailing slash
+   * @param {Object} versionsByName - maps each package name to an array of
+   *   its versions
+   * @param {Function} cb - standard cb(err, result) callback, result maps
+   *   each package name to an array of its advisories, a package without
+   *   advisories may be left out
+   */
+  _advisories(registry, versionsByName, cb) {
+    if (_.isEmpty(versionsByName)) {
+      setImmediate(cb, null, {});
+      return;
+    }
+    this._httpPost(
+      registry + BULK_ADVISORIES_PATH,
+      versionsByName,
+      function (err, body) {
+        if (err) {
+          cb(err);
+          return;
+        }
+        let result;
+        try {
+          result = JSON.parse(body);
+        } catch (parseErr) {
+          cb(
+            new Error(
+              util.format(
+                &quot;Unable to parse registry advisories response: %s&quot;,
+                parseErr.message,
+              ),
+            ),
+          );
+          return;
+        }
+        if (!_.isPlainObject(result)) {
+          cb(new Error(&quot;Registry advisories response must be a JSON object&quot;));
+          return;
+        }
+        cb(
+          null,
+          _.mapValues(_.pickBy(result, Array.isArray), function (advisories) {
+            return advisories.filter(_.isPlainObject);
+          }),
+        );
+      },
+    );
+  }
+
+  /**
+   * Remove dependencies from every dependencies type, i.e. dependencies,
+   * devDependencies, peerDependencies, optionalDependencies, and
+   * optDependencies, along with their peerDependenciesMeta entries.
+   * A dependencies type left empty is removed too.
+   * Nothing is removed when any of the names is not a dependency.
+   *
+   * @param {Array} names - names of dependencies to remove
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of messages describing each removed dependency
+   */
+  removeDependencies(names, cb) {
+    const TYPES = DEPENDENCY_TYPES.concat([
+      &quot;optionalDependencies&quot;,
+      &quot;peerDependenciesMeta&quot;,
+    ]);
+    if (names.length === 0) {
+      cb(new Error(&quot;No dependency name specified&quot;));
+      return;
+    }
+    const messages = [];
+    function process(pkg, cb) {
+      const missing = names.filter(function (name) {
+        return !TYPES.some(function (type) {
+          return _.has(pkg[type], name);
+        });
+      });
+      if (missing.length > 0) {
+        cb(
+          new Error(util.format(&quot;%s is not a dependency&quot;, missing.join(&quot;, &quot;))),
+        );
+        return;
+      }
+      names.forEach(function (name) {
+        TYPES.forEach(function (type) {
+          if (_.has(pkg[type], name)) {
+            delete pkg[type][name];
+            messages.push(util.format(&quot;%s - %s - removed&quot;, name, type));
+            if (_.isEmpty(pkg[type])) {
+              delete pkg[type];
+            }
+          }
+        });
+      });
+      cb(null, pkg);
+    }
+
+    this._updatePackage(process, function (err) {
+      if (err) {
+        cb(err);
+      } else {
+        cb(null, messages);
+      }
+    });
+  }
+
+  /**
+   * Set a field value. The field path is dot separated, with square brackets
+   * for keys containing dots, e.g. scripts.test or exports[&quot;./feature&quot;].
+   * The value is parsed as JSON when it is valid JSON, e.g. true, 3, or
+   * [&quot;a&quot;], otherwise it is used as a string.
+   *
+   * @param {String} path - field path
+   * @param {String} value - field value
+   * @param {Object} [opts] - optional settings
+   * @param {Boolean} [opts.string] - use the value as a string even when it
+   *   is valid JSON
+   * @param {Boolean} [opts.dryRun] - don't write package.json
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array with a message describing the change
+   */
+  setField(path, value, opts, cb) {
+    opts = opts || {};
+    const keys = _.toPath(path);
+    if (keys.length === 0 || keys.includes(&quot;&quot;)) {
+      cb(new Error(util.format(&quot;Invalid field path: %s&quot;, path)));
+      return;
+    }
+    if (!_safeKeys(keys)) {
+      cb(new Error(util.format(&quot;Unsafe field path: %s&quot;, path)));
+      return;
+    }
+    let parsed = value;
+    if (!opts.string) {
+      try {
+        parsed = JSON.parse(value);
+      } catch {
+        parsed = value;
+      }
+    }
+    const messages = [];
+    function process(pkg, cb) {
+      _setFieldValue(pkg, keys, parsed, messages);
+      cb(null, pkg);
+    }
+
+    this._updatePackage(
+      process,
+      function (err) {
+        if (err) {
+          cb(err);
+        } else {
+          cb(null, messages);
+        }
+      },
+      opts.dryRun,
+    );
+  }
+
+  /**
+   * Apply a template JSON file to package.json. Template fields are deep
+   * merged into package.json, objects are merged while any other values,
+   * including arrays, replace package.json values.
+   *
+   * @param {String} templateFile - path to the template JSON file
+   * @param {Object} [opts] - optional settings
+   * @param {Boolean} [opts.keepExisting] - only add fields that are not
+   *   already in package.json
+   * @param {Boolean} [opts.dryRun] - don't write package.json
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of messages describing each template field
+   */
+  applyTemplate(templateFile, opts, cb) {
+    opts = opts || {};
+    const self = this;
+    new PkjUtil(templateFile)._readPackage(function (err, template) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      const unsafe = _unsafeTemplatePath(template, []);
+      if (unsafe) {
+        cb(new Error(util.format(&quot;Unsafe field path: %s&quot;, unsafe)));
+        return;
+      }
+      const messages = [];
+      function process(pkg, cb) {
+        _mergeTemplate(pkg, template, [], opts.keepExisting, messages);
+        cb(null, pkg);
+      }
+
+      self._updatePackage(
+        process,
+        function (err) {
+          if (err) {
+            cb(err);
+          } else {
+            cb(null, messages);
+          }
+        },
+        opts.dryRun,
+      );
+    });
+  }
+
+  /**
+   * Compare two package.json files field by field. Each source is either a
+   * file path, or a git revision and path, e.g. HEAD:package.json, which is
+   * read using git show. The git path is relative to the repository root,
+   * or to the current directory when it starts with ./
+   *
+   * @param {String} a - source before
+   * @param {String} b - source after
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of changes, each with change (added, removed, or changed), path,
+   *   and from and/or to values, empty when there is no difference
+   */
+  static diff(a, b, cb) {
+    async.mapSeries([a, b], PkjUtil._readSource, function (err, pkgs) {
+      if (err) {
+        cb(err);
+      } else {
+        const changes = [];
+        _diffValues(pkgs[0], pkgs[1], [], changes);
+        cb(null, changes);
+      }
+    });
+  }
+
+  /**
+   * Set the node engine version.
+   *
+   * @param {String} version - node engine version, e.g. >= 4.0
+   * @param {Function} cb - standard cb(err, result) callback
+   */
+  setNodeEngine(version, cb) {
+    function process(pkg, cb) {
+      pkg.engines = pkg.engines || {};
+      pkg.engines.node = version;
+      cb(null, pkg);
+    }
+
+    this._updatePackage(process, cb);
+  }
+
+  /**
+   * Check that each dependency is declared with the same version across
+   * multiple package.json files, in dependencies, devDependencies,
+   * optionalDependencies, and optDependencies. Peer dependencies are not
+   * checked since their ranges are usually broader by design.
+   *
+   * @param {Array} files - paths to package.json files
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of problem messages, one for each dependency declared with
+   *   different versions, empty when all are consistent
+   */
+  static checkConsistency(files, cb) {
+    const TYPES = [
+      &quot;dependencies&quot;,
+      &quot;devDependencies&quot;,
+      &quot;optionalDependencies&quot;,
+      &quot;optDependencies&quot;,
+    ];
+    async.mapSeries(
+      files,
+      function (file, next) {
+        new PkjUtil(file)._readPackage(next);
+      },
+      function (err, pkgs) {
+        if (err) {
+          cb(err);
+          return;
+        }
+        // dependency name -> declared version -> files declaring it
+        const declared = {};
+        pkgs.forEach(function (pkg, i) {
+          TYPES.forEach(function (type) {
+            _.each(pkg[type], function (version, name) {
+              declared[name] = declared[name] || {};
+              declared[name][version] = _.union(declared[name][version], [
+                files[i],
+              ]);
+            });
+          });
+        });
+        const problems = [];
+        _.keys(declared)
+          .sort()
+          .forEach(function (name) {
+            const versions = _.keys(declared[name]);
+            if (versions.length > 1) {
+              problems.push(
+                util.format(
+                  &quot;%s has different versions: %s&quot;,
+                  name,
+                  versions
+                    .map(function (version) {
+                      return util.format(
+                        &quot;%s (%s)&quot;,
+                        version,
+                        declared[name][version].join(&quot;, &quot;),
+                      );
+                    })
+                    .join(&quot;, &quot;),
+                ),
+              );
+            }
+          });
+        cb(null, problems);
+      },
+    );
+  }
+
+  /**
+   * Read the package.json of a package directory and of every package
+   * installed under its node_modules directory, recursively, including
+   * scoped packages and nested node_modules directories.
+   * Each package is read once, identified by its real path, so symlinked
+   * packages (e.g. via npm link) are followed but not repeated.
+   * Directories without package.json are skipped.
+   *
+   * @private
+   * @param {String} dir - root package directory
+   * @param {Function} cb - cb(err, pkgs, dirs) callback, pkgs is an array of
+   *   parsed package.json objects, root package first, dirs has paths, which
+   *   maps each package directory path to its real path, and packages, which
+   *   maps each real path to its parsed package.json object
+   */
+  _readInstalled(dir, cb) {
+    const seen = {};
+    const pkgs = [];
+    const dirs = { paths: {}, packages: {} };
+    const MISSING = [&quot;ENOENT&quot;, &quot;ENOTDIR&quot;];
+
+    function visible(names) {
+      return names.filter(function (name) {
+        return !name.startsWith(&quot;.&quot;);
+      });
+    }
+
+    function readNodeModules(nodeModulesDir, cb) {
+      fs.readdir(nodeModulesDir, function (err, names) {
+        if (err) {
+          cb(MISSING.includes(err.code) ? null : err);
+          return;
+        }
+        async.eachSeries(
+          visible(names),
+          function (name, next) {
+            const entry = p.join(nodeModulesDir, name);
+            if (!name.startsWith(&quot;@&quot;)) {
+              readPackageDir(entry, next);
+              return;
+            }
+            fs.readdir(entry, function (err, scopedNames) {
+              if (err) {
+                next(err);
+                return;
+              }
+              async.eachSeries(
+                visible(scopedNames),
+                function (scopedName, nextScoped) {
+                  readPackageDir(p.join(entry, scopedName), nextScoped);
+                },
+                next,
+              );
+            });
+          },
+          cb,
+        );
+      });
+    }
+
+    function readPackageDir(pkgDir, cb) {
+      fs.realpath(pkgDir, function (err, realDir) {
+        if (err) {
+          cb(err);
+          return;
+        }
+        dirs.paths[pkgDir] = realDir;
+        if (seen[realDir]) {
+          cb();
+          return;
+        }
+        seen[realDir] = true;
+        const file = p.join(realDir, &quot;package.json&quot;);
+        fs.readFile(file, &quot;utf8&quot;, function (err, data) {
+          if (err &amp;&amp; !MISSING.includes(err.code)) {
+            cb(err);
+            return;
+          }
+          if (!err) {
+            try {
+              dirs.packages[realDir] = JSON.parse(data);
+              pkgs.push(dirs.packages[realDir]);
+            } catch (parseErr) {
+              cb(
+                new Error(
+                  util.format(&quot;Unable to parse %s: %s&quot;, file, parseErr.message),
+                ),
+              );
+              return;
+            }
+          }
+          readNodeModules(p.join(realDir, &quot;node_modules&quot;), cb);
+        });
+      });
+    }
+
+    readPackageDir(dir, function (err) {
+      if (err) {
+        cb(err);
+      } else {
+        cb(null, pkgs, dirs);
+      }
+    });
+  }
+
+  /**
+   * Read the installed packages of the package.json directory as a graph,
+   * where each dependency is resolved the way Node.js does, i.e. from the
+   * node_modules directory of the dependent package, then from the
+   * node_modules directories of its ancestors.
+   * The root package has dependencies, dev, optional, and peer dependencies,
+   * any other package has dependencies, optional, and peer dependencies.
+   *
+   * @private
+   * @param {Function} cb - standard cb(err, result) callback, result has
+   *   root, the real path of the root package directory, pkgs, an array of
+   *   parsed package.json objects, root package first, and nodes, which maps
+   *   the real path of each package directory to its pkg and edges, each
+   *   edge has the dependency name, type, range, and dir, the real path of
+   *   the resolved package directory, null when it is not installed
+   */
+  _readGraph(cb) {
+    this._readInstalled(
+      p.resolve(p.dirname(this.file)),
+      function (err, pkgs, dirs) {
+        if (err) {
+          cb(err);
+          return;
+        }
+        const root = dirs.paths[p.resolve(p.dirname(this.file))];
+        if (!dirs.packages[root]) {
+          cb(new Error(util.format(&quot;Unable to find %s&quot;, this.file)));
+          return;
+        }
+
+        function resolve(name, fromDir) {
+          let dir = fromDir;
+          for (;;) {
+            if (p.basename(dir) !== &quot;node_modules&quot;) {
+              const real = dirs.paths[p.join(dir, &quot;node_modules&quot;, name)];
+              if (dirs.packages[real]) {
+                return real;
+              }
+            }
+            const parent = p.dirname(dir);
+            if (parent === dir) {
+              return null;
+            }
+            dir = parent;
+          }
+        }
+
+        const nodes = {};
+        Object.keys(dirs.packages).forEach(function (dir) {
+          const pkg = dirs.packages[dir];
+          const types = dir === root ? ROOT_GRAPH_TYPES : GRAPH_TYPES;
+          const edges = [];
+          const names = {};
+          types.forEach(function (type) {
+            Object.keys(pkg[type] || {}).forEach(function (name) {
+              if (!names[name]) {
+                names[name] = true;
+                edges.push({
+                  name: name,
+                  type: type,
+                  range: pkg[type][name],
+                  dir: resolve(name, dir),
+                });
+              }
+            });
+          });
+          nodes[dir] = { pkg: pkg, edges: edges };
+        });
+        cb(null, { root: root, pkgs: pkgs, nodes: nodes });
+      }.bind(this),
+    );
+  }
+
+  /**
+   * Rewrite the version of each dependency in dependencies, devDependencies,
+   * optionalDependencies, and optDependencies, then write the package.json
+   * file.
+   *
+   * @private
+   * @param {Function} rewrite - function in the form
+   *   rewrite(name, value, cb), cb(err, newValue, message) is called with
+   *   the new version, or null to keep the version as it is, and an
+   *   optional message describing what was done
+   * @param {Boolean} [dryRun] - don't write the package.json file
+   * @param {Function} cb - standard cb(err, result) callback, result is an
+   *   array of messages in the form &quot;&lt;name> - &lt;type> - &lt;message>&quot;
+   */
+  _rewriteDependencies(rewrite, dryRun, cb) {
+    const messages = [];
+    function process(pkg, cb) {
+      const entries = [];
+      REWRITE_TYPES.forEach(function (type) {
+        _.each(pkg[type], function (value, name) {
+          entries.push({ type: type, name: name, value: value });
+        });
+      });
+      async.eachSeries(
+        entries,
+        function (entry, next) {
+          rewrite(entry.name, entry.value, function (err, newValue, message) {
+            if (err) {
+              next(err);
+              return;
+            }
+            if (newValue) {
+              pkg[entry.type][entry.name] = newValue;
+            }
+            if (message) {
+              messages.push(
+                util.format(&quot;%s - %s - %s&quot;, entry.name, entry.type, message),
+              );
+            }
+            next();
+          });
+        },
+        function (err) {
+          cb(err, pkg);
+        },
+      );
+    }
+    this._updatePackage(
+      process,
+      function (err) {
+        if (err) {
+          cb(err);
+        } else {
+          cb(null, messages);
+        }
+      },
+      dryRun,
+    );
+  }
+
+  /**
+   * Read the version of a package installed in the node_modules directory
+   * next to the package.json file.
+   *
+   * @private
+   * @param {String} name - package name
+   * @param {Function} cb - standard cb(err, result) callback, result is the
+   *   installed version, null when the package is not installed
+   */
+  _readInstalledVersion(name, cb) {
+    const file = p.join(
+      p.dirname(this.file),
+      &quot;node_modules&quot;,
+      name,
+      &quot;package.json&quot;,
+    );
+    fs.readFile(file, &quot;utf8&quot;, function (err, data) {
+      if (err) {
+        cb([&quot;ENOENT&quot;, &quot;ENOTDIR&quot;].includes(err.code) ? null : err, null);
+        return;
+      }
+      let version;
+      try {
+        version = JSON.parse(data).version || null;
+      } catch (parseErr) {
+        cb(
+          new Error(
+            util.format(&quot;Unable to parse %s: %s&quot;, file, parseErr.message),
+          ),
+        );
+        return;
+      }
+      cb(null, version);
+    });
+  }
+
+  /**
+   * Read the package.json file, then scan the source files in its
+   * directory, recursively, for the packages they import.
+   *
+   * @private
+   * @param {Array} [ignore] - names of directories to skip, in addition to
+   *   node_modules and directories starting with a dot
+   * @param {Function} cb - callback in the form cb(err, pkg, imports),
+   *   imports maps each imported package name to the paths of the files
+   *   importing it, relative to the package.json directory
+   */
+  _readPackageAndImports(ignore, cb) {
+    const root = p.dirname(this.file);
+    const skip = [&quot;node_modules&quot;].concat(ignore || []);
+    const imports = {};
+
+    function scanDir(dir, cb) {
+      fs.readdir(dir, { withFileTypes: true }, function (err, entries) {
+        if (err) {
+          cb(err);
+          return;
+        }
+        // sorted so that file paths are reported in the same order on any
+        // file system
+        async.eachSeries(
+          _.sortBy(entries, &quot;name&quot;),
+          function (entry, next) {
+            const path = p.join(dir, entry.name);
+            if (entry.name.startsWith(&quot;.&quot;) || skip.includes(entry.name)) {
+              next();
+            } else if (entry.isDirectory()) {
+              scanDir(path, next);
+            } else if (entry.isFile() &amp;&amp; SOURCE_FILE_PATTERN.test(entry.name)) {
+              scanFile(path, next);
+            } else {
+              next();
+            }
+          },
+          cb,
+        );
+      });
+    }
+
+    function scanFile(file, cb) {
+      fs.readFile(file, &quot;utf8&quot;, function (err, data) {
+        if (err) {
+          cb(err);
+          return;
+        }
+        const relative = p.relative(root, file);
+        IMPORT_PATTERNS.forEach(function (pattern) {
+          for (const match of data.matchAll(pattern)) {
+            const name = _packageName(match[1]);
+            if (name) {
+              imports[name] = _.union(imports[name], [relative]);
+            }
+          }
+        });
+        cb();
+      });
+    }
+
+    this._readPackage(function (err, pkg) {
+      if (err) {
+        cb(err);
+        return;
+      }
+      scanDir(root, function (err) {
+        if (err) {
+          cb(err);
+        } else {
+          cb(null, pkg, imports);
+        }
+      });
+    });
+  }
+
+  /**
+   * Send an HTTP GET request using Node.js built-in fetch.
+   * Credentials in the URL (http://user:pass@host) are sent as a Basic
+   * Authorization header, since fetch does not accept them in the URL.
+   * Proxy environment variables are honoured when Node.js is run with
+   * NODE_USE_ENV_PROXY=1.
+   *
+   * @private
+   * @param {String} url - URL to request
+   * @param {Object} [headers] - request headers
+   * @param {Function} cb - standard cb(err, result) callback, result is the
+   *   response body when the status code is 200
+   */
+  _httpGet(url, headers, cb) {
+    if (typeof headers === &quot;function&quot;) {
+      cb = headers;
+      headers = {};
+    }
+    this._httpRequest(url, { headers: headers }, cb);
+  }
+
+  /**
+   * Send an HTTP POST request with a JSON body using Node.js built-in fetch,
+   * handling URL credentials and proxy environment variables the same way
+   * as _httpGet.
+   *
+   * @private
+   * @param {String} url - URL to request
+   * @param {Object} json - request body, sent as JSON
+   * @param {Function} cb - standard cb(err, result) callback, result is the
+   *   response body when the status code is 200
+   */
+  _httpPost(url, json, cb) {
+    this._httpRequest(
+      url,
+      {
+        method: &quot;POST&quot;,
+        headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+        body: JSON.stringify(json),
+      },
+      cb,
+    );
+  }
+
+  /**
+   * Send an HTTP request using Node.js built-in fetch.
+   *
+   * @private
+   * @param {String} url - URL to request
+   * @param {Object} init - fetch options, its headers are copied before
+   *   adding the Authorization header from the URL credentials
+   * @param {Function} cb - standard cb(err, result) callback, result is the
+   *   response body when the status code is 200
+   */
+  _httpRequest(url, init, cb) {
+    const parsedUrl = new URL(url);
+    const headers = _.assign({}, init.headers);
+    if (parsedUrl.username || parsedUrl.password) {
+      const credentials = util.format(
+        &quot;%s:%s&quot;,
+        decodeURIComponent(parsedUrl.username),
+        decodeURIComponent(parsedUrl.password),
+      );
+      headers.Authorization =
+        &quot;Basic &quot; + Buffer.from(credentials).toString(&quot;base64&quot;);
+      parsedUrl.username = &quot;&quot;;
+      parsedUrl.password = &quot;&quot;;
+    }
+
+    fetch(
+      parsedUrl.toString(),
+      _.assign({}, init, {
+        headers: headers,
+        signal: AbortSignal.timeout(HTTP_TIMEOUT),
+      }),
+    )
+      .then(function (response) {
+        return response.text().then(function (body) {
+          if (response.status !== 200) {
+            throw new Error(
+              util.format(
+                &quot;Unexpected status code: %d\nResponse body:\n%s&quot;,
+                response.status,
+                body,
+              ),
+            );
+          }
+          return body;
+        });
+      })
+      .then(
+        function (body) {
+          // call back outside the promise chain so that errors thrown by the
+          // callback are not caught and passed to the callback a second time
+          process.nextTick(cb, null, body);
+        },
+        function (err) {
+          // fetch wraps network errors in a generic &quot;fetch failed&quot; TypeError,
+          // the cause carries the system error e.g. getaddrinfo ENOTFOUND
+          process.nextTick(cb, err.cause instanceof Error ? err.cause : err);
+        },
+      );
+  }
+
+  /**
+   * Read and parse package.json file.
+   *
+   * @private
+   * @param {Function} cb - standard cb(err, result) callback, result is the
+   *   parsed package.json object
+   */
+  _readPackage(cb) {
+    const self = this;
+    fs.readFile(this.file, function (err, data) {
+      if (err) {
+        cb(err);
+      } else {
+        let pkg;
+        try {
+          pkg = JSON.parse(data);
+        } catch (parseErr) {
+          cb(
+            new Error(
+              util.format(
+                &quot;Unable to parse %s: %s&quot;,
+                self.file,
+                parseErr.message,
+              ),
+            ),
+          );
+          return;
+        }
+        if (!_.isPlainObject(pkg)) {
+          cb(new Error(util.format(&quot;%s must be a JSON object&quot;, self.file)));
+          return;
+        }
+        cb(null, pkg);
+      }
+    });
+  }
+
+  /**
+   * Read a package.json JSON object from a file path, or from a git revision
+   * and path when there is no such file.
+   *
+   * @private
+   * @param {String} source - file path, or git revision and path
+   * @param {Function} cb - standard cb(err, result) callback, result is the
+   *   parsed JSON object
+   */
+  static _readSource(source, cb) {
+    function parse(err, pkg) {
+      if (err) {
+        cb(err);
+      } else if (!_.isPlainObject(pkg)) {
+        cb(new Error(util.format(&quot;%s must be a JSON object&quot;, source)));
+      } else {
+        cb(null, pkg);
+      }
+    }
+    new PkjUtil(source)._readPackage(function (err, pkg) {
+      if (err &amp;&amp; err.code === &quot;ENOENT&quot; &amp;&amp; GIT_SOURCE_PATTERN.test(source)) {
+        child_process.execFile(
+          &quot;git&quot;,
+          [&quot;show&quot;, source],
+          { maxBuffer: 10 * 1024 * 1024 },
+          function (err, stdout, stderr) {
+            if (err) {
+              cb(new Error(String(stderr).trim() || err.message));
+              return;
+            }
+            try {
+              parse(null, JSON.parse(stdout));
+            } catch (parseErr) {
+              cb(
+                new Error(
+                  util.format(
+                    &quot;Unable to parse %s: %s&quot;,
+                    source,
+                    parseErr.message,
+                  ),
+                ),
+              );
+            }
+          },
+        );
+      } else {
+        parse(err, pkg);
+      }
+    });
+  }
+
+  /**
+   * Read package.json file, apply process function, then overwrite the file.
+   *
+   * @private
+   * @param {Function} process - process function to be applied to parsed
+   *   package.json
+   * @param {Function} cb - standard cb(err, result) callback
+   * @param {Boolean} [dryRun] - pass the processed package.json to the
+   *   callback without writing the file
+   */
+  _updatePackage(process, cb, dryRun) {
+    const self = this;
+    this._readPackage(function (err, pkg) {
+      if (err) {
+        cb(err);
+      } else {
+        process(pkg, function (err, result) {
+          if (err || dryRun) {
+            cb(err, result);
+          } else {
+            fs.writeFile(
+              self.file,
+              JSON.stringify(result, null, 2) + &quot;\n&quot;,
+              function (err) {
+                cb(err, result);
+              },
+            );
+          }
+        });
+      }
+    });
+  }
+}
+
+export { PkjUtil as default };
+</code></pre></div></div></div></main></div><footer class="border-t border-(--clean-border) bg-background py-6 text-sm text-muted-foreground"><div class="mx-auto flex w-full max-w-screen-2xl flex-col items-start justify-between gap-2 px-4 md:flex-row md:items-center"><div class="flex items-center gap-1.5"><span>Documentation</span><span>© 2026</span></div></div></footer></div><script type="application/json" data-island-props>{"i0":{"language":"javascript","filename":"pkjutil.js"},"i1":{"basePath":"/pkjutil/doc/jsdoc","searchIndexUrl":"/pkjutil/doc/jsdoc/_assets/search-index.my6j7li4-d472e37b.json"},"i2":{},"i3":{},"i4":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"PkjUtil","slug":"module/pkjutil/pkjutil","group":"Classes","order":0},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"pkjutil","slug":"module/pkjutil","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/pkjutil-js","basePath":"/pkjutil/doc/jsdoc","collapsibleGroups":["Classes","Modules"]},"i5":{"nav":[{"label":"Home","slug":"","order":-1},{"label":"PkjUtil","slug":"module/pkjutil/pkjutil","group":"Classes","order":0},{"label":"cli","slug":"module/cli","group":"Modules","order":1},{"label":"pkjutil","slug":"module/pkjutil","group":"Modules","order":1},{"label":"Source Files","slug":"source","order":11}],"currentSlug":"source/pkjutil-js","basePath":"/pkjutil/doc/jsdoc","collapsibleGroups":["Classes","Modules"]}}</script><script type="module">(function(){var map={"theme-toggle":"/pkjutil/doc/jsdoc/_islands/theme-toggle-TSWJMPLW.js","settings":"/pkjutil/doc/jsdoc/_islands/settings-36T5K3U2.js","code-viewer":"/pkjutil/doc/jsdoc/_islands/code-viewer-JDKMRZOS.js","embed":"/pkjutil/doc/jsdoc/_islands/embed-FE2IEIA7.js","playground":"/pkjutil/doc/jsdoc/_islands/playground-45464ETZ.js","tabs":"/pkjutil/doc/jsdoc/_islands/tabs-NRSQKCSU.js","sidebar":"/pkjutil/doc/jsdoc/_islands/sidebar-2B3LCYSC.js","mobile-nav":"/pkjutil/doc/jsdoc/_islands/mobile-nav-KT764FZR.js","toc":"/pkjutil/doc/jsdoc/_islands/toc-HD4TA3IG.js","toc-mobile":"/pkjutil/doc/jsdoc/_islands/toc-mobile-BKVU3Z3Z.js","cmdk":"/pkjutil/doc/jsdoc/_islands/cmdk-KJ3H2X27.js","code-tabs":"/pkjutil/doc/jsdoc/_islands/code-tabs-C56QW7VB.js","copy-btn":"/pkjutil/doc/jsdoc/_islands/copy-btn-R3HWD4ZQ.js","copy-page":"/pkjutil/doc/jsdoc/_islands/copy-page-ARRQL5RI.js"};var seen=new Set();document.querySelectorAll('[data-island]').forEach(function(el){seen.add(el.getAttribute('data-island'));});seen.forEach(function(name){var src=map[name];if(src){import(src);}});})();</script><script>(function(){function flash(h){var b=h.querySelector('[data-heading-anchor]');if(!b)return;b.setAttribute('data-copied','');window.setTimeout(function(){b.removeAttribute('data-copied');},3000);}function onClick(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('a'))return;var h=t.closest('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]');if(!h)return;var id=h.id;if(!id)return;var iconOnly=!!t.closest('[data-heading-anchor]');if(!iconOnly){if(location.hash.slice(1)===id){h.scrollIntoView();}else{location.hash=id;}}try{var url=location.origin+location.pathname+location.search+'#'+id;if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){flash(h);}).catch(function(){});}}catch(_){}}document.addEventListener('click',onClick);}());</script><script>(function(){var IDLE=700;var timers=new WeakMap();function onScroll(e){var el=e.target;if(el===document||el===window)el=document.documentElement;if(!el||!el.classList)return;el.classList.add('clean-scrolling');var prev=timers.get(el);if(prev)window.clearTimeout(prev);timers.set(el,window.setTimeout(function(){el.classList.remove('clean-scrolling');},IDLE));}document.addEventListener('scroll',onScroll,true);}());</script></body></html>
