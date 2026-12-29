@@ -1,5 +1,5 @@
 npm notice
-npm notice 📦  pkjutil@3.4.2-pre.0
+npm notice 📦  pkjutil@3.5.0
 npm notice Tarball Contents
 npm notice 36.3kB AGENTS.md
 npm notice 7.8kB CHANGELOG.md
@@ -17,12 +17,12 @@ npm notice 1.2kB package.json
 npm notice 384B suntory.yml
 npm notice Tarball Details
 npm notice name: pkjutil
-npm notice version: 3.4.2-pre.0
-npm notice filename: pkjutil-3.4.2-pre.0.tgz
+npm notice version: 3.5.0
+npm notice filename: pkjutil-3.5.0.tgz
 npm notice package size: 56.7 kB
 npm notice unpacked size: 226.4 kB
-npm notice shasum: 2adb10148f7d7d1bfd89190ef6ce06ef714b1f6a
-npm notice integrity: sha512-7n+aFSPp/7ocW[...]AjQNEjq8/EAnQ==
+npm notice shasum: d11b7986b8b56d86ff65df3f8298a5f6889bf91e
+npm notice integrity: sha512-tKTKN2ajztU5E[...]BlA4I2k4Gog+Q==
 npm notice total files: 14
 npm notice
-pkjutil-3.4.2-pre.0.tgz
+pkjutil-3.5.0.tgz
