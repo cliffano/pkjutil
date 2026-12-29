@@ -7,7 +7,7 @@
     "utility",
     "tool"
   ],
-  "version": "3.4.1",
+  "version": "3.5.1-pre.0",
   "homepage": "https://github.com/cliffano/pkjutil",
   "author": "Cliffano Subagio <cliffano@gmail.com> (http://blog.cliffano.com)",
   "contributors": [
@@ -40,13 +40,13 @@
   },
   "devDependencies": {
     "@sinonjs/referee": "^11.0.2",
-    "bob": "5.5.1",
+    "bob": "6.1.0",
     "fast-check": "^4.11.0",
     "sinon": "^22.1.0"
   },
   "scripts": {},
   "engines": {
-    "node": ">= 22.0.0"
+    "node": ">= 0.10.0"
   },
   "license": "MIT"
 }
